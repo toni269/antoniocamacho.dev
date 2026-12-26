@@ -301,3 +301,9 @@ T030, T031, T035, T036: page metadata, identity, sitemap and robots assertions (
 failed against empty implementations and passed once implemented. All 44 browser tests passed
 on port 4451, since another server held 4321. The `page-meta` library exists; T034 stays open
 until the layout uses it.
+
+Pages against design reference v0 (T015–T028, T032, T034): the new browser tests failed on
+the WIP page (missing sections, titles and project addresses). After implementing the pages,
+the accessibility audit still failed on every page with links in lists (`target-size`, WCAG
+2.2); link padding fixed it. All 96 browser tests then passed at 320, 360, 800 and 1440 px,
+on port 4451. The home page was reviewed at 360 px. Not done: Lighthouse, screen readers.

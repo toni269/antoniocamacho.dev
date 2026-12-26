@@ -9,6 +9,8 @@ export const ui = {
   backHome: 'Volver al inicio',
   goContact: 'Ir a contacto',
   skipToContent: 'Saltar al contenido',
+  /** The label of the not-found text, used as its heading and title. */
+  notFoundHeading: 'Página no encontrada',
   notFoundMessage:
     'Esta página no existe. Puede que el enlace esté mal escrito o que la haya movido.',
   portraitAlt:

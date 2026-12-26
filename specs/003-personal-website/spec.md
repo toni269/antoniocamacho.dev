@@ -21,6 +21,9 @@ as a narrative, not an online résumé.
   filler drawings, and giant headlines with a button below. Positive references are **pending**
   and must be supplied before the design reference of FR-018 is drafted.
 - Q: Are the listed assumptions accepted? → A: Yes, all six.
+- Q: Does the content wait for the visual design? → A: No. The owner asked to focus on content
+  now and design later. Pages are first built with browser default styles (design reference
+  v0); FR-016 to FR-018 and FR-026 apply to the later design.
 - Q: Can the site be published without the email address or the portrait? → A: Yes. It is
   published without the "Correo" link and without the portrait, leaving no visible gaps; both
   are added later.

@@ -1,0 +1,47 @@
+---
+// One page per project, with each part of the story under its own label.
+import { projects, type Project } from '../../content/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout path={`/proyectos/${project.slug}`}>
+  <article>
+    <h1>{project.title}</h1>
+    {project.parts.map((part) => (
+      <section data-kind={part.kind}>
+        <h2>{part.label}</h2>
+        <p>{part.text}</p>
+        {part.list && (
+          <ul>
+            {part.list.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+    <p>{project.technologies}</p>
+  </article>
+  <ul>
+    {projects
+      .filter((other) => other.slug !== project.slug)
+      .map((other) => (
+        <li>
+          <a href={`/proyectos/${other.slug}`}>{other.title}</a>
+        </li>
+      ))}
+  </ul>
+</BaseLayout>

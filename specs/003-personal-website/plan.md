@@ -111,6 +111,11 @@ Each phase ends in reviewable commits; tests are written and seen failing first.
 - **D. Verification**: share images, Lighthouse, manual keyboard and screen-reader review,
   10-second check, documentation.
 
+**Order change (2026-12-27)**: the owner asked for content before design. Design reference
+**v0** is "semantic HTML with browser default styles, plus only what accessibility needs (skip
+link, wrapping)". Phase C is built against v0; phase B then defines version 1 and restyles.
+Share images (T033, T037) wait for version 1.
+
 ## Test Strategy
 
 | Level       | Covers                                                                    |

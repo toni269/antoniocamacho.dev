@@ -51,19 +51,19 @@ reaches the contact links.
 
 ### Tests
 
-- [ ] T015 [P] [US1] Write `tests/e2e/home.spec.ts`: section order, contact links and two-action reach, skip link first, visible focus and no trap, works without scripts, 320 px and 200% text without horizontal scroll, reduced motion, no external requests
-- [ ] T016 [P] [US1] Write `tests/e2e/not-found.spec.ts`: unknown address returns 404 with the not-found text, "Volver al inicio" and "Ir a contacto", and is not indexable
-- [ ] T017 [P] [US1] Write `tests/e2e/accessibility.spec.ts`: axe with the tags in research R7 reports zero violations on `/` and the not-found page
+- [X] T015 [P] [US1] Write `tests/e2e/home.spec.ts`: section order, contact links and two-action reach, skip link first, visible focus and no trap, works without scripts, 320 px and 200% text without horizontal scroll, reduced motion, no external requests
+- [X] T016 [P] [US1] Write `tests/e2e/not-found.spec.ts`: unknown address returns 404 with the not-found text, "Volver al inicio" and "Ir a contacto", and is not indexable
+- [X] T017 [P] [US1] Write `tests/e2e/accessibility.spec.ts`: axe with the tags in research R7 reports zero violations on `/` and the not-found page
 
 ### Implementation
 
-- [ ] T018 [US1] Implement `src/layouts/BaseLayout.astro`: `lang="es"`, "Saltar al contenido", header navigation, landmarks, existing structured data
+- [X] T018 [US1] Implement `src/layouts/BaseLayout.astro`: `lang="es"`, "Saltar al contenido", header navigation, landmarks, existing structured data
 - [ ] T019 [US1] Implement tokens, typography, focus and responsive rules from the approved design in `src/styles/global.css`, adding the chosen font files under `src/assets/fonts/`
-- [ ] T020 [US1] Implement `src/components/ContactLinks.astro` from `data-model.md` `Contact link.label` and `Contact link.address`
-- [ ] T021 [US1] Implement `src/pages/index.astro` with the six sections, `#contacto` and project summaries whose links are described by their project title (`contracts/pages.md`)
+- [X] T020 [US1] Implement `src/components/ContactLinks.astro` from `data-model.md` `Contact link.label` and `Contact link.address`
+- [X] T021 [US1] Implement `src/pages/index.astro` with the six sections, `#contacto` and project summaries whose links are described by their project title (`contracts/pages.md`)
 - [ ] T022 [US1] Add `src/components/Portrait.astro` rendering nothing without a file, per `data-model.md` `Portrait.file` and `Portrait.alternative text`, with reserved size and high priority when present
 - [ ] T023 [US1] Confirm the not-found heading text with the owner, then implement `src/pages/404.astro`
-- [ ] T024 [US1] Remove the WIP page remains: `src/content/wip.ts`, `tests/e2e/wip.spec.ts`, and, unless T014 keeps the animation, `src/components/LinkedInLink.astro`, `src/scripts/linkedin-link.ts`, `src/lib/linkedin-motion.ts`, `src/assets/linkedin.svg`, `tests/unit/linkedin-motion.test.ts`, `tests/integration/linkedin-launch.test.ts`, `tests/e2e/linkedin-motion.spec.ts`
+- [X] T024 [US1] Remove the WIP page remains: `src/content/wip.ts`, `tests/e2e/wip.spec.ts`, and, unless T014 keeps the animation, `src/components/LinkedInLink.astro`, `src/scripts/linkedin-link.ts`, `src/lib/linkedin-motion.ts`, `src/assets/linkedin.svg`, `tests/unit/linkedin-motion.test.ts`, `tests/integration/linkedin-launch.test.ts`, `tests/e2e/linkedin-motion.spec.ts`
 
 **Checkpoint**: Home page complete and testable on its own. Project links lead nowhere until
 phase 4.
@@ -77,13 +77,13 @@ and return.
 
 ### Tests
 
-- [ ] T025 [P] [US2] Write `tests/e2e/projects.spec.ts`: the three addresses answer 200 without redirect, labelled team and own parts, "Volver al inicio", "Ir a contacto" in two actions, links to the other two projects, keyboard, 320 px, no script
-- [ ] T026 [US2] Extend `tests/e2e/accessibility.spec.ts` to the three project pages
+- [X] T025 [P] [US2] Write `tests/e2e/projects.spec.ts`: the three addresses answer 200 without redirect, labelled team and own parts, "Volver al inicio", "Ir a contacto" in two actions, links to the other two projects, keyboard, 320 px, no script
+- [X] T026 [US2] Extend `tests/e2e/accessibility.spec.ts` to the three project pages
 
 ### Implementation
 
-- [ ] T027 [US2] Add the approved label "Lo que hicimos." and check the parts of each entry in `src/content/projects.ts` against `data-model.md` `Project.parts`
-- [ ] T028 [US2] Implement `src/pages/proyectos/[slug].astro` for `data-model.md` `Project.slug`, ending with the other two titles as links
+- [X] T027 [US2] Add the approved label "Lo que hicimos." and check the parts of each entry in `src/content/projects.ts` against `data-model.md` `Project.parts`
+- [X] T028 [US2] Implement `src/pages/proyectos/[slug].astro` for `data-model.md` `Project.slug`, ending with the other two titles as links
 - [ ] T029 [US2] (Only if useful) Propose a diagram and its alternative text to the owner; if approved, add it under `src/assets/diagrams/` and record the text in `contenido.md`
 
 **Checkpoint**: Stories 1 and 2 work together.
@@ -103,7 +103,7 @@ and return.
 
 ### Implementation
 
-- [ ] T034 [US3] Implement `src/lib/page-meta.ts` and use it in `src/layouts/BaseLayout.astro`
+- [X] T034 [US3] Implement `src/lib/page-meta.ts` and use it in `src/layouts/BaseLayout.astro`
 - [X] T035 [P] [US3] Add GitHub to `sameAs` in `src/lib/structured-data.ts`
 - [X] T036 [P] [US3] Implement `src/pages/sitemap.xml.ts` and `public/robots.txt`
 - [ ] T037 [US3] Implement `scripts/generate-share-images.mjs` with its npm script in `package.json`, and commit the images and their text manifest under `public/og/` (research R4)

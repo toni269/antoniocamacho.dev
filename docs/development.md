@@ -1,12 +1,10 @@
 # Development and architecture
 
-The application is a single static-first Astro package. `src/pages/index.astro` composes
-`BaseLayout.astro`, replaceable `src/content/` data and `LinkedInLink.astro`.
-`src/lib/structured-data.ts` connects WebSite and Person entities, validates HTTPS URLs and
-escapes less-than characters before embedding JSON-LD. The decorative SVG is local. A small first-party module enhances the LinkedIn interaction;
-no remote widget, SPA, SSR adapter or runtime feature flag is shipped.
-The minimal styles in `src/styles/global.css` implement approved Design Baseline v3;
-its semantic variables are a starting point, not the final Penpot design system.
+The application is a single static Astro package. `src/pages/index.astro`,
+`src/pages/proyectos/[slug].astro` and `src/pages/404.astro` compose `BaseLayout.astro` with
+the texts in `src/content/`. `src/lib/structured-data.ts` connects WebSite and Person
+entities, validates HTTPS URLs and escapes less-than characters before embedding JSON-LD.
+The pages ship no client script and request nothing from other sites.
 
 ## Configuration and dependencies
 
@@ -26,7 +24,7 @@ its semantic variables are a starting point, not the final Penpot design system.
 
 `@astrojs/check` and TypeScript validate separately from build. npm scripts expose each tool;
 there are no redundant linters, schema packages or icon libraries. Dependencies are development
-build/test tools; the public artifact is HTML/CSS with an inline SVG, JSON-LD and the small interaction module.
+build/test tools; the public artifact is HTML, CSS and JSON-LD.
 `scripts/check-runtime.mjs`, `check-branch.mjs`, `check-staged.mjs`, `check-push-commits.mjs`
 and `install-hooks.mjs` document their inputs and errors inline. Tests live in unit,
 integration and E2E directories, with intentional Git operations isolated in temporary repos.
@@ -55,21 +53,6 @@ was exercised here. `preview` uses `--ignore-lock` to keep Astro in the foregrou
 an agent is detected; strict port handling prevents silently testing a different endpoint.
 Stop a separate local server first. Test reports, browser traces and screenshots are ignored.
 
-## Public content and icon attribution
-
-Forks can change `src/content/site.ts` and `src/content/wip.ts` without replacing components.
-Only approved public name, site URL and LinkedIn URL appear in metadata. No environment
-variables are currently required; introduce safe `.env.example` documentation only if needed.
-Never put private CV source or credentials into source or static assets.
-
-The local `src/assets/linkedin.svg` is Font Awesome Free 7.0.0's `linkedin-in` brand icon:
-[source](https://github.com/FortAwesome/Font-Awesome/blob/7.0.0/svgs/brands/linkedin-in.svg),
-[license](https://github.com/FortAwesome/Font-Awesome/blob/7.0.0/LICENSE.txt).
-Copyright 2025 Fonticons, Inc.; SVG icons use CC BY 4.0. The upstream attribution comment is
-preserved, and the icon is rendered decoratively in the approved size/current text color.
-The application MIT license does not grant LinkedIn trademark rights; use this mark only to
-identify the profile destination, without implying endorsement.
-
 ## Delivery boundary
 
 Hosting, DNS, GitHub Actions, credentials and paid services are deliberately unconfigured.
@@ -85,41 +68,7 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 `allowScripts.lefthook: false` suppresses duplicate dependency postinstall; the project
 `prepare` entry point performs the explicit, documented hook installation instead.
 
-Design Baseline v3 uses a 24px message and a blue `#0A66C2` profile icon. The heading
-fills the message-defined width with native CSS `text-fit: grow` where supported; its
-inline-size containment prevents the heading itself from establishing that width. The
-semantic text remains CSS-fitted without a text-sizing script. Other browsers retain
-the readable 5rem fallback; exact width matching is verified in the approved Chromium matrix.
-
-Browser light/dark preference controls the page background and text using semantic CSS
-variables and `prefers-color-scheme`. The focus outline follows the foreground token;
-the blue profile accent stays constant. Changes apply live without scripts or stored settings.
-
-## LinkedIn invitation and activation
-
-`src/lib/linkedin-motion.ts` generates six bounded random particle trajectories, decides which
-clicks can be enhanced, and owns the one-shot 600ms launch timer. `src/scripts/linkedin-link.ts`
-connects that behavior to existing native anchors, removes particles when reduced motion is
-requested, and announces launch feedback through a status region. The Astro component bundles
-that local entry point; Astro may inline a sufficiently small module into the built HTML.
-There are no animation dependencies, external requests or stored visitor preferences.
-
-The 44px circular anchor stays stationary while the 24px icon sways and decorative dots
-converge into its translucent halo. Invitation animations repeat, pause on keyboard focus and use a stronger halo/glow in dark mode. Hover keeps the loop moving and intensifies blue in both themes.
-Click/Enter shows the rocket before same-tab navigation; repeated activation schedules only
-one navigation. Modified/middle clicks retain browser behavior, and disabling JavaScript
-leaves a functional native link. Reduced motion disables dots/sway and rocket movement,
-while retaining the static rocket feedback. Themes, spacing and focus colors remain shared.
-
-The callable launch controller also exposes `reset()`: it cancels its pending timeout
-and rearms one-shot activation. The browser entry clears launch feedback and the live
-announcement on `pagehide` and `pageshow`, so history snapshots and restored pages show
-the normal icon and accept another activation. No unload handler, forced reload or
-change to the browser's history is needed.
-
-## Personal website (003, in progress)
-
-The WIP page is still what gets built; the new pages wait for the approved design reference.
+## Content and pages
 
 - **Texts**: `contenido.md` is the source. `src/content/home.ts`, `projects.ts` and `ui.ts`
   copy it line by line, and `tests/integration/content.test.ts` fails if either side changes
@@ -129,3 +78,8 @@ The WIP page is still what gets built; the new pages wait for the approved desig
 - **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`.
 - **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
   share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
+  Share images do not exist yet, so pages do not declare one.
+- **Styles**: design reference v0 is the browser default. `src/styles/global.css` adds only
+  wrapping, link target size and the skip link; Tailwind is installed but not imported.
+- **Portrait**: not supplied yet, so no component renders one.
+- **Hosting, pending**: set `assets.not_found_handling` to `"404-page"` in `wrangler.jsonc`.

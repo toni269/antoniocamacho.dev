@@ -17,8 +17,6 @@ const labels = new Set([
   'Tienda',
   'Textos pequeños',
   'Descripción de la foto',
-  // Pending: the owner has not confirmed whether this is also the visible heading.
-  'Página no encontrada',
   // The email link is omitted until there is an address.
   ...(siteIdentity.email ? [] : ['Correo']),
 ]);
@@ -62,6 +60,7 @@ function published(): string[] {
     ui.backHome,
     ui.goContact,
     ui.skipToContent,
+    ui.notFoundHeading,
     ui.notFoundMessage,
     ui.backHome,
     ui.portraitAlt,

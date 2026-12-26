@@ -1,23 +1,55 @@
 ---
-// Static document shell; identity is shared with the visible link; motion is enhanced by its own component.
+// Document shell shared by every page. Without `path` the page is not indexed (not-found).
 import '../styles/global.css';
 import { siteIdentity } from '../content/site';
+import { ui, type PageMeta } from '../content/ui';
+import { pageMeta } from '../lib/page-meta';
 import {
   buildStructuredData,
   serializeStructuredData,
 } from '../lib/structured-data';
+
+interface Props {
+  path?: PageMeta['path'];
+  title?: string;
+}
+
+const { path, title } = Astro.props;
+const meta = path ? pageMeta(path) : undefined;
 const graph = serializeStructuredData(buildStructuredData(siteIdentity));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WIP | {siteIdentity.siteName}</title>
+    <title>{meta?.title ?? title}</title>
+    {meta ? (
+      <>
+        <meta name="description" content={meta.description} />
+        <link rel="canonical" href={meta.canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={meta.description} />
+        <meta property="og:url" content={meta.canonical} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
     <script type="application/ld+json" set:html={graph} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#contenido">
+      {ui.skipToContent}
+    </a>
+    <header>
+      {path !== '/' && <a href="/">{ui.backHome}</a>}
+      <a href={path === '/' ? '#contacto' : '/#contacto'}>{ui.goContact}</a>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
   </body>
 </html>

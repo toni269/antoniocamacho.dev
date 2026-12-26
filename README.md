@@ -1,7 +1,7 @@
 # antoniocamacho.dev
 
-Open-source personal portfolio and resume built with Astro. The current foundation is a
-static WIP page; the final portfolio and delivery infrastructure are separate features.
+Open-source personal website built with Astro: a home page and three project pages, in
+Spanish. Visual design and delivery infrastructure are still to come.
 
 ## Fresh clone
 
@@ -57,8 +57,7 @@ administrator permissions). Stop any preview occupying port 4321 before E2E; tes
 Run either `build` then `test:e2e`, or `quality:full`; the aggregate already builds.
 
 See [contributing](CONTRIBUTING.md), [architecture/tooling](docs/development.md),
-[testing evidence](docs/testing.md) and the [feature plan](specs/001-project-foundations-wip/plan.md).
-For forks, replace public identity in `src/content/site.ts` and visible text in
-`src/content/wip.ts`; keep private CV material and secrets outside the repository.
-The application uses the MIT license; the LinkedIn icon has separate attribution described
-in the development guide.
+[testing evidence](docs/testing.md) and the [feature plan](specs/003-personal-website/plan.md).
+For forks, replace the identity in `src/content/site.ts` and the texts in `contenido.md` and
+`src/content/`; keep private CV material and secrets outside the repository.
+The application uses the MIT license.
