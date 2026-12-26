@@ -32,3 +32,5 @@ predeclared
 unvalidated
 trippable
 unstub
+pagehide
+pageshow

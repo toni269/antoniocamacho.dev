@@ -39,6 +39,14 @@ export function enhanceLinkedInLinks(): void {
       },
       (destination) => window.location.assign(destination),
     );
+    /** Clear transient DOM/timer state before a history snapshot and on document restoration. */
+    const resetLaunch = () => {
+      launch.reset();
+      delete link.dataset.launching;
+      status.textContent = '';
+    };
+    window.addEventListener('pagehide', resetLaunch);
+    window.addEventListener('pageshow', resetLaunch);
     link.addEventListener('click', (event) => {
       if (
         !shouldHandleActivation(event) ||

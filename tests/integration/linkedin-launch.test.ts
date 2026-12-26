@@ -25,3 +25,28 @@ it('shows launch feedback before navigating once to the confirmed profile after 
   vi.runAllTimers();
   expect(navigate).toHaveBeenCalledTimes(1);
 });
+
+it('cancels pending navigation and permits a fresh one-shot launch after restoration', () => {
+  vi.useFakeTimers();
+  const navigate = vi.fn();
+  const feedback = vi.fn();
+  const launch = createProfileLaunch(
+    siteIdentity.linkedInUrl,
+    feedback,
+    navigate,
+  );
+  launch();
+  vi.advanceTimersByTime(300);
+  launch.reset();
+  vi.runAllTimers();
+  expect(navigate).not.toHaveBeenCalled();
+  launch();
+  launch();
+  vi.advanceTimersByTime(600);
+  expect(feedback).toHaveBeenCalledTimes(2);
+  expect(navigate).toHaveBeenCalledExactlyOnceWith(siteIdentity.linkedInUrl);
+  launch.reset();
+  launch();
+  vi.advanceTimersByTime(600);
+  expect(navigate).toHaveBeenCalledTimes(2);
+});
