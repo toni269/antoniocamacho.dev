@@ -296,3 +296,8 @@ adding the Spanish dictionary, the six configuration tests passed.
 T005–T010: with empty content modules, the three content tests and two contact-link tests
 failed on their assertions (no published lines, no projects, no links). After adding the
 modules, all passed; the text test compares the published lines with `contenido.md` in order.
+
+T030, T031, T035, T036: page metadata, identity, sitemap and robots assertions (six cases)
+failed against empty implementations and passed once implemented. All 44 browser tests passed
+on port 4451, since another server held 4321. The `page-meta` library exists; T034 stays open
+until the layout uses it.

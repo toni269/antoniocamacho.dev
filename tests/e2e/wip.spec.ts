@@ -101,7 +101,10 @@ test('built WIP content, design, profile and identity meet the public contract',
   expect(person).toMatchObject({
     '@type': 'Person',
     name: 'Antonio Camacho Mira',
-    sameAs: ['https://www.linkedin.com/in/antonio-camacho-mira/'],
+    sameAs: [
+      'https://www.linkedin.com/in/antonio-camacho-mira/',
+      'https://github.com/toni269',
+    ],
   });
   expect(
     await page.locator('script:not([type="application/ld+json"])').count(),

@@ -116,3 +116,16 @@ and rearms one-shot activation. The browser entry clears launch feedback and the
 announcement on `pagehide` and `pageshow`, so history snapshots and restored pages show
 the normal icon and accept another activation. No unload handler, forced reload or
 change to the browser's history is needed.
+
+## Personal website (003, in progress)
+
+The WIP page is still what gets built; the new pages wait for the approved design reference.
+
+- **Texts**: `contenido.md` is the source. `src/content/home.ts`, `projects.ts` and `ui.ts`
+  copy it line by line, and `tests/integration/content.test.ts` fails if either side changes
+  alone. Edit both together. Bracketed lines are notes and are never published.
+- **Contact**: `siteIdentity.email` in `src/content/site.ts` is empty; the "Correo" link appears
+  once it is filled in and `contenido.md` carries the address on its "Correo" line.
+- **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`.
+- **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
+  share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
