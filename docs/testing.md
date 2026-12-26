@@ -257,3 +257,32 @@ complete foundation feature: FR-001–FR-012, SC-001–SC-008 and T001–T057, i
 subsequent approved visual/interaction refinements. Git history supplies the commit SHA.
 The constitution remains unchanged. Generated artifacts, reports, local configuration and
 dependencies are excluded. Publishing, merging and pushing are not authorized by this step.
+
+## LinkedIn history restoration correction (002)
+
+The owner reported rocket feedback persisting after browser Back navigation. The
+controller previously retained its one-shot flag and the browser entry retained
+`data-launching` and its opening announcement. The correction has its own spec,
+plan and tasks under `specs/002-linkedin-history-state/`.
+
+A new timer test first encountered an absent reset API; that setup failure is not
+counted as red evidence. With an inert reset interface, its behavioral assertion
+then failed because the cancelled navigation still executed once. The built-browser
+restoration assertion also failed because the rocket remained visible after persisted
+page lifecycle events. The reset implementation cancels the timeout, rearms activation
+and clears transient DOM/status state on document exit and restoration.
+
+All 28 unit/integration tests passed across 12 files. All 33 built-site Chromium cases
+passed across mobile, landscape and desktop, including
+persisted lifecycle dispatch with pending timer cancellation, real Back navigation and
+repeat profile activation. Explicit lifecycle dispatch covers retained state even when
+an automated navigation reloads rather than using the browser's back/forward cache;
+the real Back test does not claim that the cache was necessarily used. External profile
+responses were intercepted. The production build, lint, static/types with zero diagnostics,
+spelling and formatting checks on correction-owned files passed. The existing local server
+on port 4321 was preserved; acceptance used an isolated preview on port 4451.
+
+The global `quality` command stopped at formatting because the owner's existing,
+untracked `wrangler.jsonc` does not pass Prettier. Hosting setup files were preserved
+without edits; this result is not reported as a passing global quality run. No commit,
+push, deployment or change to the public site was performed by this correction.

@@ -110,3 +110,9 @@ Click/Enter shows the rocket before same-tab navigation; repeated activation sch
 one navigation. Modified/middle clicks retain browser behavior, and disabling JavaScript
 leaves a functional native link. Reduced motion disables dots/sway and rocket movement,
 while retaining the static rocket feedback. Themes, spacing and focus colors remain shared.
+
+The callable launch controller also exposes `reset()`: it cancels its pending timeout
+and rearms one-shot activation. The browser entry clears launch feedback and the live
+announcement on `pagehide` and `pageshow`, so history snapshots and restored pages show
+the normal icon and accept another activation. No unload handler, forced reload or
+change to the browser's history is needed.

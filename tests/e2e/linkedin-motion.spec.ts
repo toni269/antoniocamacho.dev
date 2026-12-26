@@ -1,6 +1,58 @@
 import { expect, test } from '@playwright/test';
 
 const profile = 'https://www.linkedin.com/in/antonio-camacho-mira/';
+
+test('restored page clears rocket feedback and cancels a pending launch', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const link = page.getByRole('link');
+  await expect(link).toHaveAttribute('data-enhanced', 'true');
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1_000));
+  await link.click();
+  await expect(link.locator('[data-rocket]')).toBeVisible();
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new PageTransitionEvent('pagehide', { persisted: true }),
+    );
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', { persisted: true }),
+    );
+  });
+  await expect(link.locator('[data-rocket]')).toBeHidden();
+  await expect(link.locator('svg')).toBeVisible();
+  await expect(page.getByRole('status')).toBeEmpty();
+  await page.clock.runFor(1_000);
+  await expect(page).not.toHaveURL(profile);
+  await page.route('https://www.linkedin.com/**', (route) =>
+    route.fulfill({ body: 'Offline profile fixture.' }),
+  );
+  await link.click();
+  await expect(link.locator('[data-rocket]')).toBeVisible();
+  await page.clock.runFor(600);
+  await expect(page).toHaveURL(profile);
+});
+
+test('Back restores the icon and allows visiting the profile again', async ({
+  page,
+}) => {
+  await page.route('https://www.linkedin.com/**', (route) =>
+    route.fulfill({ body: 'Offline profile fixture.' }),
+  );
+  await page.goto('/');
+  const link = page.getByRole('link');
+  await link.click();
+  await expect(page).toHaveURL(profile);
+  await page.goBack();
+  await expect(link).toHaveAttribute('data-enhanced', 'true');
+  await expect(link.locator('[data-rocket]')).toBeHidden();
+  await expect(link.locator('svg')).toBeVisible();
+  await expect(page.getByRole('status')).toBeEmpty();
+  await link.press('Enter');
+  await expect(page).toHaveURL(profile);
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`random dots gather around a stationary 44px link and clicking shows a rocket before navigation (${colorScheme})`, async ({
     page,
