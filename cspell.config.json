@@ -31,7 +31,8 @@
     "playwright-report/**",
     "test-results/**",
     "package-lock.json",
-    "cspell-project-words.txt"
+    "cspell-project-words.txt",
+    "contenido.md"
   ],
   "useGitignore": true
 }
