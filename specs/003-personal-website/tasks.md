@@ -29,12 +29,12 @@ Pushing, merging and publishing are not part of these tasks.
 
 **Purpose**: Texts and site data that every story reads, then the design gate.
 
-- [ ] T005 Write `tests/integration/content.test.ts`: every published string is in `contenido.md`; every line of it is published or in an explicit list of labels and bracketed notes; no cost words; each project has `team` and `own` parts
-- [ ] T006 [P] Write `tests/unit/site.test.ts`: HTTPS addresses, and no "Correo" contact link while `Site.email` is absent (`data-model.md` `Site.email`, `Contact link.address`)
-- [ ] T007 Implement `src/content/site.ts` with `data-model.md` `Site.address`, `Site.LinkedIn`, `Site.GitHub`, `Site.email` and `Contact link.address`
-- [ ] T008 [P] Implement `src/content/home.ts` with the home texts in the order given by `data-model.md` `Home section.id` and `Home section.blocks`
-- [ ] T009 [P] Implement `src/content/projects.ts` with `data-model.md` `Project.slug`, `Project.title`, `Project.summary`, `Project.parts` and `Project.technologies`
-- [ ] T010 [P] Implement `src/content/ui.ts` with navigation labels, not-found texts and, from the titles section, `data-model.md` `Page meta.title` and `Page meta.description`
+- [X] T005 Write `tests/integration/content.test.ts`: every published string is in `contenido.md`; every line of it is published or in an explicit list of labels and bracketed notes; no cost words; each project has `team` and `own` parts
+- [X] T006 [P] Write `tests/unit/site.test.ts`: HTTPS addresses, and no "Correo" contact link while `Site.email` is absent (`data-model.md` `Site.email`, `Contact link.address`)
+- [X] T007 Implement `src/content/site.ts` with `data-model.md` `Site.address`, `Site.LinkedIn`, `Site.GitHub`, `Site.email` and `Contact link.address`
+- [X] T008 [P] Implement `src/content/home.ts` with the home texts in the order given by `data-model.md` `Home section.id` and `Home section.blocks`
+- [X] T009 [P] Implement `src/content/projects.ts` with `data-model.md` `Project.slug`, `Project.title`, `Project.summary`, `Project.parts` and `Project.technologies`
+- [X] T010 [P] Implement `src/content/ui.ts` with navigation labels, not-found texts and, from the titles section, `data-model.md` `Page meta.title` and `Page meta.description`
 - [ ] T011 Set `site`, `build.format: 'file'` and `trailingSlash: 'never'` in `astro.config.mjs` (research R2)
 - [ ] T012 [P] Add a 320 px project to `playwright.config.ts` and remove its forced dark color scheme, adjusting `tests/e2e/wip.spec.ts` so it still sets the scheme it needs
 - [ ] T013 (Owner) Supply two design references and what is liked in each; record them in `specs/003-personal-website/spec.md` under Clarifications

@@ -292,3 +292,7 @@ push, deployment or change to the public site was performed by this correction.
 T003: before configuration, both "reads ... as Spanish" cases failed: `contenido.md` was
 skipped (zero files checked) and correct Spanish under `src/content/` was rejected. After
 adding the Spanish dictionary, the six configuration tests passed.
+
+T005–T010: with empty content modules, the three content tests and two contact-link tests
+failed on their assertions (no published lines, no projects, no links). After adding the
+modules, all passed; the text test compares the published lines with `contenido.md` in order.
