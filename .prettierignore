@@ -6,7 +6,7 @@ playwright-report/
 test-results/
 package-lock.json
 .specify/
-.agents/
+.claude/skills/
 # Checklist ownership and executable task IDs must be preserved by implementation.
 specs/**/checklists/
 specs/**/tasks.md
