@@ -21,7 +21,7 @@ Pushing, merging and publishing are not part of these tasks.
 ## Phase 1: Setup
 
 - [X] T001 Create branch `feat/personal-website` from `develop` and commit the current `contenido.md`, `specs/003-personal-website/`, `cspell.config.json` and `cspell-project-words.txt`
-- [ ] T002 Add exact versions `@axe-core/playwright` 4.14.1, `@lhci/cli` 0.18.0 and `@cspell/dict-es-es` 3.0.10 as development dependencies in `package.json` and `package-lock.json`
+- [X] T002 Add exact versions `@axe-core/playwright` 4.14.1, `@lhci/cli` 0.18.0 and `@cspell/dict-es-es` 3.0.10 as development dependencies in `package.json` and `package-lock.json`
 - [ ] T003 Add a failing case to `tests/integration/configuration.test.ts`: a misspelled Spanish word in `contenido.md` or `src/content/` is rejected and correct Spanish is accepted
 - [ ] T004 In `cspell.config.json`, apply the Spanish dictionary (with English) to `contenido.md`, `src/content/**`, `src/pages/**`, `src/components/**` and `tests/**`, and remove the `contenido.md` exclusion (research R8)
 
