@@ -34,7 +34,7 @@ cli(import.meta.url, () => {
     );
   const owned = staged.filter(
     (path) =>
-      !path.startsWith('.agents/') &&
+      !path.startsWith('.claude/skills/') &&
       !path.startsWith('.specify/') &&
       path !== 'package-lock.json',
   );
@@ -44,7 +44,7 @@ cli(import.meta.url, () => {
   );
   const spell = staged.filter(
     (path) =>
-      !path.startsWith('.agents/') &&
+      !path.startsWith('.claude/skills/') &&
       (!path.startsWith('.specify/') ||
         path === '.specify/memory/constitution.md') &&
       /\.(?:[cm]?js|tsx?|astro|css|md|json|toml|ya?ml)$/.test(path) &&
