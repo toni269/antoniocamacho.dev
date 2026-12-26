@@ -35,8 +35,8 @@ Pushing, merging and publishing are not part of these tasks.
 - [X] T008 [P] Implement `src/content/home.ts` with the home texts in the order given by `data-model.md` `Home section.id` and `Home section.blocks`
 - [X] T009 [P] Implement `src/content/projects.ts` with `data-model.md` `Project.slug`, `Project.title`, `Project.summary`, `Project.parts` and `Project.technologies`
 - [X] T010 [P] Implement `src/content/ui.ts` with navigation labels, not-found texts and, from the titles section, `data-model.md` `Page meta.title` and `Page meta.description`
-- [ ] T011 Set `site`, `build.format: 'file'` and `trailingSlash: 'never'` in `astro.config.mjs` (research R2)
-- [ ] T012 [P] Add a 320 px project to `playwright.config.ts` and remove its forced dark color scheme, adjusting `tests/e2e/wip.spec.ts` so it still sets the scheme it needs
+- [X] T011 Set `site`, `build.format: 'file'` and `trailingSlash: 'never'` in `astro.config.mjs` (research R2)
+- [X] T012 [P] Add a 320 px project to `playwright.config.ts` and remove its forced dark color scheme, adjusting `tests/e2e/wip.spec.ts` so it still sets the scheme it needs
 - [ ] T013 (Owner) Supply two design references and what is liked in each; record them in `specs/003-personal-website/spec.md` under Clarifications
 - [ ] T014 (Owner approves) Draft the Penpot design reference (home and project page, narrow and wide, link and focus states, type, colors, self-hosted font) and record its version and approval in `specs/003-personal-website/plan.md`; decide there whether the LinkedIn animation stays
 

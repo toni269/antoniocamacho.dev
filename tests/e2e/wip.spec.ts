@@ -1,5 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
+// The WIP page follows the browser preference; its expectations start from dark.
+test.use({ colorScheme: 'dark' });
+
 /** Capture decoded unique initial response bodies, never browser timing or compression. */
 function inventory(page: Page) {
   const bodies = new Map<string, Promise<Buffer>>();

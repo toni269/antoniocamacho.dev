@@ -8,9 +8,12 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4321',
     trace: 'retain-on-failure',
-    colorScheme: 'dark',
   },
   projects: [
+    {
+      name: 'narrow',
+      use: { browserName: 'chromium', viewport: { width: 320, height: 640 } },
+    },
     {
       name: 'mobile',
       use: { browserName: 'chromium', viewport: { width: 360, height: 800 } },
