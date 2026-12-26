@@ -75,3 +75,4 @@ wcag
 fontsource
 wght
 portada
+Hyperlegible

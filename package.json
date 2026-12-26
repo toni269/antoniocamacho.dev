@@ -42,7 +42,7 @@
     "@commitlint/config-conventional": "21.2.3",
     "@cspell/dict-es-es": "3.0.10",
     "@eslint/js": "10.0.1",
-    "@fontsource-variable/source-serif-4": "6.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0",
     "@lhci/cli": "0.18.0",
     "@playwright/test": "1.64.1",
     "@tailwindcss/vite": "4.3.3",

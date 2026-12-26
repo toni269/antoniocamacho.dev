@@ -116,11 +116,11 @@ Each phase ends in reviewable commits; tests are written and seen failing first.
 link, wrapping)". Phase C is built against v0; phase B then defines version 1 and restyles.
 Share images (T033, T037) wait for version 1.
 
-**Design reference v1 (2026-12-27, provisional)**: delegated by the owner and defined in code
-(`src/styles/global.css`) instead of a Penpot file, replacing approved decision 8 for this
-version. One serif column (Source Serif 4, OFL, self-hosted), section headings in the margin
-from 60em, warm paper background, one accent color, and the owner's own work marked on project
-pages. Pending the owner's review.
+**Design reference v2 (2026-12-27, provisional)**: defined in code (`src/styles/global.css`)
+instead of a Penpot file. It replaces v1 (serif, cream, brick red), which the owner rejected as
+looking AI-made. Atkinson Hyperlegible Next (OFL, self-hosted), black on white, blue links,
+section rules, headings in the margin from 60em, and a marker on the labels of the owner's own
+work. Pending the owner's review.
 
 ## Test Strategy
 

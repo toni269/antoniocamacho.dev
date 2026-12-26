@@ -3,7 +3,10 @@ import { expect, test } from '@playwright/test';
 test('reads in its own typeface, served by the site', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('body')).toHaveCSS('font-family', /Source Serif 4/);
+  await expect(page.locator('body')).toHaveCSS(
+    'font-family',
+    /Atkinson Hyperlegible Next/,
+  );
   const fonts = await page.evaluate(() =>
     performance
       .getEntriesByType('resource')
@@ -26,15 +29,15 @@ test('puts section headings in the margin only when there is room', async ({
   else expect(heading.y + heading.height).toBeLessThanOrEqual(text.y);
 });
 
-test('marks the own work apart from the team work', async ({ page }) => {
+test('highlights the labels of the own work only', async ({ page }) => {
   await page.goto('/proyectos/mapas');
-  await expect(page.locator('[data-kind="own"]').first()).toHaveCSS(
-    'border-left-style',
-    'solid',
+  await expect(page.locator('[data-kind="own"] h2 span').first()).toHaveCSS(
+    'background-color',
+    'rgb(255, 228, 92)',
   );
-  await expect(page.locator('[data-kind="team"]').first()).toHaveCSS(
-    'border-left-style',
-    'none',
+  await expect(page.locator('[data-kind="team"] h2 span').first()).toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)',
   );
 });
 

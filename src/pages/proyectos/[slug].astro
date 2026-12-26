@@ -22,7 +22,9 @@ const { project } = Astro.props;
     <h1>{project.title}</h1>
     {project.parts.map((part) => (
       <section data-kind={part.kind}>
-        <h2>{part.label}</h2>
+        <h2>
+          <span>{part.label}</span>
+        </h2>
         <p>{part.text}</p>
         {part.list && (
           <ul>

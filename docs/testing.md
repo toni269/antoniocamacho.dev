@@ -312,3 +312,7 @@ Design reference v1 (T019): the typeface, margin-heading and own-work tests fail
 styles. A screenshot then showed the name indented twice on wide screens; an alignment test
 reproduced it before the fix. All 112 browser tests passed, including axe, and the home and a
 project page were reviewed at 360 and 1280 px.
+
+Design reference v2: the owner rejected v1 as looking AI-made. The typeface and highlighted
+own-work tests failed before the change; all 112 browser tests passed afterwards, including
+axe, and the home and a project page were reviewed at 1280 px.

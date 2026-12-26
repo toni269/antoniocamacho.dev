@@ -1,20 +1,19 @@
 /*
- * Design reference v1 (provisional, chosen at the owner's request): a well set article.
- * One serif column, section headings in the margin on wide screens, one accent color.
+ * Design reference v2 (provisional): plain and legible. Atkinson Hyperlegible, designed for
+ * low vision, black on white, browser-like blue links and a marker on the owner's own work.
  */
-@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 
 :root {
   color-scheme: light;
-  --paper: #fbf9f4;
-  --ink: #211f1b;
-  --muted: #59544b;
-  --rule: #d8d2c4;
-  --accent: #8a3324;
+  --paper: #fff;
+  --ink: #111;
+  --link: #0b3dbb;
+  --marker: #ffe45c;
   --measure: 35rem;
   --margin: 13rem;
   --gutter: 3rem;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
 }
 
 body {
@@ -30,7 +29,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -38,8 +37,9 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  background: var(--marker);
 }
 main:focus {
   outline: none;
@@ -75,20 +75,18 @@ h3 {
 h1 {
   margin: 2.5rem 0 1rem;
   font-size: 2.5rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 h2 {
   margin: 0 0 1.5rem;
-  color: var(--muted);
   font-size: 1.25rem;
-  font-style: italic;
-  font-weight: 500;
+  font-weight: 800;
 }
 h3 {
   margin: 2.25rem 0 0.5rem;
-  font-size: 1.375rem;
-  font-weight: 650;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 h2 + h3,
 h2 + article h3 {
@@ -105,10 +103,6 @@ ul {
 li {
   margin-block-end: 0.5rem;
 }
-li::marker {
-  color: var(--muted);
-}
-
 /* WCAG 2.2 target size: stacked links need at least 24px of height. */
 li > a,
 article p > a {
@@ -116,11 +110,16 @@ article p > a {
   padding-block: 0.25rem;
 }
 
+/* A full-width rule says where each part of the home page starts. */
 main > section {
-  margin-block-start: 4rem;
+  margin-block-start: 3.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 3px solid var(--ink);
 }
 #portada {
   margin-block-start: 0;
+  padding-block-start: 0;
+  border: 0;
 }
 #portada p {
   font-size: 1.375rem;
@@ -128,7 +127,7 @@ main > section {
 }
 #proyectos article {
   padding-block: 1.5rem 0.5rem;
-  border-block-start: 1px solid var(--rule);
+  border-block-start: 1px solid var(--ink);
 }
 #proyectos article h3 {
   margin-block-start: 0;
@@ -141,36 +140,26 @@ main > section {
   list-style: none;
 }
 
-/* Project pages: the owner's own work carries the accent, the team's does not. */
+/* Project pages: only the labels of the owner's own work are highlighted. */
 article > section {
   margin-block-start: 2.5rem;
 }
 article > section h2 {
   margin-block-end: 0.5rem;
-  color: var(--ink);
-  font-style: normal;
-  font-weight: 650;
 }
-[data-kind='own'] {
-  padding-inline-start: 1rem;
-  border-inline-start: 3px solid var(--accent);
-}
-[data-kind='own'] h2 {
-  color: var(--accent);
-}
-[data-kind='own'] + [data-kind='own'] {
-  margin-block-start: 0;
-  padding-block-start: 1rem;
+[data-kind='own'] h2 span {
+  padding-inline: 0.2em;
+  background: var(--marker);
+  box-decoration-break: clone;
 }
 main > article > p {
   margin-block-start: 2.5rem;
-  color: var(--muted);
   font-size: 1rem;
 }
 main > ul {
   margin-block-start: 3rem;
   padding: 1.5rem 0 0;
-  border-block-start: 1px solid var(--rule);
+  border-block-start: 3px solid var(--ink);
   list-style: none;
 }
 
@@ -191,7 +180,6 @@ main > ul {
   main > section > h2 {
     grid-column: 1;
     margin: 0;
-    text-align: end;
   }
   main > h1,
   main > p,

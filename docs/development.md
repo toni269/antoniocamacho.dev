@@ -79,8 +79,8 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 - **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
   share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
   Share images do not exist yet, so pages do not declare one.
-- **Styles**: `src/styles/global.css` holds the provisional design reference v1; its colors and
-  widths are variables at the top. The typeface comes from `@fontsource-variable/source-serif-4`
+- **Styles**: `src/styles/global.css` holds the provisional design reference v2; its colors and
+  widths are variables at the top. The typeface comes from `@fontsource-variable/atkinson-hyperlegible-next`
   (OFL-1.1) and is served by the site. Tailwind is installed but not imported.
 - **Portrait**: not supplied yet, so no component renders one.
 - **Hosting, pending**: set `assets.not_found_handling` to `"404-page"` in `wrangler.jsonc`.
