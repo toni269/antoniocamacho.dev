@@ -307,3 +307,8 @@ the WIP page (missing sections, titles and project addresses). After implementin
 the accessibility audit still failed on every page with links in lists (`target-size`, WCAG
 2.2); link padding fixed it. All 96 browser tests then passed at 320, 360, 800 and 1440 px,
 on port 4451. The home page was reviewed at 360 px. Not done: Lighthouse, screen readers.
+
+Design reference v1 (T019): the typeface, margin-heading and own-work tests failed before the
+styles. A screenshot then showed the name indented twice on wide screens; an alignment test
+reproduced it before the fix. All 112 browser tests passed, including axe, and the home and a
+project page were reviewed at 360 and 1280 px.

@@ -1,15 +1,63 @@
 /*
- * Design reference v0: browser default styles. Only what accessibility needs is added;
- * the visual design comes later and replaces this file.
+ * Design reference v1 (provisional, chosen at the owner's request): a well set article.
+ * One serif column, section headings in the margin on wide screens, one accent color.
  */
+@import '@fontsource-variable/source-serif-4/wght.css';
+
+:root {
+  color-scheme: light;
+  --paper: #fbf9f4;
+  --ink: #211f1b;
+  --muted: #59544b;
+  --rule: #d8d2c4;
+  --accent: #8a3324;
+  --measure: 35rem;
+  --margin: 13rem;
+  --gutter: 3rem;
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+}
+
 body {
+  margin: 0 auto;
+  max-width: var(--measure);
+  padding: 0 1.25rem 5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.125rem;
+  line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
 }
 
 header {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: flex-end;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+  font-size: 1rem;
+}
+header a {
+  padding-block: 0.25rem;
+}
+header a[href='/'] {
+  margin-inline-end: auto;
 }
 
 /* Off screen until it receives keyboard focus. */
@@ -18,8 +66,137 @@ header {
   left: -100vw;
 }
 
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  margin: 2.5rem 0 1rem;
+  font-size: 2.5rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+h2 {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 500;
+}
+h3 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+h2 + h3,
+h2 + article h3 {
+  margin-block-start: 0;
+}
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+ul {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.1rem;
+}
+li {
+  margin-block-end: 0.5rem;
+}
+li::marker {
+  color: var(--muted);
+}
+
 /* WCAG 2.2 target size: stacked links need at least 24px of height. */
-li > a {
+li > a,
+article p > a {
   display: inline-block;
   padding-block: 0.25rem;
+}
+
+main > section {
+  margin-block-start: 4rem;
+}
+#portada {
+  margin-block-start: 0;
+}
+#portada p {
+  font-size: 1.375rem;
+  line-height: 1.45;
+}
+#proyectos article {
+  padding-block: 1.5rem 0.5rem;
+  border-block-start: 1px solid var(--rule);
+}
+#proyectos article h3 {
+  margin-block-start: 0;
+}
+#contacto ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Project pages: the owner's own work carries the accent, the team's does not. */
+article > section {
+  margin-block-start: 2.5rem;
+}
+article > section h2 {
+  margin-block-end: 0.5rem;
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 650;
+}
+[data-kind='own'] {
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--accent);
+}
+[data-kind='own'] h2 {
+  color: var(--accent);
+}
+[data-kind='own'] + [data-kind='own'] {
+  margin-block-start: 0;
+  padding-block-start: 1rem;
+}
+main > article > p {
+  margin-block-start: 2.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+main > ul {
+  margin-block-start: 3rem;
+  padding: 1.5rem 0 0;
+  border-block-start: 1px solid var(--rule);
+  list-style: none;
+}
+
+/* Room for a margin column: headings move beside their text. */
+@media (min-width: 60em) {
+  body {
+    max-width: calc(var(--margin) + var(--gutter) + var(--measure));
+  }
+  main > section {
+    display: grid;
+    grid-template-columns: var(--margin) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  main > section > * {
+    grid-column: 2;
+  }
+  main > section > h2 {
+    grid-column: 1;
+    margin: 0;
+    text-align: end;
+  }
+  main > h1,
+  main > p,
+  main > article,
+  main > ul {
+    margin-inline-start: calc(var(--margin) + var(--gutter));
+  }
 }

@@ -24,6 +24,8 @@ as a narrative, not an online résumé.
 - Q: Does the content wait for the visual design? → A: No. The owner asked to focus on content
   now and design later. Pages are first built with browser default styles (design reference
   v0); FR-016 to FR-018 and FR-026 apply to the later design.
+- Q: Which design is used while there are no references? → A: The owner asked for a generic
+  one chosen by the implementer to be attractive to HR readers. It is provisional.
 - Q: Can the site be published without the email address or the portrait? → A: Yes. It is
   published without the "Correo" link and without the portrait, leaving no visible gaps; both
   are added later.

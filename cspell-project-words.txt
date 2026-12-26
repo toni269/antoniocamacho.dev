@@ -72,3 +72,6 @@ refactorizamos
 linkedin
 execpath
 wcag
+fontsource
+wght
+portada

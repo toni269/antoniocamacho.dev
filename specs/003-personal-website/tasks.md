@@ -58,7 +58,7 @@ reaches the contact links.
 ### Implementation
 
 - [X] T018 [US1] Implement `src/layouts/BaseLayout.astro`: `lang="es"`, "Saltar al contenido", header navigation, landmarks, existing structured data
-- [ ] T019 [US1] Implement tokens, typography, focus and responsive rules from the approved design in `src/styles/global.css`, adding the chosen font files under `src/assets/fonts/`
+- [X] T019 [US1] Implement tokens, typography, focus and responsive rules from the approved design in `src/styles/global.css`, adding the chosen font files under `src/assets/fonts/`
 - [X] T020 [US1] Implement `src/components/ContactLinks.astro` from `data-model.md` `Contact link.label` and `Contact link.address`
 - [X] T021 [US1] Implement `src/pages/index.astro` with the six sections, `#contacto` and project summaries whose links are described by their project title (`contracts/pages.md`)
 - [ ] T022 [US1] Add `src/components/Portrait.astro` rendering nothing without a file, per `data-model.md` `Portrait.file` and `Portrait.alternative text`, with reserved size and high priority when present
