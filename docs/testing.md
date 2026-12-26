@@ -316,3 +316,8 @@ project page were reviewed at 360 and 1280 px.
 Design reference v2: the owner rejected v1 as looking AI-made. The typeface and highlighted
 own-work tests failed before the change; all 112 browser tests passed afterwards, including
 axe, and the home and a project page were reviewed at 1280 px.
+
+Design reference v3: the owner chose IBM Plex and the "Bosque" colors, with light and dark
+themes. The typeface, monospace and per-theme color tests failed before the change.
+All 144 browser tests passed afterwards, including axe in both themes. A font-file test failed
+while the packages' full stylesheets published eight files, and passed with the two used.

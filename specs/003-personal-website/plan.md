@@ -116,11 +116,11 @@ Each phase ends in reviewable commits; tests are written and seen failing first.
 link, wrapping)". Phase C is built against v0; phase B then defines version 1 and restyles.
 Share images (T033, T037) wait for version 1.
 
-**Design reference v2 (2026-12-27, provisional)**: defined in code (`src/styles/global.css`)
-instead of a Penpot file. It replaces v1 (serif, cream, brick red), which the owner rejected as
-looking AI-made. Atkinson Hyperlegible Next (OFL, self-hosted), black on white, blue links,
-section rules, headings in the margin from 60em, and a marker on the labels of the owner's own
-work. Pending the owner's review.
+**Design reference v3 (2026-12-27, chosen by the owner)**: the owner compared three typefaces
+and three palettes on their own texts and chose IBM Plex (Sans, with Mono for home section names
+and technologies) and the "Bosque" colors, light `#f7f9f7`/`#1e2721`/`#1c6644` and dark
+`#141a17`/`#d8e0da`/`#85cfa4`. The theme follows the device preference; there is no button.
+Defined in `src/styles/global.css`, replacing v1 and v2, both rejected.
 
 ## Test Strategy
 

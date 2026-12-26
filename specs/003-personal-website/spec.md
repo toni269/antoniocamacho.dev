@@ -26,6 +26,10 @@ as a narrative, not an online résumé.
   v0); FR-016 to FR-018 and FR-026 apply to the later design.
 - Q: Which design is used while there are no references? → A: The owner asked for a generic
   one chosen by the implementer to be attractive to HR readers. It is provisional.
+- Q: Which typeface and colors, and is there a dark theme? → A: IBM Plex with the "Bosque"
+  palette, in light and dark themes. The theme follows the device preference, with no button
+  (implementer's recommendation, applied as the owner did not choose otherwise). Dark mode is
+  now in scope; this replaces the earlier exclusion and assumption.
 - Q: Can the site be published without the email address or the portrait? → A: Yes. It is
   published without the "Correo" link and without the portrait, leaving no visible gaps; both
   are added later.
@@ -186,13 +190,13 @@ preview a shared link.
 
 ### Out of Scope
 
-Blog, English version, dark mode, analytics, cookies and contact form.
+Blog, English version, theme switch button, analytics, cookies and contact form.
 
 ### Superseded Behavior
 
 This feature replaces the WIP page's messages and Design Baseline v3 of feature 001, including
-its automatic dark theme and, unless the new design keeps it, the LinkedIn halo and rocket
-interaction (features 001 and 002). Their tests are updated accordingly.
+the LinkedIn halo and rocket interaction (features 001 and 002). Following the device's light or
+dark preference is kept. Their tests are updated accordingly.
 
 ### Content Gaps
 
@@ -233,7 +237,7 @@ The owner approved all of these on 2026-12-27.
 - An "action" is one click, tap or key activation; scrolling and moving focus do not count.
 - Contact destinations are the ones listed in `contenido.md`; the confirmed LinkedIn profile
   is among them.
-- Dropping dark mode means the site looks the same whatever the browser color preference.
+- The site follows the device's light or dark preference.
 - SC-001 is checked informally with five people.
 - Being indexable and well described is in scope; a particular search ranking is not
   guaranteed.

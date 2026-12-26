@@ -1,19 +1,46 @@
 /*
- * Design reference v2 (provisional): plain and legible. Atkinson Hyperlegible, designed for
- * low vision, black on white, browser-like blue links and a marker on the owner's own work.
+ * Design reference v3, chosen by the owner: IBM Plex with the "Bosque" colors. The monospaced
+ * face only names home sections and lists technologies. Follows the device's light or dark.
  */
-@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+/* Only the Latin files, which cover Spanish; the packages' stylesheets publish many more. */
+@font-face {
+  font-family: 'IBM Plex Sans Variable';
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2')
+    format('woff2');
+}
 
 :root {
-  color-scheme: light;
-  --paper: #fff;
-  --ink: #111;
-  --link: #0b3dbb;
-  --marker: #ffe45c;
+  color-scheme: light dark;
+  --paper: #f7f9f7;
+  --ink: #1e2721;
+  --muted: #515e55;
+  --link: #1c6644;
+  --marker: #d8eddf;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --measure: 35rem;
   --margin: 13rem;
   --gutter: 3rem;
-  font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans Variable', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141a17;
+    --ink: #d8e0da;
+    --muted: #98a79d;
+    --link: #85cfa4;
+    --marker: #23402f;
+  }
 }
 
 body {
@@ -74,19 +101,19 @@ h3 {
 }
 h1 {
   margin: 2.5rem 0 1rem;
-  font-size: 2.5rem;
-  font-weight: 800;
+  font-size: 2.25rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 h2 {
   margin: 0 0 1.5rem;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 650;
 }
 h3 {
   margin: 2.25rem 0 0.5rem;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 650;
 }
 h2 + h3,
 h2 + article h3 {
@@ -114,7 +141,13 @@ article p > a {
 main > section {
   margin-block-start: 3.5rem;
   padding-block-start: 1rem;
-  border-block-start: 3px solid var(--ink);
+  border-block-start: 1px solid var(--muted);
+}
+main > section > h2 {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 400;
 }
 #portada {
   margin-block-start: 0;
@@ -127,7 +160,7 @@ main > section {
 }
 #proyectos article {
   padding-block: 1.5rem 0.5rem;
-  border-block-start: 1px solid var(--ink);
+  border-block-start: 1px solid var(--muted);
 }
 #proyectos article h3 {
   margin-block-start: 0;
@@ -154,12 +187,14 @@ article > section h2 {
 }
 main > article > p {
   margin-block-start: 2.5rem;
-  font-size: 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.95rem;
 }
 main > ul {
   margin-block-start: 3rem;
   padding: 1.5rem 0 0;
-  border-block-start: 3px solid var(--ink);
+  border-block-start: 1px solid var(--muted);
   list-style: none;
 }
 

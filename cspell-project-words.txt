@@ -76,3 +76,5 @@ fontsource
 wght
 portada
 Hyperlegible
+Bosque
+plex
