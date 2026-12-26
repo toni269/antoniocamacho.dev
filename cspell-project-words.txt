@@ -64,3 +64,10 @@ resvg
 unreviewed
 hicimos
 lighthouserc
+Holo
+Laravel
+configurables
+Mapbox
+refactorizamos
+linkedin
+execpath

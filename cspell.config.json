@@ -1,6 +1,19 @@
 {
   "version": "0.2",
   "language": "en",
+  "import": ["@cspell/dict-es-es/cspell-ext.json"],
+  "overrides": [
+    {
+      "filename": [
+        "contenido.md",
+        "src/content/**",
+        "src/pages/**",
+        "src/components/**",
+        "tests/**"
+      ],
+      "language": "en,es"
+    }
+  ],
   "files": [
     "src/**/*.{astro,ts,css}",
     "scripts/**/*.mjs",
@@ -31,8 +44,7 @@
     "playwright-report/**",
     "test-results/**",
     "package-lock.json",
-    "cspell-project-words.txt",
-    "contenido.md"
+    "cspell-project-words.txt"
   ],
   "useGitignore": true
 }

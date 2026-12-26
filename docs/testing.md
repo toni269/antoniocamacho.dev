@@ -286,3 +286,9 @@ The global `quality` command stopped at formatting because the owner's existing,
 untracked `wrangler.jsonc` does not pass Prettier. Hosting setup files were preserved
 without edits; this result is not reported as a passing global quality run. No commit,
 push, deployment or change to the public site was performed by this correction.
+
+## Personal website (003)
+
+T003: before configuration, both "reads ... as Spanish" cases failed: `contenido.md` was
+skipped (zero files checked) and correct Spanish under `src/content/` was rejected. After
+adding the Spanish dictionary, the six configuration tests passed.

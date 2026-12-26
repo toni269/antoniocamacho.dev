@@ -113,3 +113,25 @@ it('strict tooling types reject a genuine incompatible value', () =>
     expect(result.status).toBe(2);
     expect(String(result.stdout)).toContain('not assignable');
   }));
+
+// The stdin path selects the same per-file settings as a real file, without writing one.
+it.each(['contenido.md', 'src/content/sample.ts'])(
+  'spell checking reads %s as Spanish',
+  (path) => {
+    const check = (input: string) =>
+      spawnSync(
+        process.execPath,
+        [
+          resolve(root, 'node_modules/cspell/bin.mjs'),
+          '--no-progress',
+          `stdin://${resolve(root, path)}`,
+        ],
+        { cwd: root, encoding: 'utf8', input },
+      );
+    const valid = check('Desarrollador de páginas para la inmobiliaria.\n');
+    expect(valid.stderr + valid.stdout).toContain('Files checked: 1');
+    expect(valid.status).toBe(0);
+    // cspell:disable-next-line
+    expect(check('Desarrolador de pajinas.\n').status).toBe(1);
+  },
+);
