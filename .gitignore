@@ -156,3 +156,6 @@ mise.local.toml
 lefthook-local.yml
 .DS_Store
 Thumbs.db
+
+# Wrangler local files
+.wrangler/
