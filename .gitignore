@@ -159,3 +159,6 @@ Thumbs.db
 
 # Wrangler local files
 .wrangler/
+
+# Lighthouse CI reports
+.lighthouseci/

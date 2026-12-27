@@ -78,7 +78,9 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 - **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`.
 - **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
   share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
-  Share images do not exist yet, so pages do not declare one.
+- **Share images**: `npm run images:share` draws `public/og/` from the page titles and writes
+  `manifest.json`. Run it and commit the result after changing a title or the colors; a test
+  fails if the images' texts fall behind (it does not notice color changes).
 - **Styles**: `src/styles/global.css` holds the design reference v3 chosen by the owner; its colors and
   widths are variables at the top. The typeface comes from `@fontsource-variable/ibm-plex-sans` and `@fontsource/ibm-plex-mono`
   (OFL-1.1) and is served by the site. Tailwind is installed but not imported.

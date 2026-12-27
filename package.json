@@ -26,6 +26,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e:install": "playwright install chromium",
     "test:e2e": "playwright test",
+    "audit:lighthouse": "npm run build && lhci autorun",
     "lint:branch": "node scripts/check-branch.mjs",
     "lint:commits": "commitlint",
     "check:staged": "node scripts/check-staged.mjs",

@@ -321,3 +321,11 @@ Design reference v3: the owner chose IBM Plex and the "Bosque" colors, with ligh
 themes. The typeface, monospace and per-theme color tests failed before the change.
 All 144 browser tests passed afterwards, including axe in both themes. A font-file test failed
 while the packages' full stylesheets published eight files, and passed with the two used.
+
+Share images (T032, T033, T037): the image tests and the `og:image` browser assertions failed
+before the generator and tags existed. All 38 tests and 144 browser tests passed afterwards.
+
+Lighthouse (T038), local build, mobile defaults, median of three runs on `/` and the three
+project pages: performance 100, accessibility 100, best practices 96, SEO 100 on each. The
+only finding is a console 404 for `/favicon.ico`: the site has no icon. Local scores do not
+measure the real host.

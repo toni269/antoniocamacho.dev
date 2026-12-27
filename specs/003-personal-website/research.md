@@ -58,7 +58,8 @@ Checked on 2026-12-27.
 - **Decision**: `@axe-core/playwright` with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
   `wcag22aa` ([Playwright guide](https://playwright.dev/docs/accessibility-testing)).
   `@lhci/cli` 0.18.0 (Lighthouse 13.9.0) against the built site, mobile defaults, three runs,
-  minimum 0.95 per category, using Playwright's Chromium.
+  minimum 0.95 per category, using the installed Google Chrome: Playwright's Chromium cannot
+  start its sandbox on the owner's Linux, and the audit does not disable it.
 - **Rationale**: Repeatable and reusable later in CI. Automated checks do not replace the
   manual review.
 - **Alternatives**: Lighthouse from browser tools by hand (no record, not repeatable); the
