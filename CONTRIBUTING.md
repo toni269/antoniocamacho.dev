@@ -45,6 +45,7 @@ npm run quality:full
 
 Hooks can be bypassed. They are developer feedback, not authoritative merge enforcement.
 [CI](docs/development.md#continuous-integration) repeats the checks on GitHub; protecting
-`develop`/`main` so that it blocks a merge is a repository setting. Nothing deploys yet. Never commit credentials, private CV source, local
+`develop`/`main` so that it blocks a merge is a repository setting. A merge to `main` can then be
+[deployed](docs/development.md#deployment), after the owner approves it. Never commit credentials, private CV source, local
 configuration, dependencies, coverage or generated reports. See the development guide for
 PATH recovery and future delivery boundaries.
