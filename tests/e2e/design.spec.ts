@@ -94,3 +94,30 @@ test('puts the own work first on a project page', async ({ page }) => {
   );
   await expect(page.locator('.facts dt')).toHaveText(['Plazo', 'Tecnologías']);
 });
+
+test('does not redraw the text when its font arrives late', async ({
+  page,
+}) => {
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  const width = () =>
+    page.getByRole('heading', { level: 1 }).evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect().width;
+    });
+  await expect.poll(width).toBeGreaterThan(0);
+  await page.waitForTimeout(600);
+  const before = await width();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(1500);
+  expect(await width()).toBe(before);
+});
+
+test('asks for its font before the styles need it', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(1);
+});

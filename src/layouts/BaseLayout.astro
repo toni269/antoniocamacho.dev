@@ -1,5 +1,6 @@
 ---
 // Document shell shared by every page. Without `path` the page is not indexed (not-found).
+import fontUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { siteIdentity } from '../content/site';
 import { ui, type PageMeta } from '../content/ui';
@@ -24,6 +25,13 @@ const graph = serializeStructuredData(buildStructuredData(siteIdentity));
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={fontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>{meta?.title ?? title}</title>
     {meta ? (
       <>

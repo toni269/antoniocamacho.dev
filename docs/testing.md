@@ -351,3 +351,9 @@ placeholder is published.
 
 Clean install (T040), a fresh clone of commit 70224de: `npm ci`, `quality` (41 tests), build,
 156 browser tests (on port 4451) and the Lighthouse audit passed; scores as above.
+
+First CI run (pull request 4): every step passed except Lighthouse, with performance 89 on the
+home page from a layout shift of 0.227 when the web font replaced the runner's system font.
+It did not show locally, where both fonts wrap alike. The font is now preloaded with
+`font-display: optional`; tests for the preload and for late redrawing failed on the old
+behavior and passed with the fix.

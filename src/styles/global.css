@@ -8,7 +8,8 @@
 @font-face {
   font-family: 'Schibsted Grotesk Variable';
   font-weight: 400 900;
-  font-display: swap;
+  /* Preloaded; if it still arrives late, this visit keeps the system font and nothing moves. */
+  font-display: optional;
   src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2')
     format('woff2');
 }
