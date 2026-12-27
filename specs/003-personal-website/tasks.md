@@ -98,15 +98,15 @@ and return.
 
 - [X] T030 [P] [US3] Write `tests/unit/page-meta.test.ts`: unique title and description, absolute canonical and image addresses (`data-model.md` `Page meta.path`, `Page meta.share image`)
 - [X] T031 [P] [US3] Extend `tests/unit/structured-data.test.ts` and `tests/integration/identity.test.ts` to expect LinkedIn and GitHub in `sameAs`
-- [ ] T032 [P] [US3] Write `tests/e2e/discovery.spec.ts`: head tags of the four pages, `/sitemap.xml`, `/robots.txt`, share images of 1200×630
-- [ ] T033 [P] [US3] Write `tests/integration/share-images.test.ts`: the committed images match the current names and titles
+- [X] T032 [P] [US3] Write `tests/e2e/discovery.spec.ts`: head tags of the four pages, `/sitemap.xml`, `/robots.txt`, share images of 1200×630
+- [X] T033 [P] [US3] Write `tests/integration/share-images.test.ts`: the committed images match the current names and titles
 
 ### Implementation
 
 - [X] T034 [US3] Implement `src/lib/page-meta.ts` and use it in `src/layouts/BaseLayout.astro`
 - [X] T035 [P] [US3] Add GitHub to `sameAs` in `src/lib/structured-data.ts`
 - [X] T036 [P] [US3] Implement `src/pages/sitemap.xml.ts` and `public/robots.txt`
-- [ ] T037 [US3] Implement `scripts/generate-share-images.mjs` with its npm script in `package.json`, and commit the images and their text manifest under `public/og/` (research R4)
+- [X] T037 [US3] Implement `scripts/generate-share-images.mjs` with its npm script in `package.json`, and commit the images and their text manifest under `public/og/` (research R4)
 
 **Checkpoint**: All three stories work.
 
