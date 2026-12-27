@@ -62,7 +62,7 @@ reaches the contact links.
 - [X] T020 [US1] Implement `src/components/ContactLinks.astro` from `data-model.md` `Contact link.label` and `Contact link.address`
 - [X] T021 [US1] Implement `src/pages/index.astro` with the six sections, `#contacto` and project summaries whose links are described by their project title (`contracts/pages.md`)
 - [X] T022 [US1] Add `src/components/Portrait.astro` rendering nothing without a file, per `data-model.md` `Portrait.file` and `Portrait.alternative text`, with reserved size and high priority when present
-- [ ] T023 [US1] Confirm the not-found heading text with the owner, then implement `src/pages/404.astro`
+- [X] T023 [US1] Confirm the not-found heading text with the owner, then implement `src/pages/404.astro`
 - [X] T024 [US1] Remove the WIP page remains: `src/content/wip.ts`, `tests/e2e/wip.spec.ts`, and, unless T014 keeps the animation, `src/components/LinkedInLink.astro`, `src/scripts/linkedin-link.ts`, `src/lib/linkedin-motion.ts`, `src/assets/linkedin.svg`, `tests/unit/linkedin-motion.test.ts`, `tests/integration/linkedin-launch.test.ts`, `tests/e2e/linkedin-motion.spec.ts`
 
 **Checkpoint**: Home page complete and testable on its own. Project links lead nowhere until

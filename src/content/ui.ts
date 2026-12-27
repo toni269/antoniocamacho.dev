@@ -12,7 +12,7 @@ export const ui = {
   /** The label of the not-found text, used as its heading and title. */
   notFoundHeading: 'Página no encontrada',
   notFoundMessage:
-    'Esta página no existe. Puede que el enlace esté mal escrito o que la haya movido.',
+    'He buscado por dentro y esta página no está. Revisa la dirección o vuelve al inicio.',
   portraitAlt:
     'Antonio, con barba larga, señala la taza que tiene en la mano con cara divertida.',
 };

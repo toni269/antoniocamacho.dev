@@ -97,7 +97,7 @@ Volver al inicio
 Ir a contacto
 Saltar al contenido
 Página no encontrada
-Esta página no existe. Puede que el enlace esté mal escrito o que la haya movido.
+He buscado por dentro y esta página no está. Revisa la dirección o vuelve al inicio.
 Volver al inicio
 Descripción de la foto
 Antonio, con barba larga, señala la taza que tiene en la mano con cara divertida.
