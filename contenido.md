@@ -4,7 +4,20 @@ Antonio Camacho Mira
 Desarrollador frontend
 No me quedo tranquilo hasta entender cómo funciona algo.
 Ahora trabajo en el portal de una inmobiliaria internacional.
+Puedes ver lo que he construido, leer cómo acabé aquí o escribirme.
 [Foto: una con personalidad, como la de tu LinkedIn con la taza]
+Tres proyectos
+Cambiar todos los mapas en un mes
+Funcionaban bien, pero había que cambiar de proveedor en todo el frontend, y había que hacerlo antes de agosto.
+Visitar una casa sin salir de la tuya
+Fotos, vídeos y recorridos en 360 grados en una misma galería, para hacerte una idea antes de ir a verla.
+Una tienda que cada marca puede componer
+Un listado de productos que mezcla los resultados de búsqueda con contenido propio, sin que se note la costura.
+También he trabajado en
+• Un editor de páginas en React, hecho con Craft.js para una sección de financiación. Hacía falta una mano para llegar a la entrega, así que aprendí React desde cero, en cerca de un mes.
+• Las piezas de la interfaz del portal inmobiliario: botones, cuadrículas, campos de formulario y una subida de archivos hecha a medida, para que todo tenga el mismo aspecto. Muchas están también en Storybook.
+• La página de búsqueda de viviendas, renovada de arriba abajo y con filtros nuevos. Y, aparte, un cuadro de búsqueda con IA y pestañas configurables.
+• Portadas regionales que cada socio de la inmobiliaria puede personalizar.
 Mi historia
 Un ordenador roto
 Mi abuelo me regaló un ordenador por mi primera comunión. Yo lo rompía cada dos por tres, porque no sabía lo que hacía con él. Lo curioso es que siempre había una forma de arreglarlo, y yo no entendía cuál.
@@ -18,21 +31,6 @@ En julio de 2020 entré en la empresa en la que sigo hoy. Quería ser frontend, 
 Por fin, el frontend
 Mi puerta de entrada fue una web para contratar la luz: ya estaba en marcha, y yo la mantenía y le añadía pantallas. Después llegó la tienda online de una gran marca de moda y perfumería. Y después, el portal inmobiliario en el que trabajo ahora.
 Hoy trabajo sobre todo con Vue, Angular y Laravel. La caja negra ha cambiado, pero la curiosidad es la misma.
-Tres proyectos
-Cambiar todos los mapas en un mes
-Funcionaban bien, pero había que cambiar de proveedor en todo el frontend, y había que hacerlo antes de agosto.
-Leer la historia completa
-Visitar una casa sin salir de la tuya
-Fotos, vídeos y recorridos en 360 grados en una misma galería, para hacerte una idea antes de ir a verla.
-Leer la historia completa
-Una tienda que cada marca puede componer
-Un listado de productos que mezcla los resultados de búsqueda con contenido propio, sin que se note la costura.
-Leer la historia completa
-También he trabajado en
-• Un editor de páginas en React, hecho con Craft.js para una sección de financiación. Hacía falta una mano para llegar a la entrega, así que aprendí React desde cero, en cerca de un mes.
-• Las piezas de la interfaz del portal inmobiliario: botones, cuadrículas, campos de formulario y una subida de archivos hecha a medida, para que todo tenga el mismo aspecto. Muchas están también en Storybook.
-• La página de búsqueda de viviendas, renovada de arriba abajo y con filtros nuevos. Y, aparte, un cuadro de búsqueda con IA y pestañas configurables.
-• Portadas regionales que cada socio de la inmobiliaria puede personalizar.
 Cómo trabajo
 Aprendo y después lo cuento
 Cuando la IA llegó a nuestro proyecto, me puse a estudiar cómo usarla con criterio: con especificaciones claras y reglas que le digan qué hacer y qué no. Luego di varias clases online a mis compañeros para que todos pudiéramos aprovecharla.
@@ -61,6 +59,7 @@ Mi parte. La búsqueda de direcciones estaba repetida en varias partes de la web
 Lo más difícil. Los mapas no eran lo único que cambiaba. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y para nosotros todo eso era nuevo. Era como cambiar las ruedas y el motor en el mismo viaje.
 El resultado. La migración salió en el mes previsto.
 Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.
+Plazo: Un mes, antes de agosto
 Página 2. Visitar una casa sin salir de la tuya
 El problema. La ficha de una vivienda tiene muchos datos y muchas fotos. Quien la visita quiere hacerse una idea rápida de cómo es la casa antes de ir a verla.
 El proyecto. Entre todo el equipo renovamos la ficha entera. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.

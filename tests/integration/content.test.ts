@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { homeSections, type Block } from '../../src/content/home';
-import { projects, readMore } from '../../src/content/projects';
+import { projects } from '../../src/content/projects';
 import { contactLinks, siteIdentity } from '../../src/content/site';
 import { pages, ui } from '../../src/content/ui';
 
@@ -30,6 +30,8 @@ const expected = readFileSync('contenido.md', 'utf8')
 const blockLines = (block: Block): string[] => {
   if (block.type === 'paragraph') return [block.text];
   if (block.type === 'subsection') return [block.heading, ...block.paragraphs];
+  if (block.type === 'shortcuts')
+    return [block.parts.map((part) => part.text).join('')];
   return [block.heading, ...block.items.map((item) => `• ${item}`)];
 };
 
@@ -38,7 +40,7 @@ function published(): string[] {
   const home = homeSections.flatMap((section) => [
     section.heading,
     ...(section.id === 'projects'
-      ? projects.flatMap((p) => [p.title, p.summary, readMore])
+      ? projects.flatMap((p) => [p.title, p.summary])
       : []),
     ...section.blocks.flatMap(blockLines),
   ]);
@@ -49,6 +51,7 @@ function published(): string[] {
       ...(part.list ?? []).map((item) => `• ${item}`),
     ]),
     p.technologies,
+    ...(p.deadline ? [`Plazo: ${p.deadline}`] : []),
   ]);
   return [
     ...home,
@@ -84,5 +87,19 @@ it('separates the team work from the own work in the three projects', () => {
     const kinds = project.parts.map((part) => part.kind);
     expect(kinds).toContain('team');
     expect(kinds).toContain('own');
+  }
+});
+
+it('takes every margin note from the text beside it', () => {
+  const noted = homeSections
+    .flatMap((section) => section.blocks)
+    .filter((block) => block.type === 'subsection' && block.note);
+  expect(noted).toHaveLength(2);
+  for (const block of noted) {
+    if (block.type !== 'subsection' || !block.note) continue;
+    const { figure, text } = block.note;
+    expect(block.paragraphs.join(' ')).toContain(
+      figure ? `${figure} ${text}` : text,
+    );
   }
 });

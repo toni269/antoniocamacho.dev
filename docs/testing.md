@@ -334,3 +334,7 @@ Design reference v4 (T043): six of the new design tests failed on v3. All 38 tes
 browser tests passed afterwards, including axe in both themes. Lighthouse on the four pages:
 performance, accessibility and SEO 100, best practices 96 (missing icon). The home page was
 reviewed at 360 and 1280 px and a project page in dark at 800 px.
+
+Reader-first order (T046): the tests were changed before the pages. All tests passed except
+200% text at desktop width, where a margin note left the screen; a container query replaced the
+media query for the notes, and all 39 tests and 156 browser tests passed, including axe.

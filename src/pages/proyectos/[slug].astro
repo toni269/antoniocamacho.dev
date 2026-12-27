@@ -1,6 +1,6 @@
 ---
-// One page per project, with each part of the story under its own label.
-import { projects, type Project } from '../../content/projects';
+// One page per project: the challenge, then the own work, then the rest of the story.
+import { projects, technologyList, type Project } from '../../content/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
@@ -15,27 +15,45 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const challenge = project.parts.find((part) => part.label === 'El reto.');
+const rest = project.parts.filter((part) => part !== challenge);
+const groups = [
+  { className: 'mine', parts: rest.filter((part) => part.kind === 'own') },
+  { className: undefined, parts: rest.filter((part) => part.kind !== 'own') },
+];
 ---
 
 <BaseLayout path={`/proyectos/${project.slug}`}>
   <article>
     <h1>{project.title}</h1>
-    {project.parts.map((part) => (
-      <section data-kind={part.kind}>
-        <h2>
-          <span>{part.label}</span>
-        </h2>
-        <p>{part.text}</p>
-        {part.list && (
-          <ul>
-            {part.list.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        )}
-      </section>
+    <p class="lead">{challenge?.text ?? project.summary}</p>
+    <dl class="facts">
+      {project.deadline && (
+        <>
+          <dt>Plazo</dt>
+          <dd>{project.deadline}</dd>
+        </>
+      )}
+      <dt>Tecnologías</dt>
+      <dd>{technologyList(project)}</dd>
+    </dl>
+    {groups.map((group) => (
+      <div class={group.className}>
+        {group.parts.map((part) => (
+          <section data-kind={part.kind}>
+            <h2>{part.label}</h2>
+            <p>{part.text}</p>
+            {part.list && (
+              <ul>
+                {part.list.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
     ))}
-    <p>{project.technologies}</p>
   </article>
   <ul>
     {projects

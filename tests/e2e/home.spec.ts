@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { homeSections } from '../../src/content/home';
-import { projects, readMore } from '../../src/content/projects';
+import { projects } from '../../src/content/projects';
 import { contactLinks, siteIdentity } from '../../src/content/site';
 import { ui } from '../../src/content/ui';
 
-test('presents the six sections in order with their texts', async ({
+test('presents the projects before the story, with their technologies', async ({
   page,
 }) => {
   await page.goto('/');
@@ -17,10 +17,17 @@ test('presents the six sections in order with their texts', async ({
   );
   for (const project of projects) {
     await expect(page.getByText(project.summary)).toBeVisible();
-    const link = page.locator(`a[href="/proyectos/${project.slug}"]`);
-    await expect(link).toHaveText(readMore);
-    await expect(link).toHaveAccessibleDescription(project.title);
+    await expect(
+      page.locator(`a[href="/proyectos/${project.slug}"]`),
+    ).toHaveText(project.title);
+    await expect(
+      page
+        .locator('#proyectos')
+        .getByText(project.technologies.split(': ')[1]!),
+    ).toBeVisible();
   }
+  for (const id of ['proyectos', 'historia', 'contacto'])
+    await expect(page.locator(`#portada a[href="#${id}"]`)).toBeVisible();
 });
 
 test('reaches each contact destination in two actions', async ({ page }) => {
@@ -38,7 +45,7 @@ test('works by keyboard: skip link first, visible focus and no trap', async ({
   page,
 }) => {
   await page.goto('/');
-  const links = page.getByRole('link');
+  const links = page.locator('a[href]:visible, summary');
   const total = await links.count();
   for (let index = 0; index < total; index += 1) {
     await page.keyboard.press('Tab');

@@ -2,7 +2,7 @@
 // Home: the six sections of contenido.md, in order.
 import ContactLinks from '../components/ContactLinks.astro';
 import { homeSections } from '../content/home';
-import { projects, readMore } from '../content/projects';
+import { projects, technologyList } from '../content/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // The cover's three lines, each with its own size.
@@ -27,16 +27,11 @@ const ids = {
         {section.id === 'projects' &&
           projects.map((project) => (
             <article>
-              <h3 id={`titulo-${project.slug}`}>{project.title}</h3>
+              <h3>
+                <a href={`/proyectos/${project.slug}`}>{project.title}</a>
+              </h3>
               <p>{project.summary}</p>
-              <p>
-                <a
-                  href={`/proyectos/${project.slug}`}
-                  aria-describedby={`titulo-${project.slug}`}
-                >
-                  {readMore}
-                </a>
-              </p>
+              <p class="tech">{technologyList(project)}</p>
             </article>
           ))}
         {section.blocks.map((block, index) => {
@@ -48,8 +43,16 @@ const ids = {
                 {block.text}
               </p>
             );
-          if (block.type === 'subsection')
+          if (block.type === 'shortcuts')
             return (
+              <p class="index">
+                {block.parts.map((part) =>
+                  part.href ? <a href={part.href}>{part.text}</a> : part.text,
+                )}
+              </p>
+            );
+          if (block.type === 'subsection') {
+            const content = (
               <>
                 <h3>{block.heading}</h3>
                 {block.paragraphs.map((text) => (
@@ -57,15 +60,27 @@ const ids = {
                 ))}
               </>
             );
+            if (!block.note) return content;
+            // The note repeats the text, so screen readers skip it.
+            return (
+              <div class="noted">
+                {content}
+                <p class="note" aria-hidden="true">
+                  {block.note.figure && <b>{block.note.figure}</b>}{' '}
+                  {block.note.text}
+                </p>
+              </div>
+            );
+          }
           return (
-            <>
-              <h3>{block.heading}</h3>
+            <details>
+              <summary>{block.heading}</summary>
               <ul>
                 {block.items.map((item) => (
                   <li>{item}</li>
                 ))}
               </ul>
-            </>
+            </details>
           );
         })}
         {section.id === 'contact' && <ContactLinks />}

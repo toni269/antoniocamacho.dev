@@ -73,3 +73,24 @@ test('publishes only the font file it uses', () => {
     .map((file) => file.split('.')[0]);
   expect(fonts).toEqual(['schibsted-grotesk-latin-wght-normal']);
 });
+
+test('shows margin notes only when there is a margin', async ({ page }) => {
+  await page.goto('/');
+  const notes = page.locator('.note');
+  await expect(notes).toHaveCount(2);
+  if (page.viewportSize()!.width < 992) {
+    await expect(notes.first()).toBeHidden();
+    return;
+  }
+  const note = (await notes.first().boundingBox())!;
+  const text = (await page.locator('#historia p').first().boundingBox())!;
+  expect(note.x).toBeGreaterThan(text.x + text.width);
+});
+
+test('puts the own work first on a project page', async ({ page }) => {
+  await page.goto('/proyectos/mapas');
+  await expect(page.locator('main article section h2').first()).toHaveText(
+    'Mi parte.',
+  );
+  await expect(page.locator('.facts dt')).toHaveText(['Plazo', 'Tecnologías']);
+});

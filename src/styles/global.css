@@ -49,6 +49,9 @@ main {
   max-width: var(--measure);
   margin-inline: auto;
 }
+main {
+  container-type: inline-size;
+}
 
 a {
   color: var(--link);
@@ -105,7 +108,8 @@ h3 {
   font-size: 1.2rem;
 }
 h2 + h3,
-h2 + article h3 {
+h2 + article h3,
+h2 + .noted h3 {
   margin-block-start: 0;
 }
 p {
@@ -121,9 +125,21 @@ li {
 }
 /* WCAG 2.2 target size: stacked links need at least 24px of height. */
 li > a,
-article p > a {
+h3 > a {
   display: inline-block;
   padding-block: 0.25rem;
+}
+
+summary {
+  margin-block: 2rem 0.5rem;
+  padding-block: 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* Cover: the job, the sentence that introduces, and where. */
@@ -152,9 +168,35 @@ main > section {
 main > #portada {
   margin-block-start: 0;
 }
+#portada .index {
+  margin-block-start: 2.5rem;
+  font-size: 1.25em;
+}
 #proyectos article {
   margin-block-end: 2rem;
 }
+#proyectos article p {
+  margin-block-end: 0.25rem;
+}
+.tech {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+/* Margin notes repeat a fact, so they appear only where there is a margin. */
+.noted {
+  position: relative;
+}
+.note {
+  display: none;
+}
+.note b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
 #contacto ul {
   display: flex;
   flex-wrap: wrap;
@@ -163,17 +205,41 @@ main > #portada {
   list-style: none;
 }
 
-/* Project pages: each part of the story under its own label. */
-article > section {
+/* Project pages: the own work carries the accent line. */
+article {
+  position: relative;
+}
+article .lead {
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.facts {
+  margin: 1.5rem 0 0;
+  font-size: 0.95em;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+article section {
   margin-block-start: 2.5rem;
 }
-article > section h2 {
+article section h2 {
   margin-block-end: 0.5rem;
   font-size: 1.25rem;
 }
-main > article > p {
+.mine {
   margin-block-start: 2.5rem;
-  color: var(--muted);
+  padding-inline-start: 1.25rem;
+  border-inline-start: 4px solid var(--link);
+}
+.mine section:first-child {
+  margin-block-start: 0;
 }
 main > ul {
   margin-block-start: 3rem;
@@ -189,5 +255,26 @@ main > ul {
   }
   main > * {
     max-width: var(--measure);
+  }
+}
+
+/* A container query follows the text size too, so enlarged text never pushes these out. */
+@container (min-width: 58rem) {
+  .note,
+  .facts {
+    position: absolute;
+    inset-inline-start: calc(var(--measure) + 5rem);
+    width: calc(var(--page) - var(--measure) - 5rem);
+  }
+  .note {
+    display: block;
+    top: 2rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95em;
+  }
+  .facts {
+    top: 0;
+    margin: 0;
   }
 }

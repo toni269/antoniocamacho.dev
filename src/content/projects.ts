@@ -13,9 +13,9 @@ export interface Project {
   summary: string;
   parts: ProjectPart[];
   technologies: string;
+  deadline?: string;
 }
 
-export const readMore = 'Leer la historia completa';
 export const projects: Project[] = [
   {
     slug: 'mapas',
@@ -55,6 +55,7 @@ export const projects: Project[] = [
       },
     ],
     technologies: 'Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.',
+    deadline: 'Un mes, antes de agosto',
   },
   {
     slug: 'galeria',
@@ -132,3 +133,8 @@ export const projects: Project[] = [
     technologies: 'Tecnologías: Angular y SAP Spartacus.',
   },
 ];
+
+/** The technologies of a project without their label. */
+export function technologyList(project: Project) {
+  return project.technologies.replace('Tecnologías: ', '');
+}

@@ -14,15 +14,26 @@ for (const project of projects) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       project.title,
     );
+    // The challenge opens the page; the own work comes right after it.
+    const lead = project.parts.find((part) => part.label === 'El reto.');
+    const rest = project.parts.filter((part) => part !== lead);
     await expect(page.locator('main h2')).toHaveText(
-      project.parts.map((part) => part.label),
+      [
+        ...rest.filter((part) => part.kind === 'own'),
+        ...rest.filter((part) => part.kind !== 'own'),
+      ].map((part) => part.label),
     );
-    for (const part of project.parts) {
+    await expect(page.locator('main .lead')).toHaveText(
+      lead?.text ?? project.summary,
+    );
+    for (const part of rest) {
       await expect(page.getByText(part.text)).toBeVisible();
       for (const item of part.list ?? [])
         await expect(page.getByText(item)).toBeVisible();
     }
-    await expect(page.getByText(project.technologies)).toBeVisible();
+    await expect(
+      page.getByText(project.technologies.split(': ')[1]!),
+    ).toBeVisible();
   });
 
   test(`${path} leads home, to contact and to the other projects`, async ({
@@ -53,7 +64,7 @@ test.describe('without scripts', () => {
   test('a project page is complete', async ({ page }) => {
     await page.goto('/proyectos/mapas');
     await expect(page.locator('main h2')).toHaveCount(
-      projects[0]!.parts.length,
+      projects[0]!.parts.length - 1,
     );
   });
 });

@@ -42,6 +42,13 @@ as a narrative, not an online résumé.
   of two: Schibsted Grotesk on blue with a raspberry accent.
 - Q: How does the site introduce the owner? → A: "Desarrollador frontend", then "No me quedo
   tranquilo hasta entender cómo funciona algo.", then the line about the current work.
+- Q: What order does a reader who may hire the owner need? → A: After a design review on
+  2026-12-27 the owner approved: introduction, a sentence linking to projects, story and contact,
+  the three projects with their technologies, the story, how I work, outside work and contact.
+  "También he trabajado en" opens on demand. Two facts repeat as margin notes on wide screens. A
+  project page opens with its challenge (or its summary), then the owner's own work, marked by an
+  accent line, then the rest, with deadline and technologies beside it. This replaces the earlier
+  section order and the "Leer la historia completa" links.
 - Q: Can the site be published without the email address or the portrait? → A: Yes. It is
   published without the "Correo" link and without the portrait, leaving no visible gaps; both
   are added later.
