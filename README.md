@@ -1,7 +1,7 @@
 # antoniocamacho.dev
 
 Open-source personal website built with Astro: a home page and three project pages, in
-Spanish. Visual design and delivery infrastructure are still to come.
+Spanish. Delivery infrastructure is still to come.
 
 ## Fresh clone
 

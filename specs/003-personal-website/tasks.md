@@ -37,8 +37,8 @@ Pushing, merging and publishing are not part of these tasks.
 - [X] T010 [P] Implement `src/content/ui.ts` with navigation labels, not-found texts and, from the titles section, `data-model.md` `Page meta.title` and `Page meta.description`
 - [X] T011 Set `site`, `build.format: 'file'` and `trailingSlash: 'never'` in `astro.config.mjs` (research R2)
 - [X] T012 [P] Add a 320 px project to `playwright.config.ts` and remove its forced dark color scheme, adjusting `tests/e2e/wip.spec.ts` so it still sets the scheme it needs
-- [ ] T013 (Owner) Supply two design references and what is liked in each; record them in `specs/003-personal-website/spec.md` under Clarifications
-- [ ] T014 (Owner approves) Draft the Penpot design reference (home and project page, narrow and wide, link and focus states, type, colors, self-hosted font) and record its version and approval in `specs/003-personal-website/plan.md`; decide there whether the LinkedIn animation stays
+- [X] T013 (Owner) Supply two design references and what is liked in each; record them in `specs/003-personal-website/spec.md` under Clarifications
+- [X] T014 (Owner approves) Draft the Penpot design reference (home and project page, narrow and wide, link and focus states, type, colors, self-hosted font) and record its version and approval in `specs/003-personal-website/plan.md`; decide there whether the LinkedIn animation stays
 
 **Checkpoint**: Content tests pass; design reference version 1 approved.
 
@@ -61,7 +61,7 @@ reaches the contact links.
 - [X] T019 [US1] Implement tokens, typography, focus and responsive rules from the approved design in `src/styles/global.css`, adding the chosen font files under `src/assets/fonts/`
 - [X] T020 [US1] Implement `src/components/ContactLinks.astro` from `data-model.md` `Contact link.label` and `Contact link.address`
 - [X] T021 [US1] Implement `src/pages/index.astro` with the six sections, `#contacto` and project summaries whose links are described by their project title (`contracts/pages.md`)
-- [ ] T022 [US1] Add `src/components/Portrait.astro` rendering nothing without a file, per `data-model.md` `Portrait.file` and `Portrait.alternative text`, with reserved size and high priority when present
+- [X] T022 [US1] Add `src/components/Portrait.astro` rendering nothing without a file, per `data-model.md` `Portrait.file` and `Portrait.alternative text`, with reserved size and high priority when present
 - [ ] T023 [US1] Confirm the not-found heading text with the owner, then implement `src/pages/404.astro`
 - [X] T024 [US1] Remove the WIP page remains: `src/content/wip.ts`, `tests/e2e/wip.spec.ts`, and, unless T014 keeps the animation, `src/components/LinkedInLink.astro`, `src/scripts/linkedin-link.ts`, `src/lib/linkedin-motion.ts`, `src/assets/linkedin.svg`, `tests/unit/linkedin-motion.test.ts`, `tests/integration/linkedin-launch.test.ts`, `tests/e2e/linkedin-motion.spec.ts`
 
@@ -84,7 +84,7 @@ and return.
 
 - [X] T027 [US2] Add the approved label "Lo que hicimos." and check the parts of each entry in `src/content/projects.ts` against `data-model.md` `Project.parts`
 - [X] T028 [US2] Implement `src/pages/proyectos/[slug].astro` for `data-model.md` `Project.slug`, ending with the other two titles as links
-- [ ] T029 [US2] (Only if useful) Propose a diagram and its alternative text to the owner; if approved, add it under `src/assets/diagrams/` and record the text in `contenido.md`
+- [X] T029 [US2] (Only if useful) Propose a diagram and its alternative text to the owner; if approved, add it under `src/assets/diagrams/` and record the text in `contenido.md`
 
 **Checkpoint**: Stories 1 and 2 work together.
 
@@ -113,10 +113,10 @@ and return.
 ## Phase 6: Verification and Documentation
 
 - [X] T038 Add `lighthouserc.json` and the `audit:lighthouse` script in `package.json` (mobile, three runs, 0.95 minimum, four pages, installed Google Chrome); record results in `docs/testing.md` and fix what falls short
-- [ ] T039 [P] Update `README.md` and `docs/development.md`: content editing, pages, share images, audits, removed WIP behavior, and `not_found_handling` as a hosting step still pending
+- [X] T039 [P] Update `README.md` and `docs/development.md`: content editing, pages, share images, audits, removed WIP behavior, and `not_found_handling` as a hosting step still pending
 - [ ] T040 Run `npm run quality:full` and `npm run audit:lighthouse` from a clean install and record the output in `docs/testing.md`
 - [ ] T041 (Owner) Follow the manual steps of `specs/003-personal-website/quickstart.md`: keyboard, Orca with Firefox, phone screen reader, share images, 10-second check with five people
-- [ ] T042 Compare each page with the approved design reference and record the result in `docs/testing.md`
+- [X] T042 Compare each page with the approved design reference and record the result in `docs/testing.md`
 
 ## Dependencies
 
@@ -144,3 +144,7 @@ full verification. Stop at each checkpoint and check the story on its own.
 - [ ] T044 (Owner) Supply the photos, and approve one description and caption for each
 - [ ] T045 [US1] Show the portrait beside the introduction, rotating as FR-027, tests first
 - [X] T046 Apply the approved order of the home and project pages, tests first (`src/pages/index.astro`, `src/pages/proyectos/[slug].astro`, `contenido.md`, `src/styles/global.css`)
+
+Notes (2026-12-27): T013 and T014 were met by the owner's definitive brief and their choice
+among HTML mockups, used instead of a Penpot file. T029: no diagram proposed, the texts explain
+the projects without one.

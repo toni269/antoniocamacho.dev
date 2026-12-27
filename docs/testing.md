@@ -338,3 +338,13 @@ reviewed at 360 and 1280 px and a project page in dark at 800 px.
 Reader-first order (T046): the tests were changed before the pages. All tests passed except
 200% text at desktop width, where a margin note left the screen; a container query replaced the
 media query for the notes, and all 39 tests and 156 browser tests passed, including axe.
+
+Portrait (T022): its test failed for the missing component and passed with it (41 tests). The
+layout was checked with a temporary gray image at 360 and 1280 px, then removed; no real photo
+has been tried.
+
+Comparison with the approved mockups (T042, proposals A and D, two notes from C): section order,
+shortcuts, projects with technologies, notes and project page order match. Differences: the
+technologies keep the wording of `contenido.md` (commas, not dots); margin notes are hidden on
+narrow screens; the gallery, which has no "El reto", opens with its summary; no photo
+placeholder is published.

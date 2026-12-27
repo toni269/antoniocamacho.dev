@@ -1,6 +1,7 @@
 ---
 // Home: the six sections of contenido.md, in order.
 import ContactLinks from '../components/ContactLinks.astro';
+import Portrait from '../components/Portrait.astro';
 import { homeSections } from '../content/home';
 import { projects, technologyList } from '../content/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -84,6 +85,7 @@ const ids = {
           );
         })}
         {section.id === 'contact' && <ContactLinks />}
+        {section.id === 'cover' && <Portrait />}
       </section>
     );
   })}

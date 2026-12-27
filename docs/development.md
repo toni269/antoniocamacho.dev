@@ -84,5 +84,11 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 - **Styles**: `src/styles/global.css` holds the design reference v4 chosen by the owner; its colors and
   widths are variables at the top. The typeface comes from `@fontsource-variable/schibsted-grotesk`
   (OFL-1.1) and is served by the site. Tailwind is installed but not imported.
-- **Portrait**: not supplied yet, so no component renders one.
+- **Portrait**: none yet. Strip location and camera metadata from a photo, put it in
+  `src/assets/` and add it to `src/content/portraits.ts` with its description and the caption
+  the owner approved; `Portrait.astro` shows the first one. Rotating between several is not
+  built yet.
+- **Home order**: `src/content/home.ts` gives the section order and the margin notes, which
+  repeat text and are shown only on wide screens. "Leer la historia completa" no longer exists.
+- **Removed**: the WIP page, its LinkedIn link and animation; they remain in Git history.
 - **Hosting, pending**: set `assets.not_found_handling` to `"404-page"` in `wrangler.jsonc`.

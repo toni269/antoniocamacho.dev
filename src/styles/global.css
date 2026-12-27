@@ -183,6 +183,27 @@ main > #portada {
   font-size: 0.9em;
 }
 
+/* The photo follows the introduction; with room, it sits beside it. */
+#portada {
+  position: relative;
+}
+.portrait {
+  max-width: 19rem;
+  margin: 2rem 0 0;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.portrait figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
 /* Margin notes repeat a fact, so they appear only where there is a margin. */
 .noted {
   position: relative;
@@ -260,6 +281,7 @@ main > ul {
 
 /* A container query follows the text size too, so enlarged text never pushes these out. */
 @container (min-width: 58rem) {
+  .portrait,
   .note,
   .facts {
     position: absolute;
@@ -273,6 +295,7 @@ main > ul {
     color: var(--muted);
     font-size: 0.95em;
   }
+  .portrait,
   .facts {
     top: 0;
     margin: 0;

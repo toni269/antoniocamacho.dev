@@ -20,12 +20,9 @@ Also published: `/sitemap.xml`, `/robots.txt`, `/og/<page>.png`.
 
 ## Navigation
 
-- Home: "Ir a contacto" leads to `#contacto`; each project summary links to its page with
-  "Leer la historia completa", with an accessible name that tells the three apart.
+- Home: "Ir a contacto" leads to `#contacto`; a sentence under the introduction links to
+  `#proyectos`, `#historia` and `#contacto`; each project title links to its page.
 - Project pages: "Volver al inicio", "Ir a contacto" (leads to `/#contacto`), and the titles
   of the other two projects at the end.
 - Not found: "Volver al inicio" and "Ir a contacto".
 - Contact: "Correo" (only with an address), "LinkedIn", "GitHub", in the same tab.
-
-The accessible name of each project link is its visible text plus the project title as its
-description, so no new wording is introduced.
