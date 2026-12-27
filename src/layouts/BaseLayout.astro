@@ -53,7 +53,7 @@ const graph = serializeStructuredData(buildStructuredData(siteIdentity));
       {path !== '/' && <a href="/">{ui.backHome}</a>}
       <a href={path === '/' ? '#contacto' : '/#contacto'}>{ui.goContact}</a>
     </header>
-    <main id="contenido" tabindex="-1">
+    <main id="contenido">
       <slot />
     </main>
   </body>

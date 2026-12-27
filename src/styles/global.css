@@ -68,9 +68,6 @@ a:focus-visible {
   outline-offset: 2px;
   background: var(--marker);
 }
-main:focus {
-  outline: none;
-}
 
 header {
   display: flex;

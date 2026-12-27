@@ -84,3 +84,14 @@ test('needs no script, motion or other site', async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   expect(external).toEqual([]);
 });
+
+test('skips the header without making the content focusable', async ({
+  page,
+}) => {
+  await page.goto('/proyectos/mapas');
+  await expect(page.locator('main')).not.toHaveAttribute('tabindex');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('main a').first()).toBeFocused();
+});
