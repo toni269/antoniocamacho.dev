@@ -1,7 +1,7 @@
 # antoniocamacho.dev
 
 Open-source personal website built with Astro: a home page and three project pages, in
-Spanish. Continuous integration checks each change; deployment is still to come.
+Spanish. Continuous integration checks each change; merges to `main` are deployed on approval.
 
 ## Fresh clone
 
