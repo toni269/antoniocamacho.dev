@@ -348,3 +348,6 @@ shortcuts, projects with technologies, notes and project page order match. Diffe
 technologies keep the wording of `contenido.md` (commas, not dots); margin notes are hidden on
 narrow screens; the gallery, which has no "El reto", opens with its summary; no photo
 placeholder is published.
+
+Clean install (T040), a fresh clone of commit 70224de: `npm ci`, `quality` (41 tests), build,
+156 browser tests (on port 4451) and the Lighthouse audit passed; scores as above.

@@ -114,7 +114,7 @@ and return.
 
 - [X] T038 Add `lighthouserc.json` and the `audit:lighthouse` script in `package.json` (mobile, three runs, 0.95 minimum, four pages, installed Google Chrome); record results in `docs/testing.md` and fix what falls short
 - [X] T039 [P] Update `README.md` and `docs/development.md`: content editing, pages, share images, audits, removed WIP behavior, and `not_found_handling` as a hosting step still pending
-- [ ] T040 Run `npm run quality:full` and `npm run audit:lighthouse` from a clean install and record the output in `docs/testing.md`
+- [X] T040 Run `npm run quality:full` and `npm run audit:lighthouse` from a clean install and record the output in `docs/testing.md`
 - [ ] T041 (Owner) Follow the manual steps of `specs/003-personal-website/quickstart.md`: keyboard, Orca with Firefox, phone screen reader, share images, 10-second check with five people
 - [X] T042 Compare each page with the approved design reference and record the result in `docs/testing.md`
 
