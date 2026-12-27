@@ -70,8 +70,8 @@ both. It has one job, `quality`, with read-only access and no secrets:
 | Lighthouse           | `npm run audit:lighthouse`                      | A category fell under 95                   |
 
 Actions are pinned to a commit; to update one, change the commit and its version comment
-together. Name merge commits with Conventional Commits, as in `chore(merge): ...`, or the next
-pull request to `main` fails on their message.
+together. CI skips merge commits, whose message GitHub writes, and checks every other commit.
+The local command above also checks merges, so it can reject a range that CI accepts.
 
 **Still by hand, in GitHub**: protect `develop` and `main` (Settings, then Rules, then
 Rulesets): require a pull request and the `quality` check, and block force pushes and deletion.

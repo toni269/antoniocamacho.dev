@@ -42,12 +42,17 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: npm run lint:branch -- --branch "$BRANCH"
 
+      # Merge commits are skipped: GitHub writes their message, and their changes are
+      # checked through the commits they bring in.
       - name: Commit messages
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        run: npm run lint:commits -- --from "$BASE" --to "$HEAD"
+        run: |
+          for commit in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git show --no-patch --format=%B "$commit" | npx --no-install commitlint
+          done
 
       - name: Lint
         run: npm run lint
