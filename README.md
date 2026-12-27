@@ -1,7 +1,7 @@
 # antoniocamacho.dev
 
-Open-source personal portfolio and resume built with Astro. The current foundation is a
-static WIP page; the final portfolio and delivery infrastructure are separate features.
+Open-source personal website built with Astro: a home page and three project pages, in
+Spanish. Continuous integration checks each change; deployment is still to come.
 
 ## Fresh clone
 
@@ -28,27 +28,29 @@ Editor Git clients must inherit that same runtime PATH; see [development](docs/d
 
 ## Commands
 
-| Command                                                 | Purpose                                             |
-| ------------------------------------------------------- | --------------------------------------------------- |
-| `npm run dev`                                           | Local development with reload                       |
-| `npm run check:runtime`                                 | Verify the exact pinned Node version                |
-| `npm run lint`                                          | ESLint for source, tests, scripts and configuration |
-| `npm run format`                                        | Explicitly rewrite formatting                       |
-| `npm run format:check`                                  | Non-mutating formatting validation                  |
-| `npm run spellcheck`                                    | CSpell for owned readable content                   |
-| `npm run check:types`                                   | Astro and strict tooling TypeScript checks          |
-| `npm test`                                              | Unit and integration tests once                     |
-| `npm run test:watch`                                    | Watch tests; press q to exit                        |
-| `npm run test:coverage`                                 | Tests with V8 coverage in ignored `coverage/`       |
-| `npm run lint:branch`                                   | Current branch convention                           |
-| `npm run lint:commits -- --from BASE_SHA --to HEAD_SHA` | All messages in the supplied real Git range         |
-| `npm run hooks:install`                                 | Install or repair local Lefthook hooks              |
-| `npm run quality`                                       | Non-E2E quality checks, without a build             |
-| `npm run build`                                         | Generate static `dist/`                             |
-| `npm run preview`                                       | Serve existing `dist/` on loopback port 4321        |
-| `npm run test:e2e:install`                              | Install the Chromium test browser                   |
-| `npm run test:e2e`                                      | Test existing build, starting preview automatically |
-| `npm run quality:full`                                  | Quality checks, one build, then built-site E2E      |
+| Command                                                 | Purpose                                              |
+| ------------------------------------------------------- | ---------------------------------------------------- |
+| `npm run dev`                                           | Local development with reload                        |
+| `npm run check:runtime`                                 | Verify the exact pinned Node version                 |
+| `npm run lint`                                          | ESLint for source, tests, scripts and configuration  |
+| `npm run format`                                        | Explicitly rewrite formatting                        |
+| `npm run format:check`                                  | Non-mutating formatting validation                   |
+| `npm run spellcheck`                                    | CSpell for owned readable content                    |
+| `npm run check:types`                                   | Astro and strict tooling TypeScript checks           |
+| `npm test`                                              | Unit and integration tests once                      |
+| `npm run test:watch`                                    | Watch tests; press q to exit                         |
+| `npm run test:coverage`                                 | Tests with V8 coverage in ignored `coverage/`        |
+| `npm run lint:branch`                                   | Current branch convention                            |
+| `npm run lint:commits -- --from BASE_SHA --to HEAD_SHA` | All messages in the supplied real Git range          |
+| `npm run hooks:install`                                 | Install or repair local Lefthook hooks               |
+| `npm run quality`                                       | Non-E2E quality checks, without a build              |
+| `npm run build`                                         | Generate static `dist/`                              |
+| `npm run preview`                                       | Serve existing `dist/` on loopback port 4321         |
+| `npm run test:e2e:install`                              | Install the Chromium test browser                    |
+| `npm run test:e2e`                                      | Test existing build, starting preview automatically  |
+| `npm run quality:full`                                  | Quality checks, one build, then built-site E2E       |
+| `npm run audit:lighthouse`                              | Build and audit the four pages (needs Google Chrome) |
+| `npm run images:share`                                  | Redraw the share images after a title change         |
 
 Replace `BASE_SHA` and `HEAD_SHA` with actual revisions; range checks need complete history.
 Install Chromium before the first full run. On supported Linux systems with missing browser
@@ -57,8 +59,7 @@ administrator permissions). Stop any preview occupying port 4321 before E2E; tes
 Run either `build` then `test:e2e`, or `quality:full`; the aggregate already builds.
 
 See [contributing](CONTRIBUTING.md), [architecture/tooling](docs/development.md),
-[testing evidence](docs/testing.md) and the [feature plan](specs/001-project-foundations-wip/plan.md).
-For forks, replace public identity in `src/content/site.ts` and visible text in
-`src/content/wip.ts`; keep private CV material and secrets outside the repository.
-The application uses the MIT license; the LinkedIn icon has separate attribution described
-in the development guide.
+[testing evidence](docs/testing.md) and the [feature plan](specs/003-personal-website/plan.md).
+For forks, replace the identity in `src/content/site.ts` and the texts in `contenido.md` and
+`src/content/`; keep private CV material and secrets outside the repository.
+The application uses the MIT license.

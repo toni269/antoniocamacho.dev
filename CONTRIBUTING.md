@@ -44,8 +44,7 @@ npm run quality:full
 ```
 
 Hooks can be bypassed. They are developer feedback, not authoritative merge enforcement.
-Independent GitHub Actions checks and protection for `develop`/`main` remain future work;
-this feature does not establish merge eligibility or deploy anything. The owner will build
-those pipelines manually with guidance. Never commit credentials, private CV source, local
+[CI](docs/development.md#continuous-integration) repeats the checks on GitHub; protecting
+`develop`/`main` so that it blocks a merge is a repository setting. Nothing deploys yet. Never commit credentials, private CV source, local
 configuration, dependencies, coverage or generated reports. See the development guide for
 PATH recovery and future delivery boundaries.

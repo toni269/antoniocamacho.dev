@@ -4,10 +4,12 @@ export interface SiteIdentity {
   siteUrl: string;
   ownerName: string;
   linkedInUrl: string;
+  githubUrl: string;
 }
 /** Construct the minimal connected Schema.org graph; reject non-HTTPS public URLs. */
 export function buildStructuredData(identity: SiteIdentity) {
-  for (const value of [identity.siteUrl, identity.linkedInUrl]) {
+  const profiles = [identity.linkedInUrl, identity.githubUrl];
+  for (const value of [identity.siteUrl, ...profiles]) {
     if (new URL(value).protocol !== 'https:')
       throw new Error('Public identity URLs must use HTTPS');
   }
@@ -25,7 +27,7 @@ export function buildStructuredData(identity: SiteIdentity) {
         '@type': 'Person',
         '@id': `${identity.siteUrl}#person`,
         name: identity.ownerName,
-        sameAs: [identity.linkedInUrl],
+        sameAs: profiles,
       },
     ],
   };

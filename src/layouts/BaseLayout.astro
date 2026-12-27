@@ -1,23 +1,68 @@
 ---
-// Static document shell; identity is shared with the visible link; motion is enhanced by its own component.
+// Document shell shared by every page. Without `path` the page is not indexed (not-found).
+import fontUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { siteIdentity } from '../content/site';
+import { ui, type PageMeta } from '../content/ui';
+import { pageMeta } from '../lib/page-meta';
 import {
   buildStructuredData,
   serializeStructuredData,
 } from '../lib/structured-data';
+
+interface Props {
+  path?: PageMeta['path'];
+  title?: string;
+}
+
+const { path, title } = Astro.props;
+const meta = path ? pageMeta(path) : undefined;
 const graph = serializeStructuredData(buildStructuredData(siteIdentity));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WIP | {siteIdentity.siteName}</title>
+    <link
+      rel="preload"
+      href={fontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>{meta?.title ?? title}</title>
+    {meta ? (
+      <>
+        <meta name="description" content={meta.description} />
+        <link rel="canonical" href={meta.canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={meta.description} />
+        <meta property="og:url" content={meta.canonical} />
+        <meta property="og:image" content={meta.image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={meta.title} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
     <script type="application/ld+json" set:html={graph} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#contenido">
+      {ui.skipToContent}
+    </a>
+    <header>
+      {path !== '/' && <a href="/">{ui.backHome}</a>}
+      <a href={path === '/' ? '#contacto' : '/#contacto'}>{ui.goContact}</a>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
   </body>
 </html>

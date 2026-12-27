@@ -9,6 +9,7 @@ const identity = {
   siteUrl: 'https://example.com/',
   ownerName: 'Example Owner',
   linkedInUrl: 'https://www.linkedin.com/in/example/',
+  githubUrl: 'https://github.com/example',
 };
 
 it('links the website to its owner and the confirmed external identity', () => {
@@ -24,7 +25,7 @@ it('links the website to its owner and the confirmed external identity', () => {
   expect(graph['@graph'][1]).toMatchObject({
     '@type': 'Person',
     name: identity.ownerName,
-    sameAs: [identity.linkedInUrl],
+    sameAs: [identity.linkedInUrl, identity.githubUrl],
   });
 });
 it('keeps fork text round-trippable without permitting script termination', () => {

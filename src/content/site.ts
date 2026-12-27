@@ -4,4 +4,27 @@ export const siteIdentity = {
   siteUrl: 'https://antoniocamacho.dev/',
   ownerName: 'Antonio Camacho Mira',
   linkedInUrl: 'https://www.linkedin.com/in/antonio-camacho-mira/',
+  githubUrl: 'https://github.com/toni269',
+  /** Deferred by the owner; the email link appears once it is filled in. */
+  email: undefined as string | undefined,
 } as const;
+
+export interface ContactLink {
+  label: 'Correo' | 'LinkedIn' | 'GitHub';
+  href: string;
+}
+
+/** Contact destinations; a link without an address is left out. */
+export function contactLinks(site: {
+  email?: string;
+  linkedInUrl: string;
+  githubUrl: string;
+}): ContactLink[] {
+  return [
+    ...(site.email
+      ? [{ label: 'Correo' as const, href: `mailto:${site.email}` }]
+      : []),
+    { label: 'LinkedIn', href: site.linkedInUrl },
+    { label: 'GitHub', href: site.githubUrl },
+  ];
+}

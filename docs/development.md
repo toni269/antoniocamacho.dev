@@ -1,12 +1,10 @@
 # Development and architecture
 
-The application is a single static-first Astro package. `src/pages/index.astro` composes
-`BaseLayout.astro`, replaceable `src/content/` data and `LinkedInLink.astro`.
-`src/lib/structured-data.ts` connects WebSite and Person entities, validates HTTPS URLs and
-escapes less-than characters before embedding JSON-LD. The decorative SVG is local. A small first-party module enhances the LinkedIn interaction;
-no remote widget, SPA, SSR adapter or runtime feature flag is shipped.
-The minimal styles in `src/styles/global.css` implement approved Design Baseline v3;
-its semantic variables are a starting point, not the final Penpot design system.
+The application is a single static Astro package. `src/pages/index.astro`,
+`src/pages/proyectos/[slug].astro` and `src/pages/404.astro` compose `BaseLayout.astro` with
+the texts in `src/content/`. `src/lib/structured-data.ts` connects WebSite and Person
+entities, validates HTTPS URLs and escapes less-than characters before embedding JSON-LD.
+The pages ship no client script and request nothing from other sites.
 
 ## Configuration and dependencies
 
@@ -26,7 +24,7 @@ its semantic variables are a starting point, not the final Penpot design system.
 
 `@astrojs/check` and TypeScript validate separately from build. npm scripts expose each tool;
 there are no redundant linters, schema packages or icon libraries. Dependencies are development
-build/test tools; the public artifact is HTML/CSS with an inline SVG, JSON-LD and the small interaction module.
+build/test tools; the public artifact is HTML, CSS and JSON-LD.
 `scripts/check-runtime.mjs`, `check-branch.mjs`, `check-staged.mjs`, `check-push-commits.mjs`
 and `install-hooks.mjs` document their inputs and errors inline. Tests live in unit,
 integration and E2E directories, with intentional Git operations isolated in temporary repos.
@@ -55,27 +53,35 @@ was exercised here. `preview` uses `--ignore-lock` to keep Astro in the foregrou
 an agent is detected; strict port handling prevents silently testing a different endpoint.
 Stop a separate local server first. Test reports, browser traces and screenshots are ignored.
 
-## Public content and icon attribution
+## Continuous integration
 
-Forks can change `src/content/site.ts` and `src/content/wip.ts` without replacing components.
-Only approved public name, site URL and LinkedIn URL appear in metadata. No environment
-variables are currently required; introduce safe `.env.example` documentation only if needed.
-Never put private CV source or credentials into source or static assets.
+`.github/workflows/ci.yml` runs on pull requests to `develop` and `main`, and on pushes to
+both. It has one job, `quality`, with read-only access and no secrets:
 
-The local `src/assets/linkedin.svg` is Font Awesome Free 7.0.0's `linkedin-in` brand icon:
-[source](https://github.com/FortAwesome/Font-Awesome/blob/7.0.0/svgs/brands/linkedin-in.svg),
-[license](https://github.com/FortAwesome/Font-Awesome/blob/7.0.0/LICENSE.txt).
-Copyright 2025 Fonticons, Inc.; SVG icons use CC BY 4.0. The upstream attribution comment is
-preserved, and the icon is rendered decoratively in the approved size/current text color.
-The application MIT license does not grant LinkedIn trademark rights; use this mark only to
-identify the profile destination, without implying endorsement.
+| Step                 | Reproduce locally                               | If it fails                                |
+| -------------------- | ----------------------------------------------- | ------------------------------------------ |
+| Install              | `npm ci`                                        | Lockfile and `package.json` disagree       |
+| Branch name          | `npm run lint:branch`                           | Rename the branch                          |
+| Commit messages (PR) | `npm run lint:commits -- --from BASE --to HEAD` | Reword the commit named in the log         |
+| Lint, format         | `npm run lint`, `npm run format:check`          | The log names file and rule                |
+| Spelling             | `npm run spellcheck`                            | Fix it or add the word to the project list |
+| Types, tests         | `npm run check:types`, `npm run test:coverage`  | The log names the test                     |
+| Build, browser tests | `npm run build`, `npm run test:e2e`             | Download the `reports` artifact            |
+| Lighthouse           | `npm run audit:lighthouse`                      | A category fell under 95                   |
+
+Actions are pinned to a commit; to update one, change the commit and its version comment
+together. Name merge commits with Conventional Commits, as in `chore(merge): ...`, or the next
+pull request to `main` fails on their message.
+
+**Still by hand, in GitHub**: protect `develop` and `main` (Settings, then Rules, then
+Rulesets): require a pull request and the `quality` check, and block force pushes and deletion.
+Until then the workflow reports but does not block.
 
 ## Delivery boundary
 
-Hosting, DNS, GitHub Actions, credentials and paid services are deliberately unconfigured.
-See [delivery direction](delivery-architecture.md). Local quality does not prove remote CI,
-staging or production. Hooks are bypassable; future CI must independently check the PR head
-branch and complete commit range, all quality gates, coverage, one static build and E2E.
+Deployment, DNS, credentials and paid services are unconfigured: the workflow publishes
+nothing. See [delivery direction](delivery-architecture.md). A passing run does not prove
+staging or production.
 
 Lefthook uses `scripts/run-lefthook.mjs` with `--no-stage-fixed` so its default unstaged-change
 hiding cannot bypass our overlap rejection. This disables automatic stash/fix behavior, not
@@ -85,34 +91,28 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 `allowScripts.lefthook: false` suppresses duplicate dependency postinstall; the project
 `prepare` entry point performs the explicit, documented hook installation instead.
 
-Design Baseline v3 uses a 24px message and a blue `#0A66C2` profile icon. The heading
-fills the message-defined width with native CSS `text-fit: grow` where supported; its
-inline-size containment prevents the heading itself from establishing that width. The
-semantic text remains CSS-fitted without a text-sizing script. Other browsers retain
-the readable 5rem fallback; exact width matching is verified in the approved Chromium matrix.
+## Content and pages
 
-Browser light/dark preference controls the page background and text using semantic CSS
-variables and `prefers-color-scheme`. The focus outline follows the foreground token;
-the blue profile accent stays constant. Changes apply live without scripts or stored settings.
-
-## LinkedIn invitation and activation
-
-`src/lib/linkedin-motion.ts` generates six bounded random particle trajectories, decides which
-clicks can be enhanced, and owns the one-shot 600ms launch timer. `src/scripts/linkedin-link.ts`
-connects that behavior to existing native anchors, removes particles when reduced motion is
-requested, and announces launch feedback through a status region. The Astro component bundles
-that local entry point; Astro may inline a sufficiently small module into the built HTML.
-There are no animation dependencies, external requests or stored visitor preferences.
-
-The 44px circular anchor stays stationary while the 24px icon sways and decorative dots
-converge into its translucent halo. Invitation animations repeat, pause on keyboard focus and use a stronger halo/glow in dark mode. Hover keeps the loop moving and intensifies blue in both themes.
-Click/Enter shows the rocket before same-tab navigation; repeated activation schedules only
-one navigation. Modified/middle clicks retain browser behavior, and disabling JavaScript
-leaves a functional native link. Reduced motion disables dots/sway and rocket movement,
-while retaining the static rocket feedback. Themes, spacing and focus colors remain shared.
-
-The callable launch controller also exposes `reset()`: it cancels its pending timeout
-and rearms one-shot activation. The browser entry clears launch feedback and the live
-announcement on `pagehide` and `pageshow`, so history snapshots and restored pages show
-the normal icon and accept another activation. No unload handler, forced reload or
-change to the browser's history is needed.
+- **Texts**: `contenido.md` is the source. `src/content/home.ts`, `projects.ts` and `ui.ts`
+  copy it line by line, and `tests/integration/content.test.ts` fails if either side changes
+  alone. Edit both together. Bracketed lines are notes and are never published.
+- **Contact**: `siteIdentity.email` in `src/content/site.ts` is empty; the "Correo" link appears
+  once it is filled in and `contenido.md` carries the address on its "Correo" line.
+- **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`.
+- **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
+  share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
+- **Share images**: `npm run images:share` draws `public/og/` from the page titles and writes
+  `manifest.json`. Run it and commit the result after changing a title or the colors; a test
+  fails if the images' texts fall behind (it does not notice color changes).
+- **Styles**: `src/styles/global.css` holds the design reference v4 chosen by the owner; its colors and
+  widths are variables at the top. The typeface comes from `@fontsource-variable/schibsted-grotesk`
+  (OFL-1.1) and is served by the site. Tailwind is installed but not imported.
+- **Portrait**: none yet. Strip location and camera metadata from a photo, put it in
+  `src/assets/` and add it to `src/content/portraits.ts` with its description and the caption
+  the owner approved; `Portrait.astro` shows the first one. Rotating between several is not
+  built yet.
+- **Home order**: `src/content/home.ts` gives the section order and the margin notes, which
+  repeat text and are shown only on wide screens. "Leer la historia completa" no longer exists.
+- **Removed**: the WIP page, its LinkedIn link and animation; they remain in Git history.
+- **Hosting**: `wrangler.jsonc` serves `404.html` for unknown addresses; not yet tried on a
+  deployed site.
