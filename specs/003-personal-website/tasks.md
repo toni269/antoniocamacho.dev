@@ -148,3 +148,6 @@ full verification. Stop at each checkpoint and check the story on its own.
 Notes (2026-12-27): T013 and T014 were met by the owner's definitive brief and their choice
 among HTML mockups, used instead of a Penpot file. T029: no diagram proposed, the texts explain
 the projects without one.
+
+Deferred (2026-12-27): the owner closed the implementation and will publish without a photo, so
+T044 and T045 stay open for later. T041, the owner's manual review, is not recorded as done.

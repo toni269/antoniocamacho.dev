@@ -91,4 +91,5 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 - **Home order**: `src/content/home.ts` gives the section order and the margin notes, which
   repeat text and are shown only on wide screens. "Leer la historia completa" no longer exists.
 - **Removed**: the WIP page, its LinkedIn link and animation; they remain in Git history.
-- **Hosting, pending**: set `assets.not_found_handling` to `"404-page"` in `wrangler.jsonc`.
+- **Hosting**: `wrangler.jsonc` serves `404.html` for unknown addresses; not yet tried on a
+  deployed site.
