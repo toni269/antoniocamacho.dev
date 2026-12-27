@@ -1,0 +1,90 @@
+name: CI
+
+# Checks every change before it reaches develop or main, and again once merged. Never deploys.
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+# The job only reads the code; it gets no other permission and uses no secret.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned to a commit, so a moved tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the commit message check needs the whole range
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: mise.toml
+          cache: npm
+
+      - name: Install exactly what the lockfile says
+        run: npm ci
+
+      # Branch names go through variables, never into the script text.
+      - name: Branch name
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: npm run lint:branch -- --branch "$BRANCH"
+
+      - name: Commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npm run lint:commits -- --from "$BASE" --to "$HEAD"
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format
+        run: npm run format:check
+
+      - name: Spelling
+        run: npm run spellcheck
+
+      - name: Types
+        run: npm run check:types
+
+      - name: Unit and integration tests
+        run: npm run test:coverage
+
+      - name: Build
+        run: npm run build
+
+      - name: Install the test browser
+        run: npm run test:e2e:install -- --with-deps
+
+      - name: Browser and accessibility tests
+        run: npm run test:e2e
+
+      # Uses the build above and the Google Chrome that the runner already has.
+      - name: Lighthouse
+        run: npx lhci autorun
+
+      - name: Keep the reports of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: |
+            test-results/
+            .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

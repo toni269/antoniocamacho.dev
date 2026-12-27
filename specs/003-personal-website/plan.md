@@ -128,6 +128,11 @@ left of a 59rem page, leaving the photo column free; no monospace, rules or mark
 colors links and, as in the approved mockup, the job line of the cover. Rotating portrait (FR-027)
 is planned once the photos arrive.
 
+**CI (2026-12-27)**: the owner asked the assistant to add `.github/workflows/ci.yml`, an
+exception to principle VIII (the owner builds pipelines with guidance); each step is explained
+in `docs/development.md`. It only verifies. Principle VI is met once a run has passed on GitHub
+and branch protection requires it. Deployment stays out.
+
 ## Test Strategy
 
 | Level       | Covers                                                                    |

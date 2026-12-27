@@ -53,12 +53,35 @@ was exercised here. `preview` uses `--ignore-lock` to keep Astro in the foregrou
 an agent is detected; strict port handling prevents silently testing a different endpoint.
 Stop a separate local server first. Test reports, browser traces and screenshots are ignored.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pull requests to `develop` and `main`, and on pushes to
+both. It has one job, `quality`, with read-only access and no secrets:
+
+| Step                 | Reproduce locally                               | If it fails                                |
+| -------------------- | ----------------------------------------------- | ------------------------------------------ |
+| Install              | `npm ci`                                        | Lockfile and `package.json` disagree       |
+| Branch name          | `npm run lint:branch`                           | Rename the branch                          |
+| Commit messages (PR) | `npm run lint:commits -- --from BASE --to HEAD` | Reword the commit named in the log         |
+| Lint, format         | `npm run lint`, `npm run format:check`          | The log names file and rule                |
+| Spelling             | `npm run spellcheck`                            | Fix it or add the word to the project list |
+| Types, tests         | `npm run check:types`, `npm run test:coverage`  | The log names the test                     |
+| Build, browser tests | `npm run build`, `npm run test:e2e`             | Download the `reports` artifact            |
+| Lighthouse           | `npm run audit:lighthouse`                      | A category fell under 95                   |
+
+Actions are pinned to a commit; to update one, change the commit and its version comment
+together. Name merge commits with Conventional Commits, as in `chore(merge): ...`, or the next
+pull request to `main` fails on their message.
+
+**Still by hand, in GitHub**: protect `develop` and `main` (Settings, then Rules, then
+Rulesets): require a pull request and the `quality` check, and block force pushes and deletion.
+Until then the workflow reports but does not block.
+
 ## Delivery boundary
 
-Hosting, DNS, GitHub Actions, credentials and paid services are deliberately unconfigured.
-See [delivery direction](delivery-architecture.md). Local quality does not prove remote CI,
-staging or production. Hooks are bypassable; future CI must independently check the PR head
-branch and complete commit range, all quality gates, coverage, one static build and E2E.
+Deployment, DNS, credentials and paid services are unconfigured: the workflow publishes
+nothing. See [delivery direction](delivery-architecture.md). A passing run does not prove
+staging or production.
 
 Lefthook uses `scripts/run-lefthook.mjs` with `--no-stage-fixed` so its default unstaged-change
 hiding cannot bypass our overlap rejection. This disables automatic stash/fix behavior, not
