@@ -329,3 +329,8 @@ Lighthouse (T038), local build, mobile defaults, median of three runs on `/` and
 project pages: performance 100, accessibility 100, best practices 96, SEO 100 on each. The
 only finding is a console 404 for `/favicon.ico`: the site has no icon. Local scores do not
 measure the real host.
+
+Design reference v4 (T043): six of the new design tests failed on v3. All 38 tests and 148
+browser tests passed afterwards, including axe in both themes. Lighthouse on the four pages:
+performance, accessibility and SEO 100, best practices 96 (missing icon). The home page was
+reviewed at 360 and 1280 px and a project page in dark at 800 px.

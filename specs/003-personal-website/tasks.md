@@ -137,3 +137,9 @@ and return.
 
 MVP is phases 1–3: the home page with contact. Then add project pages, then discovery, then
 full verification. Stop at each checkpoint and check the story on its own.
+
+## Phase 7: Definitive Design (2026-12-27)
+
+- [X] T043 Apply design reference v4 and the new introduction, tests first (`tests/e2e/design.spec.ts`, `src/styles/global.css`, `contenido.md`, `src/content/home.ts`), and redraw the share images
+- [ ] T044 (Owner) Supply the photos, and approve one description and caption for each
+- [ ] T045 [US1] Show the portrait beside the introduction, rotating as FR-027, tests first

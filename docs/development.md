@@ -81,8 +81,8 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 - **Share images**: `npm run images:share` draws `public/og/` from the page titles and writes
   `manifest.json`. Run it and commit the result after changing a title or the colors; a test
   fails if the images' texts fall behind (it does not notice color changes).
-- **Styles**: `src/styles/global.css` holds the design reference v3 chosen by the owner; its colors and
-  widths are variables at the top. The typeface comes from `@fontsource-variable/ibm-plex-sans` and `@fontsource/ibm-plex-mono`
+- **Styles**: `src/styles/global.css` holds the design reference v4 chosen by the owner; its colors and
+  widths are variables at the top. The typeface comes from `@fontsource-variable/schibsted-grotesk`
   (OFL-1.1) and is served by the site. Tailwind is installed but not imported.
 - **Portrait**: not supplied yet, so no component renders one.
 - **Hosting, pending**: set `assets.not_found_handling` to `"404-page"` in `wrangler.jsonc`.

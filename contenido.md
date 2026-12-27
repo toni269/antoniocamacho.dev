@@ -1,7 +1,8 @@
 Textos de la web
 Portada
 Antonio Camacho Mira
-Desarrollador frontend. Me gusta entender cómo funcionan las cosas por dentro.
+Desarrollador frontend
+No me quedo tranquilo hasta entender cómo funciona algo.
 Ahora trabajo en el portal de una inmobiliaria internacional.
 [Foto: una con personalidad, como la de tu LinkedIn con la taza]
 Mi historia

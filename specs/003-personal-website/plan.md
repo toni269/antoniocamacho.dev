@@ -122,6 +122,12 @@ and technologies) and the "Bosque" colors, light `#f7f9f7`/`#1e2721`/`#1c6644` a
 `#141a17`/`#d8e0da`/`#85cfa4`. The theme follows the device preference; there is no button.
 Defined in `src/styles/global.css`, replacing v1 and v2, both rejected.
 
+**Design reference v4 (2026-12-27, definitive)**: replaces v3. Schibsted Grotesk; light
+`#dfeafc`/`#132042`/`#a80f57`, dark `#111a36`/`#e3e9fa`/`#ff8fbd`; one 35rem text column on the
+left of a 59rem page, leaving the photo column free; no monospace, rules or markers. The accent
+colors links and, as in the approved mockup, the job line of the cover. Rotating portrait (FR-027)
+is planned once the photos arrive.
+
 ## Test Strategy
 
 | Level       | Covers                                                                    |

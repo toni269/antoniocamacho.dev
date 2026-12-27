@@ -36,7 +36,7 @@ async function main() {
   };
 
   const sans = font(
-    '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2',
+    '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2',
   );
   const cards = shareCards(pages, siteIdentity.ownerName);
   const browser = await chromium.launch();
@@ -51,14 +51,14 @@ async function main() {
         ? [card.name, card.heading]
         : [card.heading, card.name];
     await page.setContent(`<!doctype html><meta charset="utf-8"><style>
-      @font-face { font-family: Plex; font-weight: 100 700; src: url(${sans}); }
+      @font-face { font-family: Grotesk; font-weight: 400 900; src: url(${sans}); }
       body { box-sizing: border-box; height: 630px; margin: 0; padding: 90px 100px;
         display: flex; flex-direction: column; justify-content: space-between;
-        background: ${color('paper')}; color: ${color('ink')}; font-family: Plex; }
-      h1 { margin: 0; font-size: 84px; line-height: 1.12; letter-spacing: -0.02em;
+        background: ${color('paper')}; color: ${color('ink')}; font-family: Grotesk; }
+      h1 { margin: 0; font-size: 84px; line-height: 1.12; letter-spacing: -0.015em; font-weight: 800;
         text-wrap: balance; }
       p { margin: 0; padding-top: 32px; border-top: 2px solid ${color('muted')};
-        color: ${color('link')}; font-size: 40px; font-weight: 650; }
+        color: ${color('link')}; font-size: 40px; font-weight: 700; }
     </style><h1>${escape(large)}</h1><p>${escape(small)}</p>`);
     await page.evaluate('document.fonts.ready');
     await page.screenshot({ path: `public/og/${card.file}` });

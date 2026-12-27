@@ -76,7 +76,9 @@ fontsource
 wght
 portada
 Hyperlegible
-Bosque
-plex
 autorun
 lighthouseci
+Schibsted
+schibsted
+Grotesk
+grotesk

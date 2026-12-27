@@ -17,7 +17,11 @@ export const homeSections: HomeSection[] = [
     blocks: [
       {
         type: 'paragraph',
-        text: 'Desarrollador frontend. Me gusta entender cómo funcionan las cosas por dentro.',
+        text: 'Desarrollador frontend',
+      },
+      {
+        type: 'paragraph',
+        text: 'No me quedo tranquilo hasta entender cómo funciona algo.',
       },
       {
         type: 'paragraph',

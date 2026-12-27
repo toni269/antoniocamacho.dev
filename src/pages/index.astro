@@ -1,9 +1,12 @@
 ---
-// Home: the six sections of contenido.md, in order. Visual design comes later.
+// Home: the six sections of contenido.md, in order.
 import ContactLinks from '../components/ContactLinks.astro';
 import { homeSections } from '../content/home';
 import { projects, readMore } from '../content/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The cover's three lines, each with its own size.
+const coverStyles = ['role', 'lead', 'now'];
 
 const ids = {
   cover: 'portada',
@@ -36,8 +39,15 @@ const ids = {
               </p>
             </article>
           ))}
-        {section.blocks.map((block) => {
-          if (block.type === 'paragraph') return <p>{block.text}</p>;
+        {section.blocks.map((block, index) => {
+          if (block.type === 'paragraph')
+            return (
+              <p
+                class={section.id === 'cover' ? coverStyles[index] : undefined}
+              >
+                {block.text}
+              </p>
+            );
           if (block.type === 'subsection')
             return (
               <>

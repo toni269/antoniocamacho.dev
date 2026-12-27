@@ -1,5 +1,7 @@
 # Feature Specification: Personal Website
 
+<!-- cspell:ignore maggieappleton sarasoueidan ohhelloana quedo tranquilo entender cómo funciona -->
+
 **Feature Branch**: `feat/personal-website`
 
 **Created**: 2026-12-26
@@ -30,6 +32,16 @@ as a narrative, not an online résumé.
   palette, in light and dark themes. The theme follows the device preference, with no button
   (implementer's recommendation, applied as the owner did not choose otherwise). Dark mode is
   now in scope; this replaces the earlier exclusion and assumption.
+- Q: Which design is final? → A: The owner's definitive brief of 2026-12-27, which replaces every
+  earlier reference. Base: maggieappleton.com/about (life told in prose, photo beside, air) and
+  sarasoueidan.com (direct greeting, large introduction, careful accessibility); from
+  ohhelloana.blog/about only the honest, captioned photos. Text in a column on the left with the
+  photo beside it (after the introduction on narrow screens), projects as a plain list, one accent
+  color for links, hierarchy by type and space, no cards, shadows, decorative icons, giant headline
+  or cover button, and a background that is neither gray nor light cream. The owner chose proposal A
+  of two: Schibsted Grotesk on blue with a raspberry accent.
+- Q: How does the site introduce the owner? → A: "Desarrollador frontend", then "No me quedo
+  tranquilo hasta entender cómo funciona algo.", then the line about the current work.
 - Q: Can the site be published without the email address or the portrait? → A: Yes. It is
   published without the "Correo" link and without the portrait, leaving no visible gaps; both
   are added later.
@@ -181,6 +193,11 @@ preview a shared link.
 - **FR-023**: Contact link labels MUST be "Correo", "LinkedIn" and "GitHub"; the GitHub
   destination is `https://github.com/toni269`. Until the owner supplies the email address, the
   "Correo" link MUST be omitted.
+- **FR-027**: With more than one portrait, each load of the home page MUST show one at random,
+  never the last one shown, without changing it while reading; all share one proportion with
+  reserved space, only the shown file is downloaded, and each has its own description and a short
+  caption approved by the owner. Without scripting, or with a single photo, the mug photo shows.
+  Waits for the owner's photos.
 - **FR-019**: The portrait, once supplied, MUST be the owner's photo with the mug. Until then
   every page, including its share preview, MUST look complete without it. No client screenshots
   exist or may be used. A project page MAY include an original diagram only if it explains
