@@ -77,11 +77,31 @@ The local command above also checks merges, so it can reject a range that CI acc
 Rulesets): require a pull request and the `quality` check, and block force pushes and deletion.
 Until then the workflow reports but does not block.
 
+## Deployment
+
+The `deploy` job runs only for a push to `main`, after `quality` passes, and waits in the
+`production` environment until the owner presses **Review deployments**, then **Approve and
+deploy**. It publishes the files `quality` built to the Worker named in `wrangler.jsonc`, and
+refuses if `main` has moved on since.
+
+Set up once, by the owner, **before the workflow reaches `main`**; without the environment,
+GitHub would create it with no approval:
+
+1. GitHub, Settings, Environments: `production`, with the owner as required reviewer and `main`
+   as the only deployment branch.
+2. Cloudflare: an API token with the Editor role on the single Worker
+   `antoniocamacho-manual-test`, and no zone permission
+   ([roles](https://developers.cloudflare.com/workers/authorization/workers/)).
+3. That environment's secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+The domain was attached in the Cloudflare dashboard and is not in `wrangler.jsonc`: check it
+after the first deployment. **To go back**, open the Worker's Deployments in Cloudflare and roll
+back to the previous version. There is no staging environment yet.
+
 ## Delivery boundary
 
-Deployment, DNS, credentials and paid services are unconfigured: the workflow publishes
-nothing. See [delivery direction](delivery-architecture.md). A passing run does not prove
-staging or production.
+DNS and paid services are unconfigured by this repository. A passing run does not prove
+staging. See [delivery direction](delivery-architecture.md).
 
 Lefthook uses `scripts/run-lefthook.mjs` with `--no-stage-fixed` so its default unstaged-change
 hiding cannot bypass our overlap rejection. This disables automatic stash/fix behavior, not
