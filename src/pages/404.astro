@@ -1,0 +1,10 @@
+---
+// Served for unknown addresses; the way home and to contact is in the header.
+import { ui } from '../content/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={ui.notFoundHeading}>
+  <h1>{ui.notFoundHeading}</h1>
+  <p>{ui.notFoundMessage}</p>
+</BaseLayout>

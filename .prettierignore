@@ -10,3 +10,4 @@ package-lock.json
 # Checklist ownership and executable task IDs must be preserved by implementation.
 specs/**/checklists/
 specs/**/tasks.md
+.lighthouseci/

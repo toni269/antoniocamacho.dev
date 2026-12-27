@@ -1,7 +1,9 @@
-import { defineConfig } from 'vitest/config';
+/// <reference types="vitest/config" />
+import { getViteConfig } from 'astro/config';
 
 // Browser acceptance runs separately against the built application, never inside Vitest.
-export default defineConfig({
+// Astro's Vite settings let the tests render components.
+export default getViteConfig({
   test: {
     include: ['tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'],
     environment: 'node',

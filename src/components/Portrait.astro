@@ -1,0 +1,25 @@
+---
+// The photo beside the introduction. Renders nothing while there is none.
+import { Image } from 'astro:assets';
+import { portraits as published, type Portrait } from '../content/portraits';
+
+interface Props {
+  portraits?: Portrait[];
+}
+
+const [portrait] = Astro.props.portraits ?? published;
+---
+
+{portrait && (
+  <figure class="portrait">
+    <Image
+      src={portrait.file}
+      alt={portrait.alt}
+      width={608}
+      height={760}
+      loading="eager"
+      fetchpriority="high"
+    />
+    {portrait.caption && <figcaption>{portrait.caption}</figcaption>}
+  </figure>
+)}

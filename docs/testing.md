@@ -286,3 +286,74 @@ The global `quality` command stopped at formatting because the owner's existing,
 untracked `wrangler.jsonc` does not pass Prettier. Hosting setup files were preserved
 without edits; this result is not reported as a passing global quality run. No commit,
 push, deployment or change to the public site was performed by this correction.
+
+## Personal website (003)
+
+T003: before configuration, both "reads ... as Spanish" cases failed: `contenido.md` was
+skipped (zero files checked) and correct Spanish under `src/content/` was rejected. After
+adding the Spanish dictionary, the six configuration tests passed.
+
+T005–T010: with empty content modules, the three content tests and two contact-link tests
+failed on their assertions (no published lines, no projects, no links). After adding the
+modules, all passed; the text test compares the published lines with `contenido.md` in order.
+
+T030, T031, T035, T036: page metadata, identity, sitemap and robots assertions (six cases)
+failed against empty implementations and passed once implemented. All 44 browser tests passed
+on port 4451, since another server held 4321. The `page-meta` library exists; T034 stays open
+until the layout uses it.
+
+Pages against design reference v0 (T015–T028, T032, T034): the new browser tests failed on
+the WIP page (missing sections, titles and project addresses). After implementing the pages,
+the accessibility audit still failed on every page with links in lists (`target-size`, WCAG
+2.2); link padding fixed it. All 96 browser tests then passed at 320, 360, 800 and 1440 px,
+on port 4451. The home page was reviewed at 360 px. Not done: Lighthouse, screen readers.
+
+Design reference v1 (T019): the typeface, margin-heading and own-work tests failed before the
+styles. A screenshot then showed the name indented twice on wide screens; an alignment test
+reproduced it before the fix. All 112 browser tests passed, including axe, and the home and a
+project page were reviewed at 360 and 1280 px.
+
+Design reference v2: the owner rejected v1 as looking AI-made. The typeface and highlighted
+own-work tests failed before the change; all 112 browser tests passed afterwards, including
+axe, and the home and a project page were reviewed at 1280 px.
+
+Design reference v3: the owner chose IBM Plex and the "Bosque" colors, with light and dark
+themes. The typeface, monospace and per-theme color tests failed before the change.
+All 144 browser tests passed afterwards, including axe in both themes. A font-file test failed
+while the packages' full stylesheets published eight files, and passed with the two used.
+
+Share images (T032, T033, T037): the image tests and the `og:image` browser assertions failed
+before the generator and tags existed. All 38 tests and 144 browser tests passed afterwards.
+
+Lighthouse (T038), local build, mobile defaults, median of three runs on `/` and the three
+project pages: performance 100, accessibility 100, best practices 96, SEO 100 on each. The
+only finding is a console 404 for `/favicon.ico`: the site has no icon. Local scores do not
+measure the real host.
+
+Design reference v4 (T043): six of the new design tests failed on v3. All 38 tests and 148
+browser tests passed afterwards, including axe in both themes. Lighthouse on the four pages:
+performance, accessibility and SEO 100, best practices 96 (missing icon). The home page was
+reviewed at 360 and 1280 px and a project page in dark at 800 px.
+
+Reader-first order (T046): the tests were changed before the pages. All tests passed except
+200% text at desktop width, where a margin note left the screen; a container query replaced the
+media query for the notes, and all 39 tests and 156 browser tests passed, including axe.
+
+Portrait (T022): its test failed for the missing component and passed with it (41 tests). The
+layout was checked with a temporary gray image at 360 and 1280 px, then removed; no real photo
+has been tried.
+
+Comparison with the approved mockups (T042, proposals A and D, two notes from C): section order,
+shortcuts, projects with technologies, notes and project page order match. Differences: the
+technologies keep the wording of `contenido.md` (commas, not dots); margin notes are hidden on
+narrow screens; the gallery, which has no "El reto", opens with its summary; no photo
+placeholder is published.
+
+Clean install (T040), a fresh clone of commit 70224de: `npm ci`, `quality` (41 tests), build,
+156 browser tests (on port 4451) and the Lighthouse audit passed; scores as above.
+
+First CI run (pull request 4): every step passed except Lighthouse, with performance 89 on the
+home page from a layout shift of 0.227 when the web font replaced the runner's system font.
+It did not show locally, where both fonts wrap alike. The font is now preloaded with
+`font-display: optional`; tests for the preload and for late redrawing failed on the old
+behavior and passed with the fix.
