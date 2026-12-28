@@ -6,7 +6,9 @@
 
 **Created**: 2026-12-26
 
-**Status**: Draft — ready for planning; design reference required before any component is built
+**Status**: Closed on 2026-12-28 — implemented and published. The owner postponed the screen
+reader review of SC-004; it has not been done. The other manual checks (T041) and the portrait
+(T044, T045) are not done either.
 
 **Input**: User description (Spanish, summarized here only where noted): "Web personal de Antonio
 Camacho Mira, desarrollador frontend. Sustituye la página WIP actual de antoniocamacho.dev."
