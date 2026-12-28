@@ -367,3 +367,6 @@ User story 1 (T003–T011): before implementation the invitation assertions fail
 (`expected undefined to be truthy`) and 16 topic-line browser cases failed. Afterwards 42 tests
 and 180 browser tests passed. The four share images match the approved layout. Browser tests ran
 on port 4461 because a development server held 4321.
+
+User story 2 (T012–T014): the keyword test failed on all four pages (12 missing terms) before
+the prose changes; afterwards 46 tests, 180 browser tests and the spelling check passed.

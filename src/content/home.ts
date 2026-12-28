@@ -24,7 +24,7 @@ export const homeSections: HomeSection[] = [
     blocks: [
       {
         type: 'paragraph',
-        text: 'Desarrollador frontend',
+        text: 'Desarrollador frontend e ingeniero informático',
       },
       {
         type: 'paragraph',
@@ -118,7 +118,7 @@ export const homeSections: HomeSection[] = [
         type: 'subsection',
         heading: 'Aprendo y después lo cuento',
         paragraphs: [
-          'Cuando la IA llegó a nuestro proyecto, me puse a estudiar cómo usarla con criterio: con especificaciones claras y reglas que le digan qué hacer y qué no. Luego di varias clases online a mis compañeros para que todos pudiéramos aprovecharla.',
+          'Cuando la IA llegó a nuestro proyecto, me puse a estudiar el desarrollo asistido por IA con criterio: con especificaciones claras y reglas que le digan qué hacer y qué no. Luego di varias clases online a mis compañeros para que todos pudiéramos aprovecharla.',
           'Si alguien se atasca, busco cómo se hace y le echo una mano.',
         ],
       },
@@ -134,7 +134,7 @@ export const homeSections: HomeSection[] = [
         type: 'subsection',
         heading: 'Hago webs que pueda usar cualquiera',
         paragraphs: [
-          'No todo el mundo navega con un ratón ni ve la pantalla igual. Por eso me fijo en que todo se pueda usar con el teclado y en que siempre se vea dónde estás. También en que los iconos tengan un nombre que un lector de pantalla pueda leer y en que los colores tengan contraste suficiente.',
+          'No todo el mundo navega con un ratón ni ve la pantalla igual. Por eso cuido la accesibilidad web: me fijo en que todo se pueda usar con el teclado y en que siempre se vea dónde estás. También en que los iconos tengan un nombre que un lector de pantalla pueda leer y en que los colores tengan contraste suficiente.',
           'Son detalles que casi nadie nota cuando están bien, y que dejan a gente fuera cuando faltan.',
         ],
       },
@@ -163,7 +163,7 @@ export const homeSections: HomeSection[] = [
     blocks: [
       {
         type: 'paragraph',
-        text: 'Si algo de esto te ha llamado la atención, escríbeme. Estoy en Elche.',
+        text: 'Si algo de esto te ha llamado la atención, escríbeme. Estoy en Elche y trabajo en remoto.',
       },
     ],
   },

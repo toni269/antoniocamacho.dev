@@ -55,12 +55,12 @@ the same change.
 
 ### Tests
 
-- [ ] T012 [US2] Create `src/content/keywords.ts` (main term and terms with accepted forms per path, from "Approved Keywords" in `spec.md` and research R4; `data-model.md` `Keyword set.main term`, `Keyword set.terms with accepted forms`) and `tests/integration/keywords.test.ts`: each term appears, ignoring case, in that page's title or visible text; secondary home terms included
+- [X] T012 [US2] Create `src/content/keywords.ts` (main term and terms with accepted forms per path, from "Approved Keywords" in `spec.md` and research R4; `data-model.md` `Keyword set.main term`, `Keyword set.terms with accepted forms`) and `tests/integration/keywords.test.ts`: each term appears, ignoring case, in that page's title or visible text; secondary home terms included
 
 ### Implementation
 
-- [ ] T013 [US2] Apply the home rows of "Prose changes" in `contracts/texts.md` to `src/content/home.ts` and `contenido.md`
-- [ ] T014 [US2] Apply the Maps, Gallery and Shop rows of "Prose changes" to `src/content/projects.ts` and `contenido.md`
+- [X] T013 [US2] Apply the home rows of "Prose changes" in `contracts/texts.md` to `src/content/home.ts` and `contenido.md`
+- [X] T014 [US2] Apply the Maps, Gallery and Shop rows of "Prose changes" to `src/content/projects.ts` and `contenido.md`
 
 **Checkpoint**: US1 and US2 work.
 
