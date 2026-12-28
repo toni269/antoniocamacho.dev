@@ -84,8 +84,8 @@ the same change.
 
 ## Phase 6: Verification and Documentation
 
-- [ ] T019 [P] Update "Content and pages" in `docs/development.md`: keywords, invitation text, share images and structured data
-- [ ] T020 Run `npm run quality:full`, `npm run audit:lighthouse` and a second `npm run images:share` (no change), check the pages at 320 px, and record the results in `docs/testing.md`
+- [X] T019 [P] Update "Content and pages" in `docs/development.md`: keywords, invitation text, share images and structured data
+- [X] T020 Run `npm run quality:full`, `npm run audit:lighthouse` and a second `npm run images:share` (no change), check the pages at 320 px, and record the results in `docs/testing.md`
 - [ ] T021 (Owner) Follow the manual steps of `specs/004-seo-keywords/quickstart.md`: validators, five-person check, and after publishing the Rich Results Test and LinkedIn Post Inspector
 
 ## Dependencies

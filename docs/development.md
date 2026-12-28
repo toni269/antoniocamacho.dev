@@ -2,8 +2,9 @@
 
 The application is a single static Astro package. `src/pages/index.astro`,
 `src/pages/proyectos/[slug].astro` and `src/pages/404.astro` compose `BaseLayout.astro` with
-the texts in `src/content/`. `src/lib/structured-data.ts` connects WebSite and Person
-entities, validates HTTPS URLs and escapes less-than characters before embedding JSON-LD.
+the texts in `src/content/`. `src/lib/structured-data.ts` builds one graph per
+page (a profile on the home page, a work with breadcrumbs on a project page), validates HTTPS
+URLs and escapes less-than characters before embedding JSON-LD.
 The pages ship no client script and request nothing from other sites.
 
 ## Configuration and dependencies
@@ -121,9 +122,19 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 - **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`.
 - **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
   share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
-- **Share images**: `npm run images:share` draws `public/og/` from the page titles and writes
-  `manifest.json`. Run it and commit the result after changing a title or the colors; a test
-  fails if the images' texts fall behind (it does not notice color changes).
+- **Share images**: `npm run images:share` draws `public/og/` from the narrative headlines and
+  the invitation texts, not the search titles, and writes `manifest.json`. Run it and commit the
+  result after changing either or the colors; a test fails if the images' texts fall behind (it
+  does not notice color changes).
+- **Search and sharing texts**: each entry of `pages` in `src/content/ui.ts` has a title (60
+  characters at most), a search description (155 at most) and an invitation, used as the sharing
+  description and drawn in the share image. The limits are a project rule; Google truncates by
+  width.
+- **Keywords**: `src/content/keywords.ts` lists the approved terms of each page, and
+  `tests/integration/keywords.test.ts` fails if a page stops saying one. Drop or add a term only
+  with the owner's approval.
+- **Profile**: `src/content/profile.ts` holds the job, place, university and topics published in
+  the structured data. Add only facts the owner has confirmed.
 - **Styles**: `src/styles/global.css` holds the design reference v4 chosen by the owner; its colors and
   widths are variables at the top. The typeface comes from `@fontsource-variable/schibsted-grotesk`
   (OFL-1.1) and is served by the site. Tailwind is installed but not imported.

@@ -374,3 +374,8 @@ the prose changes; afterwards 46 tests, 180 browser tests and the spelling check
 User story 3 (T015–T018): the new graph tests failed (3 unit and integration tests, 16 browser
 cases) before implementation; afterwards 48 tests and 200 browser tests passed, with type and
 lint checks clean.
+
+Final (T020): `npm run quality` (48 tests) and the build passed, with 200 browser tests.
+`npm run audit:lighthouse` passed on the four pages: performance 100, accessibility 100, best
+practices 96, SEO 100. A second `npm run images:share` changed nothing. The home and maps pages
+were looked at in 320 px screenshots. Not done: the owner's checks (T021).
