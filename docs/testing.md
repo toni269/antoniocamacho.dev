@@ -370,3 +370,7 @@ on port 4461 because a development server held 4321.
 
 User story 2 (T012–T014): the keyword test failed on all four pages (12 missing terms) before
 the prose changes; afterwards 46 tests, 180 browser tests and the spelling check passed.
+
+User story 3 (T015–T018): the new graph tests failed (3 unit and integration tests, 16 browser
+cases) before implementation; afterwards 48 tests and 200 browser tests passed, with type and
+lint checks clean.

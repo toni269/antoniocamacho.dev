@@ -32,3 +32,20 @@ test('publishes the sitemap and robots file', async ({ request }) => {
   for (const file of ['/sitemap.xml', '/robots.txt'])
     expect((await request.get(file)).status()).toBe(200);
 });
+
+for (const [path, types] of [
+  ['/', ['WebSite', 'ProfilePage', 'Person']],
+  ['/proyectos/mapas', ['CreativeWork', 'BreadcrumbList', 'Person']],
+  ['/proyectos/galeria', ['CreativeWork', 'BreadcrumbList', 'Person']],
+  ['/proyectos/tienda', ['CreativeWork', 'BreadcrumbList', 'Person']],
+  ['/no-existe', ['WebSite', 'Person']],
+] as const)
+  test(`${path} carries one structured data block`, async ({ page }) => {
+    await page.goto(path);
+    const blocks = page.locator('script[type="application/ld+json"]');
+    await expect(blocks).toHaveCount(1);
+    const graph = JSON.parse((await blocks.textContent())!)['@graph'];
+    expect(graph.map((node: { '@type': string }) => node['@type'])).toEqual(
+      types,
+    );
+  });

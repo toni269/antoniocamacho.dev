@@ -72,13 +72,13 @@ the same change.
 
 ### Tests
 
-- [ ] T015 [P] [US3] Rewrite `tests/unit/structured-data.test.ts` for the home, project and not-found graphs, keeping the escaping and HTTPS cases (`data-model.md` `Person profile.addresses`, `Project work.headline`, `Project work.author`)
-- [ ] T016 [P] [US3] Update `tests/integration/identity.test.ts` for the new graph and add to `tests/e2e/discovery.spec.ts` that every page has one parseable block with the node types of the contract
+- [X] T015 [P] [US3] Rewrite `tests/unit/structured-data.test.ts` for the home, project and not-found graphs, keeping the escaping and HTTPS cases (`data-model.md` `Person profile.addresses`, `Project work.headline`, `Project work.author`)
+- [X] T016 [P] [US3] Update `tests/integration/identity.test.ts` for the new graph and add to `tests/e2e/discovery.spec.ts` that every page has one parseable block with the node types of the contract
 
 ### Implementation
 
-- [ ] T017 [US3] Make `buildStructuredData` in `src/lib/structured-data.ts` take the page (home, project or none), using `src/content/profile.ts`, `src/content/ui.ts`, `src/content/projects.ts` and `src/content/keywords.ts` (`data-model.md` `Project work.topic`, `Project work.description`, `Project work.about`)
-- [ ] T018 [US3] Pass the current page to it in `src/layouts/BaseLayout.astro`
+- [X] T017 [US3] Make `buildStructuredData` in `src/lib/structured-data.ts` take the page (home, project or none), using `src/content/profile.ts`, `src/content/ui.ts`, `src/content/projects.ts` and `src/content/keywords.ts` (`data-model.md` `Project work.topic`, `Project work.description`, `Project work.about`)
+- [X] T018 [US3] Pass the current page to it in `src/layouts/BaseLayout.astro`
 
 **Checkpoint**: the three stories work.
 
