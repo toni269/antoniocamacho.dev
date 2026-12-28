@@ -151,3 +151,7 @@ the projects without one.
 
 Deferred (2026-12-27): the owner closed the implementation and will publish without a photo, so
 T044 and T045 stay open for later. T041, the owner's manual review, is not recorded as done.
+
+Closed (2026-12-28): the owner closed the spec and postponed the screen reader review (Orca and
+phone). SC-004 is therefore met only for the automated audit. T041, T044 and T045 stay unchecked
+as pending work outside this spec.
