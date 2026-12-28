@@ -26,6 +26,7 @@ const groups = [
 <BaseLayout path={`/proyectos/${project.slug}`}>
   <article>
     <h1>{project.title}</h1>
+    <p class="topic">{project.topic}</p>
     <p class="lead">{challenge?.text ?? project.summary}</p>
     <dl class="facts">
       {project.deadline && (

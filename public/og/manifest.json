@@ -2,21 +2,25 @@
   {
     "file": "home.png",
     "name": "Antonio Camacho Mira",
-    "heading": "desarrollador frontend"
+    "heading": "desarrollador frontend",
+    "invitation": "No me quedo tranquilo hasta entender cómo funciona algo. Mi historia y tres proyectos por dentro."
   },
   {
     "file": "mapas.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Cambiar todos los mapas en un mes"
+    "heading": "Cambiar todos los mapas en un mes",
+    "invitation": "Había que cambiar de mapas en todo el frontend antes de agosto. Así lo hicimos."
   },
   {
     "file": "galeria.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Visitar una casa sin salir de la tuya"
+    "heading": "Visitar una casa sin salir de la tuya",
+    "invitation": "Fotos, vídeos y recorridos en 360 grados, para hacerte una idea de la casa antes de ir a verla."
   },
   {
     "file": "tienda.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Una tienda que cada marca puede componer"
+    "heading": "Una tienda que cada marca puede componer",
+    "invitation": "Un listado de productos que mezcla los resultados de búsqueda con contenido propio."
   }
 ]

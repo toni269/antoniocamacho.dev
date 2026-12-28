@@ -13,7 +13,7 @@ for (const { path } of pages)
     for (const [selector, value] of [
       ['meta[name="description"]', meta.description],
       ['meta[property="og:title"]', meta.title],
-      ['meta[property="og:description"]', meta.description],
+      ['meta[property="og:description"]', meta.invitation],
       ['meta[property="og:url"]', meta.canonical],
       ['meta[property="og:image"]', meta.image],
       ['meta[name="twitter:card"]', 'summary_large_image'],

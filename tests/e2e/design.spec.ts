@@ -121,3 +121,40 @@ test('asks for its font before the styles need it', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(1);
 });
+
+for (const path of [
+  '/',
+  '/proyectos/mapas',
+  '/proyectos/galeria',
+  '/proyectos/tienda',
+])
+  test(`${path} states its technical subject under the headline`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const topic = page.locator('.topic');
+    await expect(topic).toHaveCount(1);
+    await expect(topic).toBeVisible();
+    await expect(
+      page.locator(path === '/' ? 'h1 + .role + .topic' : 'h1 + .topic'),
+    ).toHaveCount(1);
+    const style = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const { fontSize, color } = getComputedStyle(node);
+          return { fontSize, color };
+        });
+    const muted = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--muted)';
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+    expect(await style('.topic')).toEqual({
+      fontSize: (await style('body')).fontSize,
+      color: muted,
+    });
+  });

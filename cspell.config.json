@@ -6,6 +6,7 @@
     {
       "filename": [
         "contenido.md",
+        "public/og/manifest.json",
         "src/content/**",
         "src/pages/**",
         "src/components/**",

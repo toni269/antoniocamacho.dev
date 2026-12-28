@@ -143,9 +143,14 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+/* The technical subject under each headline. */
+.topic {
+  color: var(--muted);
+}
+
 /* Cover: the job, the sentence that introduces, and where. */
 #portada .role {
-  margin-block-end: 0.5rem;
+  margin-block-end: 0.25rem;
   color: var(--link);
   font-size: 1.15em;
   font-weight: 700;

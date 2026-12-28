@@ -2,6 +2,7 @@ Textos de la web
 Portada
 Antonio Camacho Mira
 Desarrollador frontend
+Vue, Angular, TypeScript y Laravel. En Elche (Alicante), en remoto.
 No me quedo tranquilo hasta entender cómo funciona algo.
 Ahora trabajo en el portal de una inmobiliaria internacional.
 Puedes ver lo que he construido, leer cómo acabé aquí o escribirme.
@@ -52,6 +53,7 @@ LinkedIn: https://www.linkedin.com/in/antonio-camacho-mira/
 GitHub: https://github.com/toni269
 Páginas de proyecto
 Página 1. Cambiar todos los mapas en un mes
+Migración de Mapbox a MapTiler
 El problema. El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, agrupar puntos cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que cambiar de proveedor.
 El reto. Pasar todo el frontend a MapTiler en un mes, antes de agosto.
 Lo que hicimos. Migramos la visualización de los mapas, los marcadores y la búsqueda de direcciones. No nos quedamos en cambiar una herramienta por otra: también añadimos una forma de interceptar las peticiones y guardarlas en caché en el backend, para no repetir la misma consulta dos veces.
@@ -61,6 +63,7 @@ El resultado. La migración salió en el mes previsto.
 Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.
 Plazo: Un mes, antes de agosto
 Página 2. Visitar una casa sin salir de la tuya
+Galería multimedia para un portal inmobiliario
 El problema. La ficha de una vivienda tiene muchos datos y muchas fotos. Quien la visita quiere hacerse una idea rápida de cómo es la casa antes de ir a verla.
 El proyecto. Entre todo el equipo renovamos la ficha entera. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.
 Mi parte. Me encargué de cómo se ve la casa:
@@ -73,6 +76,7 @@ Un guía que te acompaña. Si la vivienda tiene avatar, puedes abrirlo en una ve
 Antes de publicar. También revisé y mejoré el código de mis compañeros para el despliegue.
 Tecnologías: Laravel, Blade y Vue.
 Página 3. Una tienda que cada marca puede componer
+Tienda online con Angular y SAP Spartacus
 El problema. Una gran marca de moda y perfumería quería que su listado de productos fuera algo más que una cuadrícula: poder intercalar sus propios bloques entre los resultados de búsqueda.
 El reto. Los resultados cambian con cada búsqueda y cada filtro, así que los bloques tenían que encajar siempre, de forma dinámica.
 Lo que hicimos. Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.
@@ -81,17 +85,21 @@ Después del lanzamiento. Ya en mantenimiento, refactorizamos código para dejar
 Tecnologías: Angular y SAP Spartacus.
 Títulos y descripciones
 Inicio
-Antonio Camacho Mira, desarrollador frontend
-Desarrollador frontend en Elche. Mi historia, tres proyectos contados por dentro y cómo trabajo.
+Antonio Camacho Mira | Desarrollador frontend Vue, Angular
+Desarrollador frontend e ingeniero informático en Elche (Alicante), en remoto. Vue, Angular, TypeScript, Laravel y accesibilidad web.
+No me quedo tranquilo hasta entender cómo funciona algo. Mi historia y tres proyectos por dentro.
 Mapas
-Cambiar todos los mapas en un mes | Antonio Camacho Mira
-Cómo migramos los mapas de un portal inmobiliario en un mes, y qué parte hice yo.
+Migración de Mapbox a MapTiler | Antonio Camacho Mira
+Cómo migramos en un mes los mapas de un portal inmobiliario de Mapbox a MapTiler, con geocodificación, carga diferida y caché en el backend.
+Había que cambiar de mapas en todo el frontend antes de agosto. Así lo hicimos.
 Galería
-Visitar una casa sin salir de la tuya | Antonio Camacho Mira
-Una galería con fotos, vídeos y recorridos en 360 grados para un portal inmobiliario.
+Galería multimedia inmobiliaria | Antonio Camacho Mira
+Galería multimedia de un portal inmobiliario en Vue y Laravel Blade: carrusel sincronizado, YouTube, Vimeo, recorridos 360° y avatar de IA.
+Fotos, vídeos y recorridos en 360 grados, para hacerte una idea de la casa antes de ir a verla.
 Tienda
-Una tienda que cada marca puede componer | Antonio Camacho Mira
-Un listado de productos que combina resultados de búsqueda y contenido de la marca.
+Tienda online con Angular | Antonio Camacho Mira
+Tienda online con Angular y SAP Spartacus: listado de productos (PLP) con contenido propio, ficha de producto, idiomas y pago para Brasil.
+Un listado de productos que mezcla los resultados de búsqueda con contenido propio.
 Textos pequeños
 Volver al inicio
 Ir a contacto

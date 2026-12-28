@@ -28,6 +28,10 @@ export const homeSections: HomeSection[] = [
       },
       {
         type: 'paragraph',
+        text: 'Vue, Angular, TypeScript y Laravel. En Elche (Alicante), en remoto.',
+      },
+      {
+        type: 'paragraph',
         text: 'No me quedo tranquilo hasta entender cómo funciona algo.',
       },
       {

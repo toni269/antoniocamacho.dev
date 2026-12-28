@@ -18,11 +18,11 @@ the same change.
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm ci` and `npm run quality:full` on `feat/seo-keywords` and record the starting result in `docs/testing.md`
+- [X] T001 Run `npm ci` and `npm run quality:full` on `feat/seo-keywords` and record the starting result in `docs/testing.md`
 
 ## Phase 2: Foundational
 
-- [ ] T002 Create `src/content/profile.ts` with job title, location, university and known topics, taking the values from `contracts/structured-data.md` (`data-model.md` `Person profile.job title`, `Person profile.location`, `Person profile.university`, `Person profile.knows about`); no imports, so the image script can load it
+- [X] T002 Create `src/content/profile.ts` with job title, location, university and known topics, taking the values from `contracts/structured-data.md` (`data-model.md` `Person profile.job title`, `Person profile.location`, `Person profile.university`, `Person profile.knows about`); no imports, so the image script can load it
 
 ## Phase 3: User Story 1 - Recognize the profile at a glance (P1) 🎯 MVP
 
@@ -32,18 +32,18 @@ the same change.
 
 ### Tests
 
-- [ ] T003 [P] [US1] Extend `tests/unit/page-meta.test.ts`: title and description lengths, unique values and a non-empty invitation (`data-model.md` `Page meta.title`, `Page meta.description`, `Page meta.invitation`)
-- [ ] T004 [P] [US1] Update `tests/integration/share-images.test.ts`: heading is the project title, or the job title in lower case for home, and each card carries its invitation (`data-model.md` `Share card.heading`, `Share card.invitation`)
-- [ ] T005 [P] [US1] Update `tests/e2e/discovery.spec.ts`: `og:description` is the invitation, `meta[name=description]` stays the search description
-- [ ] T006 [P] [US1] Extend `tests/e2e/design.spec.ts`: one `.topic` paragraph follows the `h1` on the four pages (after `.role` on home), in body size and the muted color
+- [X] T003 [P] [US1] Extend `tests/unit/page-meta.test.ts`: title and description lengths, unique values and a non-empty invitation (`data-model.md` `Page meta.title`, `Page meta.description`, `Page meta.invitation`)
+- [X] T004 [P] [US1] Update `tests/integration/share-images.test.ts`: heading is the project title, or the job title in lower case for home, and each card carries its invitation (`data-model.md` `Share card.heading`, `Share card.invitation`)
+- [X] T005 [P] [US1] Update `tests/e2e/discovery.spec.ts`: `og:description` is the invitation, `meta[name=description]` stays the search description
+- [X] T006 [P] [US1] Extend `tests/e2e/design.spec.ts`: one `.topic` paragraph follows the `h1` on the four pages (after `.role` on home), in body size and the muted color
 
 ### Implementation
 
-- [ ] T007 [US1] In `src/content/ui.ts` set the four titles and descriptions and add `invitation` to `PageMeta` (`data-model.md` `Page meta.invitation`); update "Títulos y descripciones" in `contenido.md` (title, description, invitation per page) and `published()` in `tests/integration/content.test.ts`
-- [ ] T008 [US1] In `src/layouts/BaseLayout.astro` use the invitation for `og:description`
-- [ ] T009 [US1] Add the technical lines (`data-model.md` `Page meta.topic`): a cover paragraph after the role line in `src/content/home.ts`, a `topic` field in `src/content/projects.ts`, both in `contenido.md` and `published()` in `tests/integration/content.test.ts`
-- [ ] T010 [US1] Render the lines with class `topic`: add it to `coverStyles` in `src/pages/index.astro`, place it under the `h1` in `src/pages/proyectos/[slug].astro`, and style it in `src/styles/global.css`
-- [ ] T011 [US1] In `scripts/generate-share-images.mjs` take headings from `src/content/projects.ts` and `src/content/profile.ts`, draw the invitation with the layout of `contracts/texts.md`, run `npm run images:share`, look at the four PNGs in `public/og/` and commit them with `public/og/manifest.json`
+- [X] T007 [US1] In `src/content/ui.ts` set the four titles and descriptions and add `invitation` to `PageMeta` (`data-model.md` `Page meta.invitation`); update "Títulos y descripciones" in `contenido.md` (title, description, invitation per page) and `published()` in `tests/integration/content.test.ts`
+- [X] T008 [US1] In `src/layouts/BaseLayout.astro` use the invitation for `og:description`
+- [X] T009 [US1] Add the technical lines (`data-model.md` `Page meta.topic`): a cover paragraph after the role line in `src/content/home.ts`, a `topic` field in `src/content/projects.ts`, both in `contenido.md` and `published()` in `tests/integration/content.test.ts`
+- [X] T010 [US1] Render the lines with class `topic`: add it to `coverStyles` in `src/pages/index.astro`, place it under the `h1` in `src/pages/proyectos/[slug].astro`, and style it in `src/styles/global.css`
+- [X] T011 [US1] In `scripts/generate-share-images.mjs` take headings from `src/content/projects.ts` and `src/content/profile.ts`, draw the invitation with the layout of `contracts/texts.md`, run `npm run images:share`, look at the four PNGs in `public/og/` and commit them with `public/og/manifest.json`
 
 **Checkpoint**: US1 works on its own.
 

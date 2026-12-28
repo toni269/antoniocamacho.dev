@@ -357,3 +357,13 @@ home page from a layout shift of 0.227 when the web font replaced the runner's s
 It did not show locally, where both fonts wrap alike. The font is now preloaded with
 `font-display: optional`; tests for the preload and for late redrawing failed on the old
 behavior and passed with the fix.
+
+## SEO and keywords (feature 004)
+
+Start (T001): `npm ci` and `quality:full` passed on `feat/seo-keywords`, 41 tests and 164
+browser tests.
+
+User story 1 (T003–T011): before implementation the invitation assertions failed
+(`expected undefined to be truthy`) and 16 topic-line browser cases failed. Afterwards 42 tests
+and 180 browser tests passed. The four share images match the approved layout. Browser tests ran
+on port 4461 because a development server held 4321.
