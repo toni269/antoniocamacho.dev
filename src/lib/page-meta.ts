@@ -1,14 +1,22 @@
+import { content } from '../content';
 import { siteIdentity } from '../content/site';
-import { pages, type PageMeta } from '../content/ui';
+import { pathOf, type Locale, type PageId } from './routes';
 
-/** Head data of one indexed page, with absolute addresses; throws for unknown paths. */
-export function pageMeta(path: PageMeta['path']) {
-  const page = pages.find((candidate) => candidate.path === path);
-  if (!page) throw new Error(`No page texts for ${path}`);
-  const name = path === '/' ? 'home' : path.split('/').at(-1);
+/** How each language is declared in markup, sharing cards and structured data. */
+export const languages = {
+  en: { html: 'en-GB', openGraph: 'en_GB', schema: 'en-GB' },
+  es: { html: 'es', openGraph: 'es_ES', schema: 'es-ES' },
+} as const;
+
+/** The absolute address of a page. */
+export const addressOf = (id: PageId, locale: Locale): string =>
+  new URL(pathOf(id, locale), siteIdentity.siteUrl).href;
+
+/** Head data of one indexed page, with absolute addresses. */
+export function pageMeta(id: PageId, locale: Locale) {
   return {
-    ...page,
-    canonical: new URL(path, siteIdentity.siteUrl).href,
-    image: new URL(`/og/${name}.png`, siteIdentity.siteUrl).href,
+    ...content[locale].pages[id],
+    canonical: addressOf(id, locale),
+    image: new URL(`/og/${locale}/${id}.png`, siteIdentity.siteUrl).href,
   };
 }

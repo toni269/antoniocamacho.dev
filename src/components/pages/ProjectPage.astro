@@ -1,20 +1,19 @@
 ---
 // One page per project: the challenge, then the story in the order of the text.
-import { projects, technologyList, type Project } from '../../content/projects';
+import { content, technologyList } from '../../content';
+import type { Project } from '../../content/types';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-export function getStaticPaths() {
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
-}
+import { pathOf, type Locale, type ProjectId } from '../../lib/routes';
+import Prose from '../Prose.astro';
 
 interface Props {
-  project: Project;
+  locale: Locale;
+  id: ProjectId;
 }
 
-const { project } = Astro.props;
+const { locale, id } = Astro.props;
+const { projects, ui } = content[locale];
+const project = projects.find((candidate) => candidate.id === id)!;
 const challenge = project.parts.find((part) => part.kind === 'challenge');
 const rest = project.parts.filter((part) => part !== challenge);
 // Neighboring parts of the owner share one block, which the styles mark.
@@ -27,19 +26,21 @@ for (const part of rest) {
 }
 ---
 
-<BaseLayout path={`/proyectos/${project.slug}`}>
+<BaseLayout locale={locale} id={id}>
   <article>
     <h1>{project.title}</h1>
     <p class="topic">{project.topic}</p>
-    <p class="lead">{challenge?.text ?? project.summary}</p>
+    <p class="lead">
+      <Prose text={challenge?.text ?? project.summary} locale={locale} />
+    </p>
     <dl class="facts">
       {project.deadline && (
         <>
-          <dt>Plazo</dt>
+          <dt>{ui.deadline}</dt>
           <dd>{project.deadline}</dd>
         </>
       )}
-      <dt>Tecnologías</dt>
+      <dt>{ui.technologies}</dt>
       <dd>{technologyList(project)}</dd>
     </dl>
     {groups.map((group) => (
@@ -47,11 +48,15 @@ for (const part of rest) {
         {group.parts.map((part) => (
           <section data-kind={part.kind}>
             <h2>{part.label}</h2>
-            <p>{part.text}</p>
+            <p>
+              <Prose text={part.text} locale={locale} />
+            </p>
             {part.list && (
               <ul>
                 {part.list.map((item) => (
-                  <li>{item}</li>
+                  <li>
+                    <Prose text={item} locale={locale} />
+                  </li>
                 ))}
               </ul>
             )}
@@ -62,10 +67,10 @@ for (const part of rest) {
   </article>
   <ul>
     {projects
-      .filter((other) => other.slug !== project.slug)
+      .filter((other) => other.id !== project.id)
       .map((other) => (
         <li>
-          <a href={`/proyectos/${other.slug}`}>{other.title}</a>
+          <a href={pathOf(other.id, locale)}>{other.title}</a>
         </li>
       ))}
   </ul>

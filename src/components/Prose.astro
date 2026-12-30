@@ -1,0 +1,20 @@
+---
+// Text with the words written in the other language marked for assistive technology.
+import { content } from '../content';
+import { languages } from '../lib/page-meta';
+import { otherLocale, type Locale } from '../lib/routes';
+
+interface Props {
+  text: string;
+  locale: Locale;
+}
+
+const { text, locale } = Astro.props;
+const { foreign } = content[locale].ui;
+const lang = languages[otherLocale(locale)].html;
+const pieces = text.split(new RegExp(`(${foreign.join('|')})`));
+---
+
+{pieces.map((piece) =>
+  foreign.includes(piece) ? <span lang={lang}>{piece}</span> : piece,
+)}

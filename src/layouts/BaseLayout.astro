@@ -1,27 +1,34 @@
 ---
-// Document shell shared by every page. Without `path` the page is not indexed (not-found).
+// Document shell shared by every page. Without `id` the page is not indexed (not-found).
 import fontUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import { content } from '../content';
 import { siteIdentity } from '../content/site';
-import { ui, type PageMeta } from '../content/ui';
-import { pageMeta } from '../lib/page-meta';
+import { languages, pageMeta } from '../lib/page-meta';
+import { otherLocale, pathOf, type Locale, type PageId } from '../lib/routes';
 import {
   buildStructuredData,
   serializeStructuredData,
 } from '../lib/structured-data';
 
 interface Props {
-  path?: PageMeta['path'];
+  locale: Locale;
+  id?: PageId;
   title?: string;
 }
 
-const { path, title } = Astro.props;
-const meta = path ? pageMeta(path) : undefined;
-const graph = serializeStructuredData(buildStructuredData(siteIdentity, path));
+const { locale, id, title } = Astro.props;
+const meta = id ? pageMeta(id, locale) : undefined;
+const graph = serializeStructuredData(
+  buildStructuredData(siteIdentity, locale, id),
+);
+const { ui } = content[locale];
+const other = otherLocale(locale);
+const home = pathOf('home', locale);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={languages[locale].html}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,7 +45,7 @@ const graph = serializeStructuredData(buildStructuredData(siteIdentity, path));
         <meta name="description" content={meta.description} />
         <link rel="canonical" href={meta.canonical} />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="es_ES" />
+        <meta property="og:locale" content={languages[locale].openGraph} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.invitation} />
         <meta property="og:url" content={meta.canonical} />
@@ -54,14 +61,29 @@ const graph = serializeStructuredData(buildStructuredData(siteIdentity, path));
     <script type="application/ld+json" set:html={graph} />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">
+    <a class="skip-link" href="#content">
       {ui.skipToContent}
     </a>
     <header>
-      {path !== '/' && <a href="/">{ui.backHome}</a>}
-      <a href={path === '/' ? '#contacto' : '/#contacto'}>{ui.goContact}</a>
+      {id !== 'home' && (
+        <a class="home" href={home}>
+          {ui.backHome}
+        </a>
+      )}
+      <span class="end">
+        <a href={id === 'home' ? '#contact' : `${home}#contact`}>
+          {ui.goContact}
+        </a>
+        <a
+          href={pathOf(id ?? 'home', other)}
+          lang={languages[other].html}
+          hreflang={other}
+        >
+          {other.toUpperCase()}
+        </a>
+      </span>
     </header>
-    <main id="contenido">
+    <main id="content">
       <slot />
     </main>
   </body>

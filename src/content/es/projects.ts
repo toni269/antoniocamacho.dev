@@ -1,31 +1,9 @@
 /** Project texts, copied literally from contenido.md and kept equal by tests. */
-export interface ProjectPart {
-  /**
-   * `team` and `own` separate the team's work from the owner's; `challenge` opens the page;
-   * the rest is `context`.
-   */
-  kind: 'challenge' | 'team' | 'own' | 'context';
-  label: string;
-  text: string;
-  list?: string[];
-}
-
-export interface Project {
-  slug: 'mapas' | 'galeria' | 'tienda';
-  title: string;
-  /** The technical subject, shown under the headline. */
-  topic: string;
-  /** Tools the topic names, listed on their own in the structured data. */
-  topicTools?: string[];
-  summary: string;
-  parts: ProjectPart[];
-  technologies: string;
-  deadline?: string;
-}
+import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
-    slug: 'mapas',
+    id: 'maps',
     title: 'Cambiar todos los mapas en un mes',
     topic: 'Migración de Mapbox a MapTiler',
     topicTools: ['Mapbox', 'MapTiler'],
@@ -72,7 +50,7 @@ export const projects: Project[] = [
     deadline: 'Antes de agosto',
   },
   {
-    slug: 'galeria',
+    id: 'gallery',
     title: 'Las fotos y los vídeos de cada vivienda',
     topic: 'Galería multimedia para un portal inmobiliario',
     summary:
@@ -114,7 +92,7 @@ export const projects: Project[] = [
     technologies: 'Tecnologías: Laravel, Blade y Vue.',
   },
   {
-    slug: 'tienda',
+    id: 'shop',
     title: 'Bloques de la marca dentro del listado de productos',
     topic: 'Tienda online con Angular y SAP Spartacus',
     topicTools: ['Angular'],
@@ -145,8 +123,3 @@ export const projects: Project[] = [
     technologies: 'Tecnologías: Angular y SAP Spartacus.',
   },
 ];
-
-/** The technologies of a project without their label. */
-export function technologyList(project: Project) {
-  return project.technologies.replace('Tecnologías: ', '');
-}

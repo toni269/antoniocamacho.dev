@@ -400,3 +400,8 @@ User story 2 (T015): the owner approved the English texts page by page; they are
 
 Routes (T016, T022): the three route tests failed against an empty module and pass with the
 route table.
+
+User story 2 (T017-T020, T023-T030): before the pages changed, 25 of the new browser tests
+failed and 10 passed. The unit and integration tests failed on the missing modules while the
+texts were split by language. Afterwards, lint, format, spelling, types, 66 unit tests and
+392 browser tests (served by `wrangler dev`, on a spare port) passed.

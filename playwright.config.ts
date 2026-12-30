@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
-// Every project uses a fresh browser context; preview serves the existing dist artifact.
+// Every project uses a fresh browser context. Wrangler serves the existing dist artifact the
+// way the host does, with its redirects and nearest not-found page.
 export default defineConfig({
   testDir: './tests/e2e',
   reporter: [['list'], ['json', { outputFile: 'test-results/results.json' }]],
@@ -28,7 +29,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run preview',
+    command: 'npx wrangler dev --ip 127.0.0.1 --port 4321',
+    env: { WRANGLER_SEND_METRICS: 'false' },
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: false,
     timeout: 30_000,

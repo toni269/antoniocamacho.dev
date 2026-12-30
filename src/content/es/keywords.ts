@@ -1,18 +1,10 @@
-/** Approved keywords of each page (spec 004). The first term of a list is the main one. */
-import type { PageMeta } from './ui';
-
-export interface Keyword {
-  term: string;
-  /** Other written forms that count as the term; every part of a form must appear. */
-  forms?: string[][];
-  /** Told only where the text already does; not part of the page's subject. */
-  secondary?: boolean;
-}
+/** Approved keywords of each page. The first term of a list is the main one. */
+import type { Keyword, Keywords } from '../types';
 
 const terms = (...list: string[]): Keyword[] => list.map((term) => ({ term }));
 
-export const keywords: Record<PageMeta['path'], Keyword[]> = {
-  '/': [
+export const keywords: Keywords = {
+  home: [
     ...terms(
       'desarrollador frontend',
       'Vue',
@@ -34,7 +26,7 @@ export const keywords: Record<PageMeta['path'], Keyword[]> = {
       'Universidad Miguel Hernández',
     ].map((term) => ({ term, secondary: true })),
   ],
-  '/proyectos/mapas': [
+  maps: [
     ...terms('migración de Mapbox a MapTiler', 'geocodificación'),
     { term: 'carga diferida', forms: [['lazy loading']] },
     ...terms(
@@ -45,7 +37,7 @@ export const keywords: Record<PageMeta['path'], Keyword[]> = {
       'Laravel',
     ),
   ],
-  '/proyectos/galeria': [
+  gallery: [
     ...terms(
       'galería multimedia',
       'portal inmobiliario',
@@ -55,7 +47,7 @@ export const keywords: Record<PageMeta['path'], Keyword[]> = {
     ...terms('YouTube', 'Vimeo', 'avatar de IA', 'Vue'),
     { term: 'Laravel Blade', forms: [['Laravel', 'Blade']] },
   ],
-  '/proyectos/tienda': terms(
+  shop: terms(
     'tienda online con Angular',
     'SAP Spartacus',
     'listado de productos',

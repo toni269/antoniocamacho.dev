@@ -1,21 +1,5 @@
 /** Home page texts, copied literally from contenido.md and kept equal by tests. */
-export type Block =
-  | { type: 'paragraph'; text: string }
-  | {
-      type: 'subsection';
-      heading: string;
-      paragraphs: string[];
-      /** A fact repeated from the paragraphs, shown in the margin. */
-      note?: { figure?: string; text: string };
-    }
-  | { type: 'shortcuts'; parts: { text: string; href?: string }[] }
-  | { type: 'list'; heading: string; items: string[] };
-
-export interface HomeSection {
-  id: 'cover' | 'story' | 'projects' | 'work' | 'outside' | 'contact';
-  heading: string;
-  blocks: Block[];
-}
+import type { HomeSection } from '../types';
 
 export const homeSections: HomeSection[] = [
   {
@@ -42,11 +26,11 @@ export const homeSections: HomeSection[] = [
         type: 'shortcuts',
         parts: [
           { text: 'Puedes ver ' },
-          { text: 'lo que he construido', href: '#proyectos' },
+          { text: 'lo que he construido', href: '#projects' },
           { text: ', leer ' },
-          { text: 'cómo acabé aquí', href: '#historia' },
+          { text: 'cómo acabé aquí', href: '#story' },
           { text: ' o ' },
-          { text: 'escribirme', href: '#contacto' },
+          { text: 'escribirme', href: '#contact' },
           { text: '.' },
         ],
       },

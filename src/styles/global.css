@@ -78,8 +78,13 @@ header {
 header a {
   padding-block: 0.25rem;
 }
-header a[href='/'] {
+header .home {
   margin-inline-end: auto;
+}
+/* Contact and the language switch stay together, the switch in the corner. */
+header .end {
+  display: flex;
+  gap: 1rem;
 }
 
 /* Off screen until it receives keyboard focus. */
@@ -149,13 +154,13 @@ summary:focus-visible {
 }
 
 /* Cover: the job, the sentence that introduces, and where. */
-#portada .role {
+#cover .role {
   margin-block-end: 0.25rem;
   color: var(--link);
   font-size: 1.15em;
   font-weight: 700;
 }
-#portada .lead {
+#cover .lead {
   margin-block-end: 1.25rem;
   font-size: clamp(1.6rem, 6vw, 2.1rem);
   font-weight: 600;
@@ -163,7 +168,7 @@ summary:focus-visible {
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-#portada .now {
+#cover .now {
   color: var(--muted);
   font-size: 1.15em;
 }
@@ -171,17 +176,17 @@ summary:focus-visible {
 main > section {
   margin-block-start: 5rem;
 }
-main > #portada {
+main > #cover {
   margin-block-start: 0;
 }
-#portada .index {
+#cover .index {
   margin-block-start: 2.5rem;
   font-size: 1.25em;
 }
-#proyectos article {
+#projects article {
   margin-block-end: 2rem;
 }
-#proyectos article p {
+#projects article p {
   margin-block-end: 0.25rem;
 }
 .tech {
@@ -190,7 +195,7 @@ main > #portada {
 }
 
 /* The photo follows the introduction; with room, it sits beside it. */
-#portada {
+#cover {
   position: relative;
 }
 .portrait {
@@ -224,7 +229,7 @@ main > #portada {
   line-height: 1.2;
 }
 
-#contacto ul {
+#contact ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;

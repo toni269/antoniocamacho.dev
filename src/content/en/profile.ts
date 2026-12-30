@@ -1,8 +1,10 @@
 /** Owner-confirmed professional profile, used by the structured data and share images. */
-export const profile = {
-  jobTitle: 'Desarrollador frontend',
+import type { Profile } from '../types';
+
+export const profile: Profile = {
+  jobTitle: 'Frontend developer',
   location: { locality: 'Elche', region: 'Alicante', country: 'ES' },
-  university: 'Universidad Miguel Hernández de Elche',
+  university: 'Miguel Hernández University of Elche',
   knowsAbout: [
     'Vue.js',
     'Angular',
@@ -12,7 +14,7 @@ export const profile = {
     'Sass',
     'SAP Spartacus',
     'Storybook',
-    'Accesibilidad web',
-    'Desarrollo asistido por IA',
+    'Web accessibility',
+    'AI-assisted development',
   ],
-} as const;
+};

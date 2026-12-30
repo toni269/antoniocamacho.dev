@@ -15,8 +15,12 @@
       "language": "en,es"
     },
     {
-      "filename": ["content.en.md", "src/content/en/**"],
-      "language": "en-GB"
+      "filename": [
+        "content.en.md",
+        "public/og/manifest.json",
+        "src/content/en/**"
+      ],
+      "language": "en-GB,es"
     }
   ],
   "files": [

@@ -12,40 +12,40 @@ const identity = {
   githubUrl: 'https://github.com/example',
 };
 
-const node = (path: Parameters<typeof buildStructuredData>[1], type: string) =>
-  buildStructuredData(identity, path)['@graph'].find(
+const node = (path: Parameters<typeof buildStructuredData>[2], type: string) =>
+  buildStructuredData(identity, 'es', path)['@graph'].find(
     (candidate) => candidate['@type'] === type,
   )!;
 
-const types = (path: Parameters<typeof buildStructuredData>[1]) =>
-  buildStructuredData(identity, path)['@graph'].map((n) => n['@type']);
+const types = (path: Parameters<typeof buildStructuredData>[2]) =>
+  buildStructuredData(identity, 'es', path)['@graph'].map((n) => n['@type']);
 
 it('describes the home page as the profile of one person', () => {
-  expect(types('/')).toEqual(['WebSite', 'ProfilePage', 'Person']);
-  expect(node('/', 'WebSite')).toMatchObject({
+  expect(types('home')).toEqual(['WebSite', 'ProfilePage', 'Person']);
+  expect(node('home', 'WebSite')).toMatchObject({
     inLanguage: 'es-ES',
     publisher: { '@id': 'https://example.com/#person' },
   });
-  expect(node('/', 'ProfilePage')).toMatchObject({
+  expect(node('home', 'ProfilePage')).toMatchObject({
     mainEntity: { '@id': 'https://example.com/#person' },
     isPartOf: { '@id': 'https://example.com/#website' },
   });
-  expect(node('/', 'Person')).toMatchObject({
+  expect(node('home', 'Person')).toMatchObject({
     name: identity.ownerName,
-    url: identity.siteUrl,
+    url: 'https://example.com/es',
     jobTitle: 'Desarrollador frontend',
     homeLocation: { address: { addressLocality: 'Elche' } },
     alumniOf: { '@type': 'CollegeOrUniversity' },
     sameAs: [identity.linkedInUrl, identity.githubUrl],
   });
-  expect(node('/', 'Person').knowsAbout).toContain('Accesibilidad web');
+  expect(node('home', 'Person').knowsAbout).toContain('Accesibilidad web');
 });
 
 it('describes a project as a work by that person, under the home page', () => {
-  const path = '/proyectos/mapas';
+  const path = 'maps';
   expect(types(path)).toEqual(['CreativeWork', 'BreadcrumbList', 'Person']);
   expect(node(path, 'CreativeWork')).toMatchObject({
-    url: 'https://example.com/proyectos/mapas',
+    url: 'https://example.com/es/proyectos/mapas',
     name: 'Migración de Mapbox a MapTiler',
     headline: 'Cambiar todos los mapas en un mes',
     author: { '@id': 'https://example.com/#person' },
@@ -56,8 +56,8 @@ it('describes a project as a work by that person, under the home page', () => {
   );
   expect(about).not.toContain('migración de Mapbox a MapTiler');
   expect(node(path, 'BreadcrumbList').itemListElement).toMatchObject([
-    { position: 1, name: 'Inicio', item: identity.siteUrl },
-    { position: 2, item: 'https://example.com/proyectos/mapas' },
+    { position: 1, name: 'Inicio', item: 'https://example.com/es' },
+    { position: 2, item: 'https://example.com/es/proyectos/mapas' },
   ]);
   expect(Object.keys(node(path, 'Person')).sort()).toEqual([
     '@id',
@@ -75,7 +75,8 @@ it('claims no profile on a page that is not indexed', () => {
 it('keeps fork text round-trippable without permitting script termination', () => {
   const graph = buildStructuredData(
     { ...identity, ownerName: '</script><script>alert(1)</script>' },
-    '/',
+    'es',
+    'home',
   );
   const serialized = serializeStructuredData(graph);
   expect(serialized).not.toContain('<');
@@ -84,9 +85,12 @@ it('keeps fork text round-trippable without permitting script termination', () =
 
 it('rejects malformed or executable identity URLs', () => {
   expect(() =>
-    buildStructuredData({ ...identity, siteUrl: 'not a URL' }),
+    buildStructuredData({ ...identity, siteUrl: 'not a URL' }, 'es'),
   ).toThrow();
   expect(() =>
-    buildStructuredData({ ...identity, linkedInUrl: 'javascript:alert(1)' }),
+    buildStructuredData(
+      { ...identity, linkedInUrl: 'javascript:alert(1)' },
+      'es',
+    ),
   ).toThrow();
 });
