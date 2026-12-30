@@ -96,7 +96,10 @@ export function buildStructuredData(
       inLanguage: 'es-ES',
       author: { '@id': personId },
       // The first keyword is the main term, which the name already says.
-      about: keywords[page.path].slice(1).map(({ term }) => term),
+      about: [
+        ...(project.topicTools ?? []),
+        ...keywords[page.path].slice(1).map(({ term }) => term),
+      ],
     },
     {
       '@type': 'BreadcrumbList',

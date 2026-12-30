@@ -28,5 +28,6 @@ page keeps only `WebSite` and the short `Person`. Addresses come from `siteUrl`.
 | `BreadcrumbList` | two `ListItem`: "Inicio" → `siteUrl`, then the technical line → page address                                    |
 | `Person`         | `@id` `#person`, `name`, `url`                                                                                  |
 
-`about` is the page's keyword list without its main term. No claim appears that the visible text
+`about` is the tools named in the technical line (Mapbox and MapTiler; Angular), then the
+page's keyword list without its main term. No claim appears that the visible text
 does not make.

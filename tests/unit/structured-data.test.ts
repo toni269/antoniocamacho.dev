@@ -51,7 +51,9 @@ it('describes a project as a work by that person, under the home page', () => {
     author: { '@id': 'https://example.com/#person' },
   });
   const about = node(path, 'CreativeWork').about;
-  expect(about).toContain('geocodificación');
+  expect(about).toEqual(
+    expect.arrayContaining(['Mapbox', 'MapTiler', 'geocodificación']),
+  );
   expect(about).not.toContain('migración de Mapbox a MapTiler');
   expect(node(path, 'BreadcrumbList').itemListElement).toMatchObject([
     { position: 1, name: 'Inicio', item: identity.siteUrl },

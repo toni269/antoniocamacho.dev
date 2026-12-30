@@ -12,6 +12,8 @@ export interface Project {
   title: string;
   /** The technical subject, shown under the headline. */
   topic: string;
+  /** Tools the topic names, listed on their own in the structured data. */
+  topicTools?: string[];
   summary: string;
   parts: ProjectPart[];
   technologies: string;
@@ -23,6 +25,7 @@ export const projects: Project[] = [
     slug: 'mapas',
     title: 'Cambiar todos los mapas en un mes',
     topic: 'Migración de Mapbox a MapTiler',
+    topicTools: ['Mapbox', 'MapTiler'],
     summary:
       'Funcionaban bien, pero había que cambiar de proveedor en todo el frontend, y había que hacerlo antes de agosto.',
     parts: [
@@ -106,6 +109,7 @@ export const projects: Project[] = [
     slug: 'tienda',
     title: 'Una tienda que cada marca puede componer',
     topic: 'Tienda online con Angular y SAP Spartacus',
+    topicTools: ['Angular'],
     summary:
       'Un listado de productos que mezcla los resultados de búsqueda con contenido propio, sin que se note la costura.',
     parts: [
