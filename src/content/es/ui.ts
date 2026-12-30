@@ -2,17 +2,24 @@
 import type { Pages, UiTexts } from '../types';
 
 export const ui: UiTexts = {
-  backHome: 'Volver al inicio',
-  goContact: 'Ir a contacto',
   skipToContent: 'Saltar al contenido',
+  menu: 'Menú',
+  nav: {
+    projects: 'Proyectos',
+    own: 'Por mi cuenta',
+    work: 'Cómo trabajo',
+    story: 'Mi historia',
+    contact: 'Contacto',
+  },
+  copyEmail: 'Copiar correo',
+  copied: 'Correo copiado.',
   notFoundHeading: 'Página no encontrada',
   notFoundMessage:
     'Esta página no existe. Revisa la dirección o vuelve al inicio.',
   portraitAlt:
     'Antonio, con barba larga, señala la taza que tiene en la mano con cara divertida.',
   email: 'Correo',
-  deadline: 'Plazo',
-  technologies: 'Tecnologías',
+  nextProject: 'Siguiente proyecto:',
   home: 'Inicio',
   foreign: ['lazy loading'],
 };

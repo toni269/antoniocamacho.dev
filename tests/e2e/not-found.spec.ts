@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { content } from '../../src/content';
+import { siteIdentity } from '../../src/content/site';
 import { locales, pathOf } from '../../src/lib/routes';
 
 for (const locale of locales) {
@@ -11,13 +12,12 @@ for (const locale of locales) {
     const response = await page.goto(address);
     expect(response?.status()).toBe(404);
     await expect(page.getByText(ui.notFoundMessage)).toBeVisible();
-    await expect(page.getByRole('link', { name: ui.backHome })).toHaveAttribute(
-      'href',
-      home,
-    );
     await expect(
-      page.getByRole('link', { name: ui.goContact }),
-    ).toHaveAttribute('href', `${home}#contact`);
+      page.locator('header').getByText(siteIdentity.ownerName),
+    ).toHaveAttribute('href', home);
+    await expect(
+      page.locator(`header nav a[href="${home}#contact"]`),
+    ).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex',

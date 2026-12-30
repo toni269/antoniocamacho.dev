@@ -1,0 +1,165 @@
+---
+/*
+ * The gallery in small: a holiday album where the large view, the thumbnails and, on its own
+ * page, the grid always point at the same picture.
+ */
+import { content } from '../../content';
+import type { Locale } from '../../lib/routes';
+import Drawing from './Drawing.astro';
+import { photos } from './drawings';
+
+interface Props {
+  locale: Locale;
+  /** The page's version adds the grid view and says where you are. */
+  full?: boolean;
+}
+
+const { locale, full = false } = Astro.props;
+const { gallery } = content[locale].demos;
+/** Three photos, a video and a 360-degree view. */
+const captions = gallery.names.map(
+  (name, at) => `${name}, ${gallery.kinds[[0, 0, 0, 1, 2][at]!]}`,
+);
+const note = (at: number) =>
+  gallery.note
+    .replace('{pos}', String(at + 1))
+    .replace('{total}', String(photos.length));
+---
+
+<div
+  class:list={['demo', 'album', { full }]}
+  data-demo="gallery"
+  data-template={gallery.note}
+>
+  {full && (
+    <div class="choices" role="group" aria-label={gallery.view}>
+      {gallery.views.map((view, index) => (
+        <button
+          type="button"
+          data-view={index}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {view}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="carousel" role="group" aria-label={gallery.label}>
+    <div class="viewer">
+      {photos.map((art, at) => (
+        <Drawing art={art} at={at} hidden={at > 0} />
+      ))}
+      <p data-caption aria-live="polite">
+        {captions[0]}
+      </p>
+      <button
+        type="button"
+        class="step"
+        data-step="-1"
+        aria-label={gallery.previous}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M13 3 6 10l7 7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="step next-step"
+        data-step="1"
+        aria-label={gallery.next}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="m7 3 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+    <div class="thumbs">
+      {photos.map((art, at) => (
+        <button
+          type="button"
+          data-pick={at}
+          data-text={captions[at]}
+          aria-label={gallery.names[at]}
+          aria-current={at === 0 ? 'true' : 'false'}
+        >
+          <Drawing art={art} />
+        </button>
+      ))}
+    </div>
+  </div>
+  {full && (
+    <>
+      <div class="grid" hidden>
+        {photos.map((art, at) => (
+          <button
+            type="button"
+            data-open={at}
+            aria-label={gallery.open.replace('{name}', gallery.names[at]!)}
+            aria-current={at === 0 ? 'true' : 'false'}
+          >
+            <Drawing art={art} />
+            <span>{gallery.names[at]}</span>
+          </button>
+        ))}
+      </div>
+      <p data-note aria-live="polite">
+        {note(0)}
+      </p>
+    </>
+  )}
+</div>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-demo="gallery"]');
+  if (demo) {
+    const all = (selector: string) => [
+      ...demo.querySelectorAll<HTMLElement>(selector),
+    ];
+    const thumbs = all('[data-pick]');
+    const views = all('[data-view]');
+    const note = demo.querySelector('[data-note]');
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + thumbs.length) % thumbs.length;
+      for (const item of [...thumbs, ...all('[data-open]')])
+        item.setAttribute(
+          'aria-current',
+          String(Number(item.dataset.pick ?? item.dataset.open) === current),
+        );
+      for (const art of demo.querySelectorAll<SVGElement>('[data-at]'))
+        art.toggleAttribute('hidden', Number(art.dataset.at) !== current);
+      demo.querySelector('[data-caption]')!.textContent =
+        thumbs[current]!.dataset.text!;
+      if (note)
+        note.textContent = demo.dataset
+          .template!.replace('{pos}', String(current + 1))
+          .replace('{total}', String(thumbs.length));
+    };
+    const setView = (view: number) => {
+      for (const button of views)
+        button.setAttribute(
+          'aria-pressed',
+          String(Number(button.dataset.view) === view),
+        );
+      demo.querySelector<HTMLElement>('.carousel')!.hidden = view === 1;
+      demo.querySelector<HTMLElement>('.grid')!.hidden = view === 0;
+    };
+    for (const thumb of thumbs)
+      thumb.addEventListener('click', () => show(Number(thumb.dataset.pick)));
+    for (const arrow of all('[data-step]'))
+      arrow.addEventListener('click', () =>
+        show(current + Number(arrow.dataset.step)),
+      );
+    for (const button of views)
+      button.addEventListener('click', () =>
+        setView(Number(button.dataset.view)),
+      );
+    for (const cell of all('[data-open]'))
+      cell.addEventListener('click', () => {
+        show(Number(cell.dataset.open));
+        setView(0);
+        // The pressed cell is gone: keep the keyboard on the picture it opened.
+        thumbs[current]!.focus();
+      });
+  }
+</script>

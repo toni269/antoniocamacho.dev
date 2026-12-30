@@ -14,13 +14,13 @@
   {
     "file": "en/gallery.png",
     "name": "Antonio Camacho Mira",
-    "heading": "The photos and videos of every home",
+    "heading": "Seeing a house before you visit it",
     "invitation": "Photos, videos and 360-degree tours to see what a house is like before you go."
   },
   {
     "file": "en/shop.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Brand blocks inside the product listing",
+    "heading": "Brand blocks among the products",
     "invitation": "How we added customisable content to a brand's product listing."
   },
   {
@@ -38,13 +38,13 @@
   {
     "file": "es/gallery.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Las fotos y los vídeos de cada vivienda",
+    "heading": "Ver una casa antes de visitarla",
     "invitation": "Fotos, vídeos y recorridos en 360 grados para ver cómo es una casa antes de ir."
   },
   {
     "file": "es/shop.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Bloques de la marca dentro del listado de productos",
+    "heading": "Bloques de la marca entre los productos",
     "invitation": "Cómo añadimos contenido customizable dentro del listado de productos de una marca."
   }
 ]

@@ -21,7 +21,7 @@ for (const locale of locales)
       await expect(page.locator('html')).toHaveAttribute('lang', lang[locale]);
       const other = otherLocale(locale);
       const switcher = page.locator('header a[hreflang]');
-      await expect(switcher).toHaveText(other.toUpperCase());
+      await expect(switcher).toHaveText(other === 'en' ? 'English' : 'Español');
       await expect(switcher).toHaveAttribute('href', pathOf(id, other));
       await expect(switcher).toHaveAttribute('hreflang', other);
       await expect(switcher).toHaveAttribute('lang', lang[other]);

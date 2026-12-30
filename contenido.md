@@ -1,87 +1,188 @@
 Textos de la web
 Portada
+[Cabecera]
 Antonio Camacho Mira
-Desarrollador frontend e ingeniero informático
-Vue, Angular, TypeScript y Laravel. En Elche (Alicante), en remoto.
-Me gusta entender cómo funcionan las cosas por dentro.
-Ahora trabajo en el portal de una inmobiliaria internacional.
-Puedes ver lo que he construido, leer cómo acabé aquí o escribirme.
-[Foto: una con personalidad, como la de tu LinkedIn con la taza]
-Tres proyectos
-Cambiar todos los mapas en un mes
-Había que reducir el coste de los mapas, así que cambiamos de proveedor en todo el frontend antes de agosto.
-Las fotos y los vídeos de cada vivienda
-Juntamos fotos, vídeos y recorridos en 360 grados en una galería, para que puedas ver cómo es la casa antes de ir.
-Bloques de la marca dentro del listado de productos
-La marca quería meter su propio contenido entre los resultados de búsqueda, y tenía que encajar con cualquier filtro.
-También he trabajado en
-• Un editor de páginas en React, hecho con Craft.js para una sección de financiación. Hacía falta una mano para llegar a la entrega, así que aprendí React desde cero, en cerca de un mes.
-• Las piezas de la interfaz del portal inmobiliario: botones, cuadrículas, campos de formulario y una subida de archivos hecha a medida, para que todo tenga el mismo aspecto. Muchas están también en Storybook.
-• La página de búsqueda de viviendas, renovada de arriba abajo y con filtros nuevos. Y, aparte, un cuadro de búsqueda con IA y pestañas configurables.
-• Portadas regionales que cada socio de la inmobiliaria puede personalizar.
-Mi historia
-Cómo empezó
-Mi abuelo me regaló un ordenador por mi primera comunión y yo lo rompía cada dos por tres, porque no sabía lo que hacía con él. Siempre había una forma de arreglarlo, pero yo no la entendía, así que me entró interés por saber cómo funcionaba por dentro.
-Los estudios
-De pequeño ya quería ir a la universidad, aunque por el camino largo: grado medio, superior y universidad, para especializarme en informática. Empecé por el grado medio de sistemas y redes, donde le cogí el gusto a Linux, y al principio también pensé en quedarme en la FP y trabajar en una tienda de ordenadores. Pero quería saber más. No me llegó la nota de corte para el superior, así que hice bachillerato y acabé estudiando Ingeniería Informática en la Universidad Miguel Hernández de Elche.
-Me fue muy bien: saqué un 10 en el trabajo final, matrícula de honor y como mejor estudiante de mi promoción. Durante la carrera también hice aplicaciones para las gafas HoloLens, pensadas para personas con problemas de visión después de un derrame cerebral. Tuve muy buenos profesores de diseño, web y accesibilidad, que me orientaron hacia el frontend.
-La pandemia
-Justo cuando iba a buscar trabajo llegó la pandemia, y aproveché esos meses para aprender frontend por mi cuenta.
-En julio de 2020 entré en la empresa en la que sigo. Yo quería hacer frontend, pero empecé creando procesos de datos para un banco. Al año surgió la oportunidad de cambiar y la aproveché.
-El frontend
-Lo primero fue una web para contratar la luz, que ya estaba en marcha: la mantenía y le añadía pantallas. Después pasé a la tienda online de una gran marca de moda y perfumería, y de ahí al portal inmobiliario en el que estoy ahora. Hoy trabajo sobre todo con Vue, Angular y Laravel.
+Proyectos
+Por mi cuenta
 Cómo trabajo
-Con el equipo
-Siempre me ha atraído enseñar. Di extraescolares de informática y clases particulares a compañeros de la carrera, y en el grupo de estudio nos ayudábamos y recurrían a mí cuando tenían dudas.
-Cuando la IA llegó a nuestro proyecto, me puse a estudiar el desarrollo asistido por IA con criterio, con especificaciones claras y reglas sobre qué hacer y qué no. Luego di varias clases online a mis compañeros para que todos pudiéramos aprovecharla. Y si alguien se atasca, busco cómo se hace y le echo una mano.
-Con el cliente
-También redacto especificaciones y preparo estimaciones. Si alguien del cliente ve algo raro en la web, lo miramos juntos, porque a veces es un error y otras es la caché que hace que la página vaya rápida. Busco la causa, la explico sin tecnicismos y acordamos qué hacer. Con los clientes, siempre en inglés.
-Accesibilidad
-No todo el mundo usa un ratón ni ve la pantalla igual, así que cuido la accesibilidad web. Me fijo en que todo se pueda usar con el teclado, en que siempre se vea dónde estás, en que los iconos tengan un nombre que pueda leer un lector de pantalla y en que los colores tengan contraste suficiente.
-Lo que quiero ahora
-Quiero seguir mejorando en frontend y que el equipo pueda acudir a mí cuando tenga dudas. También quiero aprender más backend.
-Fuera del trabajo
-Hago deporte todos los días y estoy estudiando para el B2 de inglés.
+Mi historia
 Contacto
-Si quieres preguntarme algo, escríbeme. Estoy en Elche y trabajo en remoto.
-[Botones: correo, LinkedIn y GitHub]
-Correo
+Menú
+[Presentación]
+Hola, soy Antonio. Llevo más de seis años en software, los últimos cinco haciendo frontend.
+Ahora trabajo en el portal de una inmobiliaria internacional, con Vue, Laravel y TypeScript. Antes, en la tienda de una gran marca de moda y perfumería, con Angular.
+Soy ingeniero informático. Me gusta entender cómo funcionan las cosas por dentro, y que luego las pueda usar cualquiera.
+Vivo en Elche (Alicante) y trabajo en remoto. Mira lo que he hecho o escríbeme.
+[«Mira lo que he hecho» enlaza a Proyectos y «escríbeme» a Contacto]
+[Foto, cuando la haya. Sin pie por ahora]
+Tres cosas que he resuelto
+No puedo enseñarte las pantallas de los clientes, así que he rehecho la idea de cada una en pequeño. Tócalas, también con el teclado.
+Cambiar todos los mapas en un mes
+Había que cambiar el proveedor de mapas en todo el portal antes de agosto, mientras pasábamos el código a TypeScript y a una arquitectura hexagonal.
+Lo que hice: me encargué de todo el frontend. La búsqueda de direcciones estaba repetida en varias páginas y la reuní en un servicio. Cada mapa se carga solo cuando se va a ver.
+MapTiler, Mapbox, Laravel, TypeScript y Sass
+[Demostración de mapas]
+Cómo estaba
+Antes
+Después
+Una página con mapa
+Otra página
+Otra más
+Y otra
+Su propio código
+Un solo servicio de direcciones
+Un cambio de proveedor hay que hacerlo en cada página, una por una.
+Un cambio se hace una vez y llega a todas las páginas.
+Ver una casa antes de visitarla
+Cada vivienda puede tener fotos, vídeos y recorridos en 360 grados. Había que juntarlo todo para que quien la visita sepa rápido cómo es la casa antes de ir.
+Lo que hice: la cuadrícula de entrada, la galería con dos carruseles que se mueven a la vez, la vista en rejilla, el formulario y la ventana del avatar de IA que tienen algunas viviendas.
+Laravel, Blade y Vue
+[Demostración de galería]
+Álbum de ejemplo
+Anterior
+Siguiente
+Playa
+Montaña
+Mercado
+Tren
+Mirador
+foto
+vídeo
+vista en 360 grados
+Bloques de la marca entre los productos
+La marca quería meter su propio contenido dentro del listado, y tenía que encajar con cualquier búsqueda y cualquier filtro.
+Lo que hice: ese listado, y los componentes que muestran una imagen o un vídeo con su propio reproductor. También trabajé en la ficha de producto y en las traducciones.
+Angular y SAP Spartacus
+[Demostración de tienda]
+Filtrar productos
+Todo
+Perfumes
+Moda
+Perfume floral
+Bolso pequeño
+Perfume cítrico
+Vestido largo
+Colonia fresca
+Cinturón
+Contenido de la marca
+El bloque mantiene su sitio, aunque cambien los productos. Ahora hay {count}.
+Y también
+• Los componentes base del portal: botones, cuadrículas, formularios y una subida de archivos a medida. Muchos están en Storybook.
+• La búsqueda de viviendas, con filtros nuevos, y un cuadro de búsqueda con IA.
+• Un editor de páginas con Craft.js y React. Aprendí React desde cero, en cerca de un mes, para llegar a la entrega.
+Por mi cuenta
+Un lector de manga para una consola portátil
+[Enlaza a https://github.com/toni269/goodluckos-manga-reader]
+Lee capítulos sin conexión, los agrupa por serie y recuerda la página en la que te quedaste. Se maneja con los botones de la consola y está en español e inglés.
+C, SDL2 y Linux
+Esta web
+[Enlaza a https://github.com/toni269/antoniocamacho.dev]
+La hago con IA, a partir de especificaciones que escribo y reviso. Antes de publicar un cambio, unas pruebas la recorren en el navegador, buscan fallos de accesibilidad y miden lo que tarda en cargar. El código está abierto, por si quieres mirarlo.
+Astro, TypeScript, Playwright y Spec Kit
+Cómo trabajo
+Aprendo algo y lo comparto
+Cuando la IA llegó al proyecto, estudié el desarrollo asistido por IA, con especificaciones y reglas claras, y di varias clases online a mis compañeros. También reviso su código antes de publicar.
+Hablo con el cliente, en inglés
+Redacto especificaciones y preparo estimaciones. Si ven algo raro, busco la causa, la explico sin tecnicismos y acordamos qué hacer.
+Cuido la accesibilidad web
+Todo se usa con el teclado, siempre se ve dónde estás, los iconos tienen nombre y los colores, contraste. Esta página también se puede usar solo con el teclado.
+Mi historia
+2021 a hoy: Desarrollador frontend
+2020 a 2021: Ingeniero de datos, en banca
+2018 a 2019: Aplicaciones para HoloLens
+2015 a 2019: Ingeniería Informática, Universidad Miguel Hernández de Elche
+Mi abuelo me regaló un ordenador por mi primera comunión y yo lo rompía cada dos por tres. Siempre había una forma de arreglarlo, pero yo no la entendía, y quise saber cómo funcionaba por dentro.
+Empecé por un grado medio, donde le cogí el gusto a Linux. No me llegó la nota para el superior, así que hice bachillerato y acabé en Ingeniería Informática. Saqué matrícula de honor en el trabajo final y fui el mejor estudiante de mi promoción.
+Justo cuando iba a buscar trabajo llegó la pandemia, y aproveché para aprender frontend por mi cuenta. Entré en mi empresa haciendo procesos de datos para un banco y, en cuanto pude, me cambié a lo que quería hacer.
+Fuera del trabajo hago deporte todos los días y estudio para el B2 de inglés.
+[Contacto]
+Escríbeme
+Si quieres saber más de algún proyecto o tienes uno entre manos, cuéntamelo.
+Correo: hello@antoniocamacho.dev
+Copiar correo
+Correo copiado.
 LinkedIn: https://www.linkedin.com/in/antonio-camacho-mira/
 GitHub: https://github.com/toni269
 Páginas de proyecto
 Página 1. Cambiar todos los mapas en un mes
 Migración de Mapbox a MapTiler
-El punto de partida. El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien.
-El reto. Había que reducir el coste de los mapas, así que tocaba pasar todo el frontend a MapTiler.
-Lo más difícil. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.
-Mi parte. Me encargué de todo el frontend, desde el estudio hasta la documentación.
-• Adapté el SDK y creé interfaces y clases para añadir mapas, popups, clusters o marcadores sin complicaciones.
-• Reuní en un único servicio la búsqueda de direcciones (geocodificación), que estaba repetida en varias partes de la web.
-• Optimicé la carga de recursos y el dibujado, con carga diferida (lazy loading) para que cada mapa se cargue solo cuando se va a mostrar.
-En el backend. Un compañero añadió una caché de peticiones.
-El resultado. La migración salió a tiempo.
+Había que cambiar el proveedor de mapas en todo el frontend de un portal inmobiliario antes de agosto. Me encargué de esa parte, desde el estudio hasta la documentación.
+Cómo quedó
+Entre las páginas y el proveedor hay ahora una capa nuestra. Las páginas le piden un mapa o una dirección, y es ella la que habla con MapTiler.
+En el backend, un compañero añadió una caché de peticiones.
+[Esquema]
+Esquema: las páginas usan una capa propia, y esa capa usa MapTiler
+Lo que ve la gente
+Mapa de viviendas
+Mapa de oficinas
+La capa que hice
+Mapas, popups y marcadores
+Servicio de direcciones
+El proveedor
+MapTiler
+Qué decidí y por qué
+Interfaces y clases propias. Adapté el SDK para poder añadir mapas, popups, marcadores o una agrupación de marcadores sin complicaciones.
+Un solo servicio de direcciones. Convertir coordenadas en una dirección (geocodificación) estaba repetido en varias partes de la web. Lo reuní para cambiarlo en un único sitio.
+Cada mapa se carga cuando toca. Con carga diferida (lazy loading), un mapa que nadie llega a ver no hace trabajar al navegador.
+Lo más difícil. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass. Todo eso era nuevo para nosotros.
+Cómo acabó. La migración salió a tiempo.
 Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.
-Plazo: Antes de agosto
-Página 2. Las fotos y los vídeos de cada vivienda
+Página 2. Ver una casa antes de visitarla
 Galería multimedia para un portal inmobiliario
-El reto. La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.
-El proyecto. Renovamos la ficha entera entre todo el equipo. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.
-Mi parte. Me encargué de la parte donde se ve la casa:
-• La primera impresión: la cuadrícula de imágenes que aparece al entrar.
-• La galería: un carrusel sincronizado, con uno grande y otro de miniaturas que se mueven a la vez. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.
-• La vista en rejilla: para ver todas las imágenes de un vistazo y elegir.
-• Compartir la casa: una ventana para enviar los datos por correo o por WhatsApp.
-• El formulario de la propiedad.
-El avatar. Si la vivienda tiene avatar, puedes abrirlo en una ventana que sale por la izquierda y moverla a donde quieras, para que te cuente la casa mientras sigues mirando.
+Cada vivienda puede tener fotos, vídeos y recorridos en 360 grados. Había que juntarlo todo para que quien la visita sepa rápido cómo es la casa antes de ir.
+Pruébala
+No es la galería del cliente. Es un álbum de viaje que he hecho para enseñarte la idea: el carrusel, las miniaturas y la rejilla señalan siempre lo mismo.
+Vista
+Carrusel
+Rejilla
+Abrir {name} en el carrusel
+Estás en la {pos} de {total}. Todo lee ese mismo número, así que nada se descoloca.
+Lo que hice
+La cuadrícula de entrada. Las imágenes que aparecen al abrir la vivienda. Son la primera impresión de la casa.
+Dos carruseles que van a la vez. Un carrusel sincronizado, con uno grande y otro de miniaturas. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.
+La vista en rejilla. Para ver todas las imágenes de un vistazo y elegir.
+El avatar de IA. Algunas viviendas tienen uno que las explica. Hice la ventana que lo muestra mientras sigues mirando la casa.
+Compartir y preguntar. Una ventana para enviar los datos por correo o por WhatsApp, y el formulario de la propiedad.
+En equipo. Renovamos la ficha entera entre todos. Yo me encargué de la parte donde se ve la casa.
 Antes de publicar. También revisé y mejoré el código de mis compañeros para el despliegue.
 Tecnologías: Laravel, Blade y Vue.
-Página 3. Bloques de la marca dentro del listado de productos
+Página 3. Bloques de la marca entre los productos
 Tienda online con Angular y SAP Spartacus
-El reto. Una gran marca de moda y perfumería quería meter sus propios bloques entre los resultados de búsqueda, y tenían que encajar con cualquier búsqueda y filtro.
-Lo que hicimos. Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.
-Mi parte. Resolví ese listado de productos (PLP) y creé componentes que podían mostrar una imagen o un vídeo con su propio reproductor de vídeo. También trabajé en la ficha de producto (PDP), en las traducciones y en la incorporación de un método de pago para Brasil.
-Después del lanzamiento. Ya en mantenimiento, refactorizamos código para simplificar cosas que se podían haber hecho mejor.
+Una gran marca de moda y perfumería quería meter su propio contenido dentro del listado de productos, y tenía que encajar con cualquier búsqueda y cualquier filtro.
+Pruébalo
+No es la tienda del cliente: la he rehecho en pequeño, con productos inventados. Cambia lo que quieras y fíjate en que el bloque de la marca no se mueve de su sitio.
+Filtro
+Imagen
+Vídeo
+Idioma
+Reproducir
+Pausar
+Avance del vídeo
+El bloque sigue en segundo lugar. Ahora hay {count} productos.
+[Los nombres en portugués de Brasil que muestra la demostración; los de español e inglés son los de cada registro]
+Português
+Tudo
+Perfumes
+Moda
+Perfume floral
+Bolsa pequena
+Perfume cítrico
+Vestido longo
+Colônia fresca
+Cinto
+Conteúdo da marca
+Reproduzir
+Pausar
+Progresso do vídeo
+Lo que hice
+El listado de productos (PLP). Lo resolví para que los bloques de la marca encajaran entre los resultados, con cualquier búsqueda y cualquier filtro.
+Imagen o vídeo en el mismo sitio. Creé componentes que podían mostrar una imagen o un vídeo, con su propio reproductor de vídeo.
+La ficha de producto (PDP). También trabajé en la página de cada producto y en las traducciones.
+Pagar desde Brasil. Trabajé en la incorporación de un método de pago para ese país.
+En equipo. Entre todos desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento.
+Después del lanzamiento. Seguimos con el mantenimiento y refactorizamos código, para simplificar cosas que se podían haber hecho mejor.
 Tecnologías: Angular y SAP Spartacus.
+Siguiente proyecto:
 Títulos y descripciones
 Inicio
 Antonio Camacho Mira | Desarrollador frontend Vue, Angular
@@ -100,11 +201,8 @@ Tienda online con Angular | Antonio Camacho Mira
 Tienda online con Angular y SAP Spartacus: listado de productos (PLP) con contenido propio, ficha de producto, idiomas y pago para Brasil.
 Cómo añadimos contenido customizable dentro del listado de productos de una marca.
 Textos pequeños
-Volver al inicio
-Ir a contacto
 Saltar al contenido
 Página no encontrada
 Esta página no existe. Revisa la dirección o vuelve al inicio.
-Volver al inicio
 Descripción de la foto
 Antonio, con barba larga, señala la taza que tiene en la mano con cara divertida.

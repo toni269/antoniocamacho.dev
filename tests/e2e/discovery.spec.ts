@@ -92,3 +92,8 @@ test('shows its own tab icon on every page', async ({ page, request }) => {
     expect(response.headers()['content-type']).toMatch(type);
   }
 });
+
+test('leaves no gap for a photo that has not been given', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#cover figure, #cover img')).toHaveCount(0);
+});

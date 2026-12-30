@@ -3,31 +3,29 @@ import type { PageId, ProjectId } from '../lib/routes';
 
 export type Block =
   | { type: 'paragraph'; text: string }
-  | {
-      type: 'subsection';
-      heading: string;
-      paragraphs: string[];
-      /** A fact repeated from the paragraphs, shown in the margin. */
-      note?: { figure?: string; text: string };
-    }
+  | { type: 'subsection'; heading: string; paragraphs: string[] }
   | { type: 'shortcuts'; parts: { text: string; href?: string }[] }
-  | { type: 'list'; heading: string; items: string[] };
+  | { type: 'list'; items: string[] }
+  | {
+      type: 'own-project';
+      title: string;
+      href: string;
+      text: string;
+      /** One plain line, written as it is shown. */
+      technologies: string;
+    }
+  | { type: 'dates'; entries: { period: string; role: string }[] };
 
 export interface HomeSection {
-  id: 'cover' | 'story' | 'projects' | 'work' | 'outside' | 'contact';
+  /** The section's address fragment; the sections appear in this order. */
+  id: 'cover' | 'projects' | 'more' | 'own' | 'work' | 'story' | 'contact';
   heading: string;
   blocks: Block[];
 }
 
-export interface ProjectPart {
-  /**
-   * `team` and `own` separate the team's work from the owner's; `challenge` opens the page;
-   * the rest is `context`.
-   */
-  kind: 'challenge' | 'team' | 'own' | 'context';
-  label: string;
+export interface Titled {
+  heading: string;
   text: string;
-  list?: string[];
 }
 
 export interface Project {
@@ -37,10 +35,23 @@ export interface Project {
   topic: string;
   /** Tools the topic names, listed on their own in the structured data. */
   topicTools?: string[];
+  /** The problem, shown on the home page. */
   summary: string;
-  parts: ProjectPart[];
+  /** What the owner did, shown under it on the home page. */
+  done: string;
+  /** Opens the page. */
+  intro: string;
+  /** How it ended up, with a diagram in levels from what people see to the provider. */
+  built?: {
+    heading: string;
+    paragraphs: string[];
+    diagram: { label: string; levels: { heading: string; boxes: string[] }[] };
+  };
+  /** What the owner did or decided, one titled row each. */
+  decisions: { heading: string; items: Titled[] };
+  /** The two columns that close the page. */
+  closing: Titled[];
   technologies: string;
-  deadline?: string;
 }
 
 export interface PageTexts {
@@ -53,20 +64,79 @@ export interface PageTexts {
 export type Pages = Record<PageId, PageTexts>;
 
 export interface UiTexts {
-  backHome: string;
-  goContact: string;
   skipToContent: string;
+  /** The name of the button that opens the menu. */
+  menu: string;
+  /** The header links, by the section each leads to. */
+  nav: {
+    projects: string;
+    own: string;
+    work: string;
+    story: string;
+    contact: string;
+  };
+  copyEmail: string;
+  copied: string;
   /** The label of the not-found text, used as its heading and title. */
   notFoundHeading: string;
   notFoundMessage: string;
   portraitAlt: string;
   email: string;
-  deadline: string;
-  technologies: string;
+  /** Before the title of the project each page ends with. */
+  nextProject: string;
   /** The home page's name in the breadcrumb. */
   home: string;
   /** Words written in the other language, marked as such where they appear. */
   foreign: string[];
+}
+
+/** The three small demonstrations of the home page. `{x}` marks a value filled in on the page. */
+export interface Demos {
+  intro: string;
+  maps: {
+    label: string;
+    before: string;
+    after: string;
+    pages: string[];
+    ownCode: string;
+    service: string;
+    beforeNote: string;
+    afterNote: string;
+  };
+  gallery: {
+    label: string;
+    previous: string;
+    next: string;
+    /** The five pictures: three photos, then a video and a 360-degree view. */
+    names: string[];
+    kinds: string[];
+    /* The rest is only on the gallery's page. */
+    heading: string;
+    intro: string;
+    view: string;
+    views: string[];
+    open: string;
+    note: string;
+  };
+  shop: {
+    label: string;
+    /** All, perfumes and fashion. */
+    filters: string[];
+    /** Six, alternating perfumes and fashion. */
+    products: string[];
+    brand: string;
+    count: string;
+    /* The rest is only on the shop's page. */
+    play: string;
+    pause: string;
+    progress: string;
+    heading: string;
+    intro: string;
+    filter: string;
+    media: string[];
+    language: string;
+    note: string;
+  };
 }
 
 export interface Profile {

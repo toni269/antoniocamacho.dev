@@ -14,7 +14,7 @@ function textOf(id: PageId, locale: Locale): string {
     id === 'home'
       ? [
           homeSections,
-          projects.map((p) => [p.title, p.summary, p.technologies]),
+          projects.map((p) => [p.title, p.summary, p.done, p.technologies]),
         ]
       : projects.find((p) => p.id === id);
   return JSON.stringify([pages[id].title, body]).toLowerCase();

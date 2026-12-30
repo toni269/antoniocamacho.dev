@@ -1,0 +1,212 @@
+---
+/*
+ * The listing in small: filters change the products and the brand's block stays second. Its own
+ * page also changes what the block shows and the language of the shop.
+ */
+import { content } from '../../content';
+import { shopWords, type ShopLanguage } from '../../content/shop-words';
+import type { Locale } from '../../lib/routes';
+import Drawing from './Drawing.astro';
+import { brandScene, goods } from './drawings';
+
+interface Props {
+  locale: Locale;
+  full?: boolean;
+}
+
+const { locale, full = false } = Astro.props;
+const { shop } = content[locale].demos;
+/** Products alternate between the two kinds the filters name. */
+const products = shop.products.map((name, at) => ({
+  name,
+  at,
+  kind: (at % 2) + 1,
+  art: goods[at]!,
+}));
+const template = full ? shop.note : shop.count;
+const languages = Object.keys(shopWords) as ShopLanguage[];
+---
+
+<div
+  class:list={['demo', 'shop', { full }]}
+  data-demo="shop"
+  data-template={template}
+  data-words={JSON.stringify(shopWords)}
+>
+  <div class="controls">
+    <div>
+      {full && <p aria-hidden="true">{shop.filter}</p>}
+      <div
+        class="choices"
+        role="group"
+        aria-label={full ? shop.filter : shop.label}
+      >
+        {shop.filters.map((filter, index) => (
+          <button
+            type="button"
+            data-filter={index}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+    </div>
+    {full && (
+      <>
+        <div>
+          <p aria-hidden="true">{shop.brand}</p>
+          <div class="choices" role="group" aria-label={shop.brand}>
+            {shop.media.map((medium, index) => (
+              <button
+                type="button"
+                data-media={index}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {medium}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p aria-hidden="true">{shop.language}</p>
+          <div class="choices" role="group" aria-label={shop.language}>
+            {languages.map((code) => (
+              <button
+                type="button"
+                lang={code}
+                data-language={code}
+                aria-pressed={code === locale ? 'true' : 'false'}
+              >
+                {shopWords[code].name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+  <ul class="products" lang={locale}>
+    <li data-kind={products[0]!.kind} data-product="0">
+      <Drawing art={products[0]!.art} box="0 0 160 110" />
+      <span>{products[0]!.name}</span>
+    </li>
+    <li class="brand">
+      <div class="scene">
+        <Drawing art={brandScene} box="0 0 160 110" />
+        {full && (
+          <div class="player" hidden>
+            <button type="button" data-play>
+              {shop.play}
+            </button>
+            <div
+              role="progressbar"
+              aria-label={shop.progress}
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div />
+            </div>
+          </div>
+        )}
+      </div>
+      <span>{shop.brand}</span>
+    </li>
+    {products.slice(1).map(({ name, at, kind, art }) => (
+      <li data-kind={kind} data-product={at}>
+        <Drawing art={art} box="0 0 160 110" />
+        <span>{name}</span>
+      </li>
+    ))}
+  </ul>
+  <p data-note aria-live="polite">
+    {template.replace('{count}', String(products.length))}
+  </p>
+</div>
+
+<script>
+  import type { shopWords, ShopLanguage } from '../../content/shop-words';
+
+  const demo = document.querySelector<HTMLElement>('[data-demo="shop"]');
+  if (demo) {
+    const words = JSON.parse(demo.dataset.words!) as typeof shopWords;
+    const all = (selector: string) => [
+      ...demo.querySelectorAll<HTMLElement>(selector),
+    ];
+    const list = demo.querySelector<HTMLElement>('.products')!;
+    const player = demo.querySelector<HTMLElement>('.player');
+    const bar = player?.querySelector<HTMLElement>('[role="progressbar"]');
+    const play = player?.querySelector<HTMLElement>('[data-play]');
+    let language = list.lang as ShopLanguage;
+    let clock = 0;
+    let time = 0;
+    const press = (buttons: HTMLElement[], pressed: HTMLElement) => {
+      for (const button of buttons)
+        button.setAttribute('aria-pressed', String(button === pressed));
+    };
+    const progress = (value: number) => {
+      time = value;
+      bar!.setAttribute('aria-valuenow', String(value));
+      bar!.querySelector('div')!.style.width = `${value}%`;
+    };
+    const stop = () => {
+      clearInterval(clock);
+      clock = 0;
+      if (play) play.textContent = words[language].play;
+    };
+    // The video only advances after the visitor asks for it.
+    play?.addEventListener('click', () => {
+      if (clock) return stop();
+      if (time >= 100) progress(0);
+      play.textContent = words[language].pause;
+      clock = window.setInterval(() => {
+        progress(time + 1);
+        if (time >= 100) stop();
+      }, 80);
+    });
+    for (const button of all('[data-media]'))
+      button.addEventListener('click', () => {
+        press(all('[data-media]'), button);
+        stop();
+        progress(0);
+        player!.hidden = button.dataset.media !== '1';
+      });
+    const count = () => {
+      const shown = all('[data-product]').filter((item) => !item.hidden);
+      demo.querySelector('[data-note]')!.textContent =
+        demo.dataset.template!.replace('{count}', String(shown.length));
+      return shown;
+    };
+    for (const button of all('[data-filter]'))
+      button.addEventListener('click', () => {
+        // Keep the room of the full list, so nothing below moves.
+        list.style.minHeight ||= `${list.getBoundingClientRect().height}px`;
+        press(all('[data-filter]'), button);
+        const filter = button.dataset.filter!;
+        for (const item of all('[data-product]'))
+          item.hidden = filter !== '0' && item.dataset.kind !== filter;
+        count()[0]!.after(list.querySelector('.brand')!);
+      });
+    for (const button of all('[data-language]'))
+      button.addEventListener('click', () => {
+        press(all('[data-language]'), button);
+        language = button.dataset.language as ShopLanguage;
+        list.lang = language;
+        const text = words[language];
+        for (const item of all('[data-product]'))
+          item.querySelector('span')!.textContent =
+            text.products[Number(item.dataset.product)]!;
+        list.querySelector('.brand > span')!.textContent = text.brand;
+        for (const filter of all('[data-filter]')) {
+          filter.lang = language;
+          filter.textContent = text.filters[Number(filter.dataset.filter)]!;
+        }
+        if (play) {
+          play.textContent = text[clock ? 'pause' : 'play'];
+          bar!.setAttribute('aria-label', text.progress);
+        }
+      });
+    addEventListener('resize', () => list.style.removeProperty('min-height'));
+  }
+</script>

@@ -1,0 +1,27 @@
+---
+// One drawing. It is decoration: the text around it says what it is.
+import type { Drawing } from './drawings';
+
+interface Props {
+  art: Drawing;
+  box?: string;
+  at?: number;
+  hidden?: boolean;
+}
+
+const { art, box = '0 0 160 100', at, hidden } = Astro.props;
+---
+
+<svg
+  class="drawing"
+  viewBox={box}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  data-at={at}
+  {...(hidden && { hidden: '' })}
+>
+  {(['f', 'a', 'l', 't', 'o'] as const).map(
+    (layer) => art[layer] && <path class={layer} d={art[layer]} />,
+  )}
+</svg>
