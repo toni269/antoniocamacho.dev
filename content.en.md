@@ -47,3 +47,17 @@ If you want to ask me anything, drop me a line. I'm in Elche and work remotely.
 Email
 LinkedIn: https://www.linkedin.com/in/antonio-camacho-mira/
 GitHub: https://github.com/toni269
+Project pages
+Page 1. Changing every map in a month
+Mapbox to MapTiler migration
+Where we started. The property portal used Mapbox for almost everything to do with maps: showing homes and offices, marker clustering for nearby properties or turning coordinates into an address. It worked well.
+The challenge. We had to cut what the maps were costing, so the whole frontend had to move to MapTiler.
+The hardest part. At the same time we were moving the project to a hexagonal architecture, from JavaScript to TypeScript and from CSS to Sass, and all of that was new to us.
+My part. I was in charge of the whole frontend, from the research to the documentation.
+• I adapted the SDK and created interfaces and classes so that maps, pop-ups, clusters or markers can be added without any fuss.
+• Address search (geocoding) was repeated in several places on the website, so I brought it together in a single service.
+• I optimised how resources load and how maps are drawn, with lazy loading so that each map only loads when it's about to be shown.
+In the backend. A colleague added request caching.
+The result. The migration shipped on time.
+Technologies: MapTiler, Mapbox, Laravel, TypeScript and Sass.
+Deadline: Before August
