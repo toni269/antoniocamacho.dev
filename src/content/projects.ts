@@ -1,7 +1,10 @@
 /** Project texts, copied literally from contenido.md and kept equal by tests. */
 export interface ProjectPart {
-  /** `team` and `own` separate the team's work from the owner's; the rest is `context`. */
-  kind: 'team' | 'own' | 'context';
+  /**
+   * `team` and `own` separate the team's work from the owner's; `challenge` opens the page;
+   * the rest is `context`.
+   */
+  kind: 'challenge' | 'team' | 'own' | 'context';
   label: string;
   text: string;
   list?: string[];
@@ -35,7 +38,7 @@ export const projects: Project[] = [
         text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que cambiar de proveedor.',
       },
       {
-        kind: 'context',
+        kind: 'challenge',
         label: 'El reto.',
         text: 'Pasar todo el frontend a MapTiler en un mes, antes de agosto.',
       },
@@ -119,7 +122,7 @@ export const projects: Project[] = [
         text: 'Una gran marca de moda y perfumería quería que su listado de productos fuera algo más que una cuadrícula: poder intercalar sus propios bloques entre los resultados de búsqueda.',
       },
       {
-        kind: 'context',
+        kind: 'challenge',
         label: 'El reto.',
         text: 'Los resultados cambian con cada búsqueda y cada filtro, así que los bloques tenían que encajar siempre, de forma dinámica.',
       },

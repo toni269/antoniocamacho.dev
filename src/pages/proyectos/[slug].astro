@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const challenge = project.parts.find((part) => part.label === 'El reto.');
+const challenge = project.parts.find((part) => part.kind === 'challenge');
 const rest = project.parts.filter((part) => part !== challenge);
 const groups = [
   { className: 'mine', parts: rest.filter((part) => part.kind === 'own') },

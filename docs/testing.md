@@ -379,3 +379,11 @@ Final (T020): `npm run quality` (48 tests) and the build passed, with 200 browse
 `npm run audit:lighthouse` passed on the four pages: performance 100, accessibility 100, best
 practices 96, SEO 100. A second `npm run images:share` changed nothing. The home and maps pages
 were looked at in 320 px screenshots. Not done: the owner's checks (T021).
+
+## Natural texts in Spanish and English (spec 005)
+
+Start (T002, 2026-12-30): every check passed with 48 tests, the build and 200 browser tests.
+`npm ci` was not run, because a development server was using the installed modules; the browser
+tests ran on port 4461 for the same reason.
+
+Foundational (T003, T004): the new challenge test failed before the `challenge` kind existed.

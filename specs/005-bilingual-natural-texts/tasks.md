@@ -20,13 +20,13 @@ name. Voice samples are never committed. Nothing is published without the owner'
 
 ## Phase 1: Setup
 
-- [ ] T001 Commit the spec documents in `specs/005-bilingual-natural-texts/`
-- [ ] T002 Run `npm ci` and `npm run quality:full` and record the starting result in `docs/testing.md`
+- [X] T001 Commit the spec documents in `specs/005-bilingual-natural-texts/`
+- [X] T002 Run `npm ci` and `npm run quality:full` and record the starting result in `docs/testing.md`
 
 ## Phase 2: Foundational
 
-- [ ] T003 Write a failing test in `tests/integration/content.test.ts` that each project with a challenge marks it by kind (`data-model.md` `Project.partKind`)
-- [ ] T004 Add the `challenge` kind in `src/content/projects.ts` and use it instead of the label `'El reto.'` in `src/pages/proyectos/[slug].astro` (`data-model.md` `Project.partKind`)
+- [X] T003 Write a failing test in `tests/integration/content.test.ts` that each project with a challenge marks it by kind (`data-model.md` `Project.partKind`)
+- [X] T004 Add the `challenge` kind in `src/content/projects.ts` and use it instead of the label `'El reto.'` in `src/pages/proyectos/[slug].astro` (`data-model.md` `Project.partKind`)
 
 ## Phase 3: User Story 1 - Texts that sound like a person (P1) 🎯 MVP
 

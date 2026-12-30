@@ -91,6 +91,13 @@ it('separates the team work from the own work in the three projects', () => {
   }
 });
 
+it('marks each challenge by its kind, not only by its label', () => {
+  const parts = projects.flatMap((project) => project.parts);
+  const challenges = parts.filter((part) => part.label === 'El reto.');
+  expect(challenges.length).toBeGreaterThan(0);
+  expect(parts.filter((part) => part.kind === 'challenge')).toEqual(challenges);
+});
+
 it('takes every margin note from the text beside it', () => {
   const noted = homeSections
     .flatMap((section) => section.blocks)
