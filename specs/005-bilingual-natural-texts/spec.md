@@ -45,6 +45,8 @@ language metadata and canonical addresses adjusted so that everything is search 
 - Q: In which order does a project page read? → A: Context before the owner's work, in the
   three projects. The maps page reads: starting point, hardest part, own work, backend,
   result. This replaces the own-work-first order of spec 003.
+- Q: May the two languages differ in content? → A: Only where the owner approves it. The English
+  home does not say that the owner is studying for a B2 English qualification.
 
 ## User Scenarios & Testing _(mandatory)_
 
@@ -138,7 +140,8 @@ run public validators after publishing.
 - **FR-007**: The owner MUST approve every new or changed text, in both languages, before
   publication; `contenido.md` or an equivalent record MUST keep the approved texts.
 - **FR-008**: Every indexed page MUST exist in Spanish and in English with equivalent content.
-  English texts MUST use British spelling.
+  English texts MUST use British spelling. A difference in content between the
+  languages MUST be approved by the owner and listed in the clarifications.
 - **FR-009**: Every page MUST offer a visible way to reach its pair in the other language, named
   in that language. Its look MUST be approved in version 5 of
   the design reference before it is built.
