@@ -32,6 +32,14 @@ language metadata and canonical addresses adjusted so that everything is search 
 - Q: Which English? → A: British.
 - Q: Is the visitor redirected or warned by browser language? → A: Neither. A clearly visible
   language switch is enough.
+- Q: Which story facts may be added? → A: From childhood the owner wanted to reach university by
+  the long route and specialize in computing, and at first also thought of staying in vocational
+  training and working in a computer shop. Teaching attracted them: they gave after-school
+  computing classes and private lessons to classmates, and in their study group others came to
+  them with doubts. Good university teachers of design, web and accessibility guided them to
+  frontend.
+- Q: May the site explain how the maps cache works? → A: No. It may only say that a request
+  cache was added in the backend.
 
 ## User Scenarios & Testing _(mandatory)_
 

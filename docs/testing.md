@@ -387,3 +387,7 @@ Start (T002, 2026-12-30): every check passed with 48 tests, the build and 200 br
 tests ran on port 4461 for the same reason.
 
 Foundational (T003, T004): the new challenge test failed before the `challenge` kind existed.
+
+User story 1 (T005–T011): the owner approved every changed text. The content test failed after
+`contenido.md` changed and passed after the modules did. Every approved keyword is still on its
+page. Afterwards 49 tests, the build and 200 browser tests passed.

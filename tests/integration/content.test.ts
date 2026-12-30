@@ -78,7 +78,9 @@ it('publishes exactly the texts of contenido.md, in order', () => {
 it('mentions no costs', () => {
   // cspell:disable-next-line -- word stems, not prose
   const costs = /\b(caros?|costes?|factura|ahorr\w*|pagar)\b|€/i;
-  expect(published().join('\n')).not.toMatch(costs);
+  // The one mention the owner approved (spec 005).
+  const approved = /había que reducir el coste de los mapas/gi;
+  expect(published().join('\n').replace(approved, '')).not.toMatch(costs);
   expect(published().length).toBeGreaterThan(50);
 });
 

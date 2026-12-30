@@ -32,7 +32,7 @@ export const homeSections: HomeSection[] = [
       },
       {
         type: 'paragraph',
-        text: 'No me quedo tranquilo hasta entender cómo funciona algo.',
+        text: 'Me gusta entender cómo funcionan las cosas por dentro.',
       },
       {
         type: 'paragraph',
@@ -74,18 +74,17 @@ export const homeSections: HomeSection[] = [
     blocks: [
       {
         type: 'subsection',
-        heading: 'Un ordenador roto',
+        heading: 'Cómo empezó',
         paragraphs: [
-          'Mi abuelo me regaló un ordenador por mi primera comunión. Yo lo rompía cada dos por tres, porque no sabía lo que hacía con él. Lo curioso es que siempre había una forma de arreglarlo, y yo no entendía cuál.',
-          'Para mí era una caja negra, y quise saber qué había dentro.',
+          'Mi abuelo me regaló un ordenador por mi primera comunión y yo lo rompía cada dos por tres, porque no sabía lo que hacía con él. Siempre había una forma de arreglarlo, pero yo no la entendía, así que me entró interés por saber cómo funcionaba por dentro.',
         ],
       },
       {
         type: 'subsection',
-        heading: 'El camino largo',
+        heading: 'Los estudios',
         paragraphs: [
-          'Empecé por un grado medio de sistemas y redes, donde le cogí el gusto a Linux. Quería seguir con el superior, pero no me llegó la nota de corte. Así que hice bachillerato y acabé en Ingeniería Informática, en la Universidad Miguel Hernández de Elche.',
-          'Fue el mejor desvío que pude tomar. Terminé con un 10 en el trabajo final, matrícula de honor y como mejor estudiante de mi promoción. Por el camino desarrollé aplicaciones para las gafas HoloLens, pensadas para personas con problemas de visión tras un derrame cerebral.',
+          'De pequeño ya quería ir a la universidad, aunque por el camino largo: grado medio, superior y universidad, para especializarme en informática. Empecé por el grado medio de sistemas y redes, donde le cogí el gusto a Linux, y al principio también pensé en quedarme en la FP y trabajar en una tienda de ordenadores. Pero quería saber más. No me llegó la nota de corte para el superior, así que hice bachillerato y acabé estudiando Ingeniería Informática en la Universidad Miguel Hernández de Elche.',
+          'Me fue muy bien: saqué un 10 en el trabajo final, matrícula de honor y como mejor estudiante de mi promoción. Durante la carrera también hice aplicaciones para las gafas HoloLens, pensadas para personas con problemas de visión después de un derrame cerebral. Tuve muy buenos profesores de diseño, web y accesibilidad, que me orientaron hacia el frontend.',
         ],
         note: {
           figure: '10',
@@ -94,18 +93,17 @@ export const homeSections: HomeSection[] = [
       },
       {
         type: 'subsection',
-        heading: 'Una pandemia de por medio',
+        heading: 'La pandemia',
         paragraphs: [
-          'Cuando salí a buscar trabajo, llegó la pandemia. Pasé esos meses aprendiendo frontend por mi cuenta, para estar listo cuando todo volviera a moverse.',
-          'En julio de 2020 entré en la empresa en la que sigo hoy. Quería ser frontend, pero empecé creando procesos de datos para un banco. Un año después surgió la oportunidad de cambiar y no la dejé pasar.',
+          'Justo cuando iba a buscar trabajo llegó la pandemia, y aproveché esos meses para aprender frontend por mi cuenta.',
+          'En julio de 2020 entré en la empresa en la que sigo. Yo quería hacer frontend, pero empecé creando procesos de datos para un banco. Al año surgió la oportunidad de cambiar y la aproveché.',
         ],
       },
       {
         type: 'subsection',
-        heading: 'Por fin, el frontend',
+        heading: 'El frontend',
         paragraphs: [
-          'Mi puerta de entrada fue una web para contratar la luz: ya estaba en marcha, y yo la mantenía y le añadía pantallas. Después llegó la tienda online de una gran marca de moda y perfumería. Y después, el portal inmobiliario en el que trabajo ahora.',
-          'Hoy trabajo sobre todo con Vue, Angular y Laravel. La caja negra ha cambiado, pero la curiosidad es la misma.',
+          'Lo primero fue una web para contratar la luz, que ya estaba en marcha: la mantenía y le añadía pantallas. Después pasé a la tienda online de una gran marca de moda y perfumería, y de ahí al portal inmobiliario en el que estoy ahora. Hoy trabajo sobre todo con Vue, Angular y Laravel.',
         ],
       },
     ],
@@ -116,54 +114,53 @@ export const homeSections: HomeSection[] = [
     blocks: [
       {
         type: 'subsection',
-        heading: 'Aprendo y después lo cuento',
+        heading: 'Con el equipo',
         paragraphs: [
-          'Cuando la IA llegó a nuestro proyecto, me puse a estudiar el desarrollo asistido por IA con criterio: con especificaciones claras y reglas que le digan qué hacer y qué no. Luego di varias clases online a mis compañeros para que todos pudiéramos aprovecharla.',
-          'Si alguien se atasca, busco cómo se hace y le echo una mano.',
+          'Siempre me ha atraído enseñar. Di extraescolares de informática y clases particulares a compañeros de la carrera, y en el grupo de estudio nos ayudábamos y recurrían a mí cuando tenían dudas.',
+          'Cuando la IA llegó a nuestro proyecto, me puse a estudiar el desarrollo asistido por IA con criterio, con especificaciones claras y reglas sobre qué hacer y qué no. Luego di varias clases online a mis compañeros para que todos pudiéramos aprovecharla. Y si alguien se atasca, busco cómo se hace y le echo una mano.',
         ],
       },
       {
         type: 'subsection',
-        heading: 'Hablo con el cliente',
+        heading: 'Con el cliente',
         paragraphs: [
-          'También redacto especificaciones y preparo estimaciones. Si alguien del cliente ve algo raro en la web, lo miramos juntos. A veces es un error y otras, la caché que hace que la página vaya rápida. Mi trabajo es encontrar la causa, explicarla sin tecnicismos y acordar qué hacer. Con los clientes, siempre en inglés.',
+          'También redacto especificaciones y preparo estimaciones. Si alguien del cliente ve algo raro en la web, lo miramos juntos, porque a veces es un error y otras es la caché que hace que la página vaya rápida. Busco la causa, la explico sin tecnicismos y acordamos qué hacer. Con los clientes, siempre en inglés.',
         ],
         note: { text: 'Con los clientes, siempre en inglés.' },
       },
       {
         type: 'subsection',
-        heading: 'Hago webs que pueda usar cualquiera',
+        heading: 'Accesibilidad',
         paragraphs: [
-          'No todo el mundo navega con un ratón ni ve la pantalla igual. Por eso cuido la accesibilidad web: me fijo en que todo se pueda usar con el teclado y en que siempre se vea dónde estás. También en que los iconos tengan un nombre que un lector de pantalla pueda leer y en que los colores tengan contraste suficiente.',
-          'Son detalles que casi nadie nota cuando están bien, y que dejan a gente fuera cuando faltan.',
+          'No todo el mundo usa un ratón ni ve la pantalla igual, así que cuido la accesibilidad web. Me fijo en que todo se pueda usar con el teclado, en que siempre se vea dónde estás, en que los iconos tengan un nombre que pueda leer un lector de pantalla y en que los colores tengan contraste suficiente.',
         ],
       },
       {
         type: 'subsection',
-        heading: 'Hacia dónde voy',
+        heading: 'Lo que quiero ahora',
         paragraphs: [
-          'Quiero seguir creciendo en frontend y convertirme en alguien a quien el equipo acuda cuando tenga dudas. Y aprender más backend por el camino, que la curiosidad no se me ha pasado.',
+          'Quiero seguir mejorando en frontend y que el equipo pueda acudir a mí cuando tenga dudas. También quiero aprender más backend.',
         ],
       },
     ],
   },
   {
     id: 'outside',
-    heading: 'Cuando cierro el portátil',
+    heading: 'Fuera del trabajo',
     blocks: [
       {
         type: 'paragraph',
-        text: 'Hago deporte todos los días y estudio para el B2 de inglés. Las dos cosas funcionan igual: un poco cada día.',
+        text: 'Hago deporte todos los días y estoy estudiando para el B2 de inglés.',
       },
     ],
   },
   {
     id: 'contact',
-    heading: '¿Hablamos?',
+    heading: 'Contacto',
     blocks: [
       {
         type: 'paragraph',
-        text: 'Si algo de esto te ha llamado la atención, escríbeme. Estoy en Elche y trabajo en remoto.',
+        text: 'Si quieres preguntarme algo, escríbeme. Estoy en Elche y trabajo en remoto.',
       },
     ],
   },

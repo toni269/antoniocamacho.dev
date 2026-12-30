@@ -3,24 +3,24 @@
     "file": "home.png",
     "name": "Antonio Camacho Mira",
     "heading": "desarrollador frontend",
-    "invitation": "No me quedo tranquilo hasta entender cómo funciona algo. Mi historia y tres proyectos por dentro."
+    "invitation": "Me gusta entender cómo funcionan las cosas por dentro. Aquí cuento mi historia y tres proyectos."
   },
   {
     "file": "mapas.png",
     "name": "Antonio Camacho Mira",
     "heading": "Cambiar todos los mapas en un mes",
-    "invitation": "Había que cambiar de mapas en todo el frontend antes de agosto. Así lo hicimos."
+    "invitation": "Había que reducir el coste de los mapas y cambiamos de proveedor en un mes."
   },
   {
     "file": "galeria.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Visitar una casa sin salir de la tuya",
-    "invitation": "Fotos, vídeos y recorridos en 360 grados, para hacerte una idea de la casa antes de ir a verla."
+    "heading": "Las fotos y los vídeos de cada vivienda",
+    "invitation": "Fotos, vídeos y recorridos en 360 grados para ver cómo es una casa antes de ir."
   },
   {
     "file": "tienda.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Una tienda que cada marca puede componer",
-    "invitation": "Un listado de productos que mezcla los resultados de búsqueda con contenido propio."
+    "heading": "Bloques de la marca dentro del listado de productos",
+    "invitation": "Cómo añadimos contenido customizable dentro del listado de productos de una marca."
   }
 ]

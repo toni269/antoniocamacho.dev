@@ -14,7 +14,7 @@ export const ui = {
   /** The label of the not-found text, used as its heading and title. */
   notFoundHeading: 'Página no encontrada',
   notFoundMessage:
-    'He buscado por dentro y esta página no está. Revisa la dirección o vuelve al inicio.',
+    'Esta página no existe. Revisa la dirección o vuelve al inicio.',
   portraitAlt:
     'Antonio, con barba larga, señala la taza que tiene en la mano con cara divertida.',
 };
@@ -26,7 +26,7 @@ export const pages: PageMeta[] = [
     description:
       'Desarrollador frontend e ingeniero informático en Elche (Alicante), en remoto. Vue, Angular, TypeScript, Laravel y accesibilidad web.',
     invitation:
-      'No me quedo tranquilo hasta entender cómo funciona algo. Mi historia y tres proyectos por dentro.',
+      'Me gusta entender cómo funcionan las cosas por dentro. Aquí cuento mi historia y tres proyectos.',
   },
   {
     path: '/proyectos/mapas',
@@ -34,7 +34,7 @@ export const pages: PageMeta[] = [
     description:
       'Cómo migramos en un mes los mapas de un portal inmobiliario de Mapbox a MapTiler, con geocodificación, carga diferida y caché en el backend.',
     invitation:
-      'Había que cambiar de mapas en todo el frontend antes de agosto. Así lo hicimos.',
+      'Había que reducir el coste de los mapas y cambiamos de proveedor en un mes.',
   },
   {
     path: '/proyectos/galeria',
@@ -42,7 +42,7 @@ export const pages: PageMeta[] = [
     description:
       'Galería multimedia de un portal inmobiliario en Vue y Laravel Blade: carrusel sincronizado, YouTube, Vimeo, recorridos 360° y avatar de IA.',
     invitation:
-      'Fotos, vídeos y recorridos en 360 grados, para hacerte una idea de la casa antes de ir a verla.',
+      'Fotos, vídeos y recorridos en 360 grados para ver cómo es una casa antes de ir.',
   },
   {
     path: '/proyectos/tienda',
@@ -50,6 +50,6 @@ export const pages: PageMeta[] = [
     description:
       'Tienda online con Angular y SAP Spartacus: listado de productos (PLP) con contenido propio, ficha de producto, idiomas y pago para Brasil.',
     invitation:
-      'Un listado de productos que mezcla los resultados de búsqueda con contenido propio.',
+      'Cómo añadimos contenido customizable dentro del listado de productos de una marca.',
   },
 ];

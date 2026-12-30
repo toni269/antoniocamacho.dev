@@ -30,12 +30,12 @@ export const projects: Project[] = [
     topic: 'Migración de Mapbox a MapTiler',
     topicTools: ['Mapbox', 'MapTiler'],
     summary:
-      'Funcionaban bien, pero había que cambiar de proveedor en todo el frontend, y había que hacerlo antes de agosto.',
+      'Había que reducir el coste de los mapas, así que cambiamos de proveedor en todo el frontend antes de agosto.',
     parts: [
       {
         kind: 'context',
         label: 'El problema.',
-        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que cambiar de proveedor.',
+        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que reducir el coste de los mapas.',
       },
       {
         kind: 'challenge',
@@ -45,17 +45,17 @@ export const projects: Project[] = [
       {
         kind: 'team',
         label: 'Lo que hicimos.',
-        text: 'Migramos la visualización de los mapas, los marcadores y la búsqueda de direcciones. No nos quedamos en cambiar una herramienta por otra: también añadimos una caché de peticiones en el backend, que las intercepta para no repetir la misma consulta dos veces.',
+        text: 'Migramos los mapas, los marcadores y la búsqueda de direcciones a MapTiler. Un compañero de backend añadió además una caché de peticiones en el backend.',
       },
       {
         kind: 'own',
         label: 'Mi parte.',
-        text: 'La búsqueda de direcciones (geocodificación) estaba repetida en varias partes de la web. La reuní en un único servicio, tanto para pasar de una dirección a un punto del mapa como al revés. También hice que cada mapa use carga diferida (lazy loading): solo se carga cuando se va a mostrar.',
+        text: 'Me encargué de todo el frontend y también del estudio y la documentación. Adapté el SDK para que fuera más fácil de usar y creé interfaces y clases para poder añadir mapas, popups, clusters o marcadores sin complicaciones. La búsqueda de direcciones (geocodificación) estaba repetida en varias partes de la web, así que la reuní en un único servicio. También optimicé la carga de recursos y el dibujado de los mapas, con carga diferida (lazy loading) para que cada uno se cargue solo cuando se va a mostrar.',
       },
       {
         kind: 'context',
         label: 'Lo más difícil.',
-        text: 'Los mapas no eran lo único que cambiaba. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y para nosotros todo eso era nuevo. Era como cambiar las ruedas y el motor en el mismo viaje.',
+        text: 'A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.',
       },
       {
         kind: 'context',
@@ -68,25 +68,25 @@ export const projects: Project[] = [
   },
   {
     slug: 'galeria',
-    title: 'Visitar una casa sin salir de la tuya',
+    title: 'Las fotos y los vídeos de cada vivienda',
     topic: 'Galería multimedia para un portal inmobiliario',
     summary:
-      'Fotos, vídeos y recorridos en 360 grados en una misma galería, para hacerte una idea antes de ir a verla.',
+      'Juntamos fotos, vídeos y recorridos en 360 grados en una galería, para que puedas ver cómo es la casa antes de ir.',
     parts: [
       {
         kind: 'context',
         label: 'El problema.',
-        text: 'La ficha de una vivienda tiene muchos datos y muchas fotos. Quien la visita quiere hacerse una idea rápida de cómo es la casa antes de ir a verla.',
+        text: 'La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.',
       },
       {
         kind: 'team',
         label: 'El proyecto.',
-        text: 'Entre todo el equipo renovamos la ficha entera. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.',
+        text: 'Renovamos la ficha entera entre todo el equipo. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.',
       },
       {
         kind: 'own',
         label: 'Mi parte.',
-        text: 'Me encargué de cómo se ve la casa:',
+        text: 'Me encargué de la parte donde se ve la casa:',
         list: [
           'La primera impresión: la cuadrícula de imágenes que aparece al entrar.',
           'La galería: un carrusel sincronizado, con uno grande y otro de miniaturas que se mueven a la vez. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.',
@@ -97,8 +97,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'own',
-        label: 'Un guía que te acompaña.',
-        text: 'Si la vivienda tiene avatar, puedes abrirlo en una ventana que aparece por el lado izquierdo y moverla a donde quieras. Así te cuenta cómo es la casa mientras sigues mirando.',
+        label: 'El avatar.',
+        text: 'Si la vivienda tiene avatar, puedes abrirlo en una ventana que sale por la izquierda y moverla a donde quieras, para que te cuente la casa mientras sigues mirando.',
       },
       {
         kind: 'own',
@@ -110,21 +110,21 @@ export const projects: Project[] = [
   },
   {
     slug: 'tienda',
-    title: 'Una tienda que cada marca puede componer',
+    title: 'Bloques de la marca dentro del listado de productos',
     topic: 'Tienda online con Angular y SAP Spartacus',
     topicTools: ['Angular'],
     summary:
-      'Un listado de productos que mezcla los resultados de búsqueda con contenido propio, sin que se note la costura.',
+      'La marca quería meter su propio contenido entre los resultados de búsqueda, y tenía que encajar con cualquier filtro.',
     parts: [
       {
         kind: 'context',
         label: 'El problema.',
-        text: 'Una gran marca de moda y perfumería quería que su listado de productos fuera algo más que una cuadrícula: poder intercalar sus propios bloques entre los resultados de búsqueda.',
+        text: 'Una gran marca de moda y perfumería no quería que su listado de productos fuera solo una cuadrícula. Quería poder meter sus propios bloques entre los resultados de búsqueda.',
       },
       {
         kind: 'challenge',
         label: 'El reto.',
-        text: 'Los resultados cambian con cada búsqueda y cada filtro, así que los bloques tenían que encajar siempre, de forma dinámica.',
+        text: 'Los resultados cambian con cada búsqueda y cada filtro, y los bloques tenían que encajar siempre.',
       },
       {
         kind: 'team',
@@ -139,7 +139,7 @@ export const projects: Project[] = [
       {
         kind: 'team',
         label: 'Después del lanzamiento.',
-        text: 'Ya en mantenimiento, refactorizamos código para dejar más simple lo que se podía haber hecho mejor.',
+        text: 'Ya en mantenimiento, refactorizamos código para simplificar cosas que se podían haber hecho mejor.',
       },
     ],
     technologies: 'Tecnologías: Angular y SAP Spartacus.',

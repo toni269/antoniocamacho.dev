@@ -20,8 +20,8 @@ it('writes the owner name, each narrative headline and its invitation', () => {
   expect(cards.map((card) => card.heading)).toEqual([
     'desarrollador frontend',
     'Cambiar todos los mapas en un mes',
-    'Visitar una casa sin salir de la tuya',
-    'Una tienda que cada marca puede componer',
+    'Las fotos y los vídeos de cada vivienda',
+    'Bloques de la marca dentro del listado de productos',
   ]);
   expect(cards.every((card) => card.invitation)).toBe(true);
   expect(cards.map((card) => card.invitation)).toEqual(

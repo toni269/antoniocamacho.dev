@@ -34,13 +34,13 @@ name. Voice samples are never committed. Nothing is published without the owner'
 
 **Independent test**: the owner and the friend who raised the problem find no artificial sentence.
 
-- [ ] T005 [US1] Draft the home texts with the `humanizador` skill and the owner's voice samples, show them before and after and get approval; ask for the samples again if they are gone (FR-002, FR-003, FR-005, FR-006, FR-007, US1.1-US1.3)
-- [ ] T006 [US1] Draft the three project pages the same way, adding the confirmed migration facts and keeping the owner's and the backend developer's work apart; get approval (FR-004, FR-007, US1.2)
-- [ ] T007 [US1] Draft search titles, descriptions, invitations, navigation, not-found and photo texts the same way and get approval (`data-model.md` `Page.title`, `Page.description`, `Page.invitation`; FR-001, FR-007)
-- [ ] T008 [US1] Check the approved keywords of spec 004 against the new texts and ask the owner to keep or drop each unsupported one (FR-016)
-- [ ] T009 [US1] Write the approved texts in `contenido.md`; in `tests/integration/content.test.ts` let "mentions no costs" accept only «Había que reducir el coste de los mapas» and update the margin note count if it changes; see the tests fail (FR-004, FR-007)
-- [ ] T010 [US1] Copy the texts into `src/content/home.ts`, `projects.ts`, `ui.ts`, `portraits.ts`, `profile.ts` and `keywords.ts` (`data-model.md` `KeywordSet.terms`; FR-001, FR-016)
-- [ ] T011 [US1] Update expected texts in `tests/unit/structured-data.test.ts`, `tests/integration/share-images.test.ts` and `tests/e2e/`, run `npm run images:share` and `npm run quality:full` (FR-001, US1.2)
+- [X] T005 [US1] Draft the home texts with the `humanizador` skill and the owner's voice samples, show them before and after and get approval; ask for the samples again if they are gone (FR-002, FR-003, FR-005, FR-006, FR-007, US1.1-US1.3)
+- [X] T006 [US1] Draft the three project pages the same way, adding the confirmed migration facts and keeping the owner's and the backend developer's work apart; get approval (FR-004, FR-007, US1.2)
+- [X] T007 [US1] Draft search titles, descriptions, invitations, navigation, not-found and photo texts the same way and get approval (`data-model.md` `Page.title`, `Page.description`, `Page.invitation`; FR-001, FR-007)
+- [X] T008 [US1] Check the approved keywords of spec 004 against the new texts and ask the owner to keep or drop each unsupported one (FR-016)
+- [X] T009 [US1] Write the approved texts in `contenido.md`; in `tests/integration/content.test.ts` let "mentions no costs" accept only «Había que reducir el coste de los mapas» and update the margin note count if it changes; see the tests fail (FR-004, FR-007)
+- [X] T010 [US1] Copy the texts into `src/content/home.ts`, `projects.ts`, `ui.ts`, `portraits.ts`, `profile.ts` and `keywords.ts` (`data-model.md` `KeywordSet.terms`; FR-001, FR-016)
+- [X] T011 [US1] Update expected texts in `tests/unit/structured-data.test.ts`, `tests/integration/share-images.test.ts` and `tests/e2e/`, run `npm run images:share` and `npm run quality:full` (FR-001, US1.2)
 - [ ] T012 [US1] Ask the owner to have the friend who raised the problem read the local preview of the home page and one project, and fix what gets flagged, with approval (SC-003)
 
 ## Phase 4: User Story 2 - The whole site in English (P2)
