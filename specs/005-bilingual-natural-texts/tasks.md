@@ -86,7 +86,7 @@ name. Voice samples are never committed. Nothing is published without the owner'
 
 ## Phase 6: Polish
 
-- [ ] T040 Update `README.md`, `docs/development.md` and `docs/testing.md` with the two languages, the redirects and how to add a text, and table in `docs/testing.md` each FR and SC with its test and commit
+- [X] T040 Update `README.md`, `docs/development.md` and `docs/testing.md` with the two languages, the redirects and how to add a text, and table in `docs/testing.md` each FR and SC with its test and commit
 - [ ] T041 Run `npm run quality:full`, check 320 px and keyboard use, and open one pull request to `develop` when the owner asks
 - [ ] T042 (Owner) Follow the manual steps of `specs/005-bilingual-natural-texts/quickstart.md`
 

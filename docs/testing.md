@@ -410,3 +410,18 @@ User story 3 (T031-T039): the new unit tests (5) and, on desktop, the new browse
 failed before the change. Afterwards, 70 unit tests and 412 browser tests passed. No share
 text changed, so the eight images did not need redrawing again. Lighthouse on the eight pages:
 100 in performance, accessibility and SEO, 96 in best practices.
+
+| Requirement    | Test or evidence                                                 | Commit               |
+| -------------- | ---------------------------------------------------------------- | -------------------- |
+| FR-001, FR-002 | owner review of every text                                       | `d59143f`, `2626dc3` |
+| FR-003–FR-006  | `content.test.ts` (costs, sections), owner review                | `d59143f`, `7face28` |
+| FR-007, SC-002 | approved records; `content.test.ts`                              | `d59143f`, `0fd33bd` |
+| FR-008, SC-001 | `content.test.ts`, `languages.spec.ts`                           | `0fd33bd`            |
+| FR-009, FR-015 | `languages.spec.ts` (switch, no redirect by language); SC-004    | `0fd33bd`            |
+| FR-010         | `languages.spec.ts`, `accessibility.spec.ts`                     | `0fd33bd`            |
+| FR-011, FR-012 | `page-meta`, `structured-data`, `discovery` tests; SC-005        | `0fd33bd`, `9b76c04` |
+| FR-013         | `sitemap.test.ts`                                                | `9b76c04`            |
+| FR-014         | `routes.test.ts`, `languages.spec.ts` (redirects)                | `0fd33bd`, `9b76c04` |
+| FR-016, FR-017 | `keywords.test.ts`; owner approval                               | `49f0648`, `0fd33bd` |
+| FR-018, SC-006 | `accessibility.spec.ts`; Lighthouse                              | `9b76c04`            |
+| SC-003         | pending: the friend who raised it reads the home and one project | (owner)              |

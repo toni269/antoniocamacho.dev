@@ -1,10 +1,11 @@
 # Development and architecture
 
-The application is a single static Astro package. `src/pages/index.astro`,
-`src/pages/proyectos/[slug].astro` and `src/pages/404.astro` compose `BaseLayout.astro` with
-the texts in `src/content/`. `src/lib/structured-data.ts` builds one graph per
-page (a profile on the home page, a work with breadcrumbs on a project page), validates HTTPS
-URLs and escapes less-than characters before embedding JSON-LD.
+The application is a single static Astro package. The pages in `src/pages/` (English at the
+root, Spanish under `es/`) only name a language; the markup is in `src/components/pages/`,
+inside `BaseLayout.astro`, with the texts of `src/content/<language>/`. `src/lib/routes.ts` is
+the one table of page addresses. `src/lib/structured-data.ts` builds one graph per page (a
+profile on a home page, a work with breadcrumbs on a project page), validates HTTPS URLs and
+escapes less-than characters before embedding JSON-LD.
 The pages ship no client script and request nothing from other sites.
 
 ## Configuration and dependencies
@@ -18,7 +19,7 @@ The pages ship no client script and request nothing from other sites.
 | `prettier.config.mjs`, `.prettierignore`        | Prettier with Astro parser, separate write/check; preserve upstream Spec Kit and reviewer-owned checklist files              |
 | `cspell.config.json`, project dictionary        | CSpell across owned readable source/docs/specs; reviewed technical terms and generated exclusions                            |
 | `vitest.config.ts`                              | Vitest Node unit/integration suites and matching V8 coverage; no implicit builds or browsers                                 |
-| `playwright.config.ts`                          | Playwright Chromium built-site acceptance at approved viewports, auto-started strict-port preview                            |
+| `playwright.config.ts`                          | Playwright Chromium built-site acceptance at approved viewports, served by `wrangler dev` on port 4321                       |
 | `commitlint.config.mjs`                         | Commitlint conventional messages; direct CLI works independently of hooks                                                    |
 | `lefthook.yml`                                  | Lefthook stage orchestration; project-owned Node scripts handle Git policy without extra branch packages                     |
 | `.gitignore`                                    | Dependencies, artifacts, environments, reports and machine-local overrides excluded                                          |
@@ -114,23 +115,35 @@ The shared `scripts/git-utils.mjs` runs argument arrays and preserves error caus
 
 ## Content and pages
 
-- **Texts**: `contenido.md` is the source. `src/content/home.ts`, `projects.ts` and `ui.ts`
-  copy it line by line, and `tests/integration/content.test.ts` fails if either side changes
-  alone. Edit both together. Bracketed lines are notes and are never published.
+- **Texts**: `content.en.md` (English) and `contenido.md` (Spanish) are the approved records.
+  `src/content/en/` and `src/content/es/` copy them line by line, with the types of
+  `src/content/types.ts`, and `tests/integration/content.test.ts` fails if either side changes
+  alone or the two languages lose the same sections. Bracketed lines are notes and are never
+  published.
+- **Adding or changing a text**: get the owner's approval in both languages, edit the record and
+  its module together, run `npm test`, and run `npm run images:share` if a headline or
+  invitation changed. A difference in content between the languages is listed in the
+  clarifications of spec 005.
+- **Words in the other language**: list them in `ui.foreign` of that language; `Prose.astro`
+  marks them with their language.
 - **Contact**: `siteIdentity.email` in `src/content/site.ts` is empty; the "Correo" link appears
-  once it is filled in and `contenido.md` carries the address on its "Correo" line.
-- **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`.
+  once it is filled in and both records carry the address on their email line.
+- **Addresses**: `build.format: 'file'` with `trailingSlash: 'never'`. `public/_redirects` sends
+  the old `/proyectos/*` pages and share images to the Spanish ones; only the host and
+  `wrangler dev` apply it, not `npm run preview`. No redirect depends on the browser language.
+- **Not found**: each language has its own `404.html`; the host serves the nearest one.
 - **Discovery**: `src/lib/page-meta.ts` gives each page its title, description, canonical and
-  share image address; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the site.
-- **Share images**: `npm run images:share` draws `public/og/` from the narrative headlines and
+  share image address and alternates; `src/pages/sitemap.xml.ts` and `public/robots.txt` list the
+  site.
+- **Share images**: `npm run images:share` draws `public/og/en/` and `public/og/es/` from the narrative headlines and
   the invitation texts, not the search titles, and writes `manifest.json`. Run it and commit the
   result after changing either or the colors; a test fails if the images' texts fall behind (it
   does not notice color changes).
-- **Search and sharing texts**: each entry of `pages` in `src/content/ui.ts` has a title (60
+- **Search and sharing texts**: each entry of `pages` in each language's `ui.ts` has a title (60
   characters at most), a search description (155 at most) and an invitation, used as the sharing
   description and drawn in the share image. The limits are a project rule; Google truncates by
   width.
-- **Keywords**: `src/content/keywords.ts` lists the approved terms of each page, and
+- **Keywords**: each language's `keywords.ts` lists the approved terms of each page, and
   `tests/integration/keywords.test.ts` fails if a page stops saying one. Drop or add a term only
   with the owner's approval.
 - **Profile**: `src/content/profile.ts` holds the job, place, university and topics published in
