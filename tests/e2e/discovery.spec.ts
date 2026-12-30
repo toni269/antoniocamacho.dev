@@ -72,3 +72,23 @@ test('gives no alternates for a page that is not indexed', async ({ page }) => {
   await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
+
+test('shows its own tab icon on every page', async ({ page, request }) => {
+  for (const path of ['/', '/es/proyectos/mapas', '/no-such-page']) {
+    await page.goto(path);
+    await expect(
+      page.locator('link[rel="icon"][href="/favicon.svg"]'),
+    ).toHaveAttribute('type', 'image/svg+xml');
+    await expect(
+      page.locator('link[rel="icon"][href="/favicon.ico"]'),
+    ).toHaveCount(1);
+  }
+  for (const [file, type] of [
+    ['/favicon.svg', /svg/],
+    ['/favicon.ico', /icon/],
+  ] as const) {
+    const response = await request.get(file);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toMatch(type);
+  }
+});
