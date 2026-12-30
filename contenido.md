@@ -51,8 +51,8 @@ GitHub: https://github.com/toni269
 Páginas de proyecto
 Página 1. Cambiar todos los mapas en un mes
 Migración de Mapbox a MapTiler
-El problema. El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que reducir el coste de los mapas.
-El reto. Pasar todo el frontend a MapTiler.
+El punto de partida. El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien.
+El reto. Había que reducir el coste de los mapas, así que tocaba pasar todo el frontend a MapTiler.
 Lo que hicimos. Migramos los mapas, los marcadores y la búsqueda de direcciones a MapTiler. Un compañero de backend añadió además una caché de peticiones en el backend.
 Mi parte. Me encargué de todo el frontend y también del estudio y la documentación. Adapté el SDK para que fuera más fácil de usar y creé interfaces y clases para poder añadir mapas, popups, clusters o marcadores sin complicaciones. La búsqueda de direcciones (geocodificación) estaba repetida en varias partes de la web, así que la reuní en un único servicio. También optimicé la carga de recursos y el dibujado de los mapas, con carga diferida (lazy loading) para que cada uno se cargue solo cuando se va a mostrar.
 Lo más difícil. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.
@@ -61,7 +61,7 @@ Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.
 Plazo: Antes de agosto
 Página 2. Las fotos y los vídeos de cada vivienda
 Galería multimedia para un portal inmobiliario
-El problema. La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.
+El reto. La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.
 El proyecto. Renovamos la ficha entera entre todo el equipo. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.
 Mi parte. Me encargué de la parte donde se ve la casa:
 • La primera impresión: la cuadrícula de imágenes que aparece al entrar.
@@ -74,8 +74,7 @@ Antes de publicar. También revisé y mejoré el código de mis compañeros para
 Tecnologías: Laravel, Blade y Vue.
 Página 3. Bloques de la marca dentro del listado de productos
 Tienda online con Angular y SAP Spartacus
-El problema. Una gran marca de moda y perfumería no quería que su listado de productos fuera solo una cuadrícula. Quería poder meter sus propios bloques entre los resultados de búsqueda.
-El reto. Los resultados cambian con cada búsqueda y cada filtro, y los bloques tenían que encajar siempre.
+El reto. Una gran marca de moda y perfumería quería meter sus propios bloques entre los resultados de búsqueda, y tenían que encajar con cualquier búsqueda y filtro.
 Lo que hicimos. Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.
 Mi parte. Resolví ese listado de productos (PLP) y creé componentes que podían mostrar una imagen o un vídeo con su propio reproductor de vídeo. También trabajé en la ficha de producto (PDP), en las traducciones y en la incorporación de un método de pago para Brasil.
 Después del lanzamiento. Ya en mantenimiento, refactorizamos código para simplificar cosas que se podían haber hecho mejor.

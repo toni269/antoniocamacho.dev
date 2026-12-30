@@ -40,6 +40,8 @@ language metadata and canonical addresses adjusted so that everything is search 
   frontend.
 - Q: May the site explain how the maps cache works? → A: No. It may only say that a request
   cache was added in the backend.
+- Q: May a project page lose a section that repeats its opening? → A: Yes. Each page tells its
+  problem once, at the top.
 
 ## User Scenarios & Testing _(mandatory)_
 

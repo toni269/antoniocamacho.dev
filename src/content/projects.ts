@@ -34,13 +34,13 @@ export const projects: Project[] = [
     parts: [
       {
         kind: 'context',
-        label: 'El problema.',
-        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que reducir el coste de los mapas.',
+        label: 'El punto de partida.',
+        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien.',
       },
       {
         kind: 'challenge',
         label: 'El reto.',
-        text: 'Pasar todo el frontend a MapTiler.',
+        text: 'Había que reducir el coste de los mapas, así que tocaba pasar todo el frontend a MapTiler.',
       },
       {
         kind: 'team',
@@ -74,8 +74,8 @@ export const projects: Project[] = [
       'Juntamos fotos, vídeos y recorridos en 360 grados en una galería, para que puedas ver cómo es la casa antes de ir.',
     parts: [
       {
-        kind: 'context',
-        label: 'El problema.',
+        kind: 'challenge',
+        label: 'El reto.',
         text: 'La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.',
       },
       {
@@ -117,14 +117,9 @@ export const projects: Project[] = [
       'La marca quería meter su propio contenido entre los resultados de búsqueda, y tenía que encajar con cualquier filtro.',
     parts: [
       {
-        kind: 'context',
-        label: 'El problema.',
-        text: 'Una gran marca de moda y perfumería no quería que su listado de productos fuera solo una cuadrícula. Quería poder meter sus propios bloques entre los resultados de búsqueda.',
-      },
-      {
         kind: 'challenge',
         label: 'El reto.',
-        text: 'Los resultados cambian con cada búsqueda y cada filtro, y los bloques tenían que encajar siempre.',
+        text: 'Una gran marca de moda y perfumería quería meter sus propios bloques entre los resultados de búsqueda, y tenían que encajar con cualquier búsqueda y filtro.',
       },
       {
         kind: 'team',
