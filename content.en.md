@@ -74,3 +74,36 @@ My part. I looked after the part where you see the house:
 The avatar. If the home has an avatar, you can open it in a window that comes in from the left and move it wherever you like, so it tells you about the house while you carry on looking.
 Before release. I also reviewed and improved my colleagues' code for the deployment.
 Technologies: Laravel, Blade and Vue.
+Page 3. Brand blocks inside the product listing
+Online shop with Angular and SAP Spartacus
+The challenge. A large fashion and perfume brand wanted to put its own blocks between the search results, and they had to fit with any search and filter.
+What we did. The whole team built the shop's interface, got it ready for several languages (internationalisation) and added the videos with an eye on performance. Once it was stable, we carried on with maintenance.
+My part. I solved that product listing page (PLP) and created components that could show an image or a video with its own video player. I also worked on the product detail page (PDP), the translations and adding a payment method for Brazil.
+After launch. Once we were in maintenance, we refactored code to simplify things that could have been done better.
+Technologies: Angular and SAP Spartacus.
+Titles and descriptions
+Home
+Antonio Camacho Mira | Vue and Angular frontend developer
+Frontend developer in Elche (Alicante), working remotely. Computer engineering degree. Vue, Angular, TypeScript, Laravel and web accessibility.
+I like understanding how things work under the hood. Here's my story and three projects.
+Maps
+Mapbox to MapTiler migration | Antonio Camacho Mira
+How we moved a property portal's maps from Mapbox to MapTiler in a month, with geocoding, lazy loading and request caching in the backend.
+We had to cut what the maps were costing, and we switched provider in a month.
+Gallery
+Property multimedia gallery | Antonio Camacho Mira
+Multimedia gallery for a property portal in Vue and Laravel Blade: synchronised carousel, YouTube, Vimeo, 360-degree tours and an AI avatar.
+Photos, videos and 360-degree tours to see what a house is like before you go.
+Shop
+Angular online shop | Antonio Camacho Mira
+Online shop built with Angular and SAP Spartacus: product listing page (PLP) with custom content, product detail page, languages and payment for Brazil.
+How we added customisable content to a brand's product listing.
+Small texts
+Back to home
+Go to contact
+Skip to content
+Page not found
+This page doesn't exist. Check the address or go back to the home page.
+Back to home
+Photo description
+Antonio, who has a long beard, pointing at a mug held in one hand and looking amused.

@@ -394,3 +394,9 @@ page. Afterwards 49 tests, the build and 200 browser tests passed.
 
 User story 2 (T013, T014): the owner approved the English keywords. The British spelling
 test failed before the `en-GB` override and passed after it.
+
+User story 2 (T015): the owner approved the English texts page by page; they are in
+`content.en.md`.
+
+Routes (T016, T022): the three route tests failed against an empty module and pass with the
+route table.
