@@ -46,6 +46,7 @@ function published(): string[] {
   ]);
   const projectPages = projects.flatMap((p) => [
     p.title,
+    p.topic,
     ...p.parts.flatMap((part) => [
       `${part.label} ${part.text}`,
       ...(part.list ?? []).map((item) => `• ${item}`),
@@ -59,7 +60,7 @@ function published(): string[] {
       (l) => `${l.label}: ${l.href.replace('mailto:', '')}`,
     ),
     ...projectPages,
-    ...pages.flatMap((page) => [page.title, page.description]),
+    ...pages.flatMap((page) => [page.title, page.description, page.invitation]),
     ui.backHome,
     ui.goContact,
     ui.skipToContent,

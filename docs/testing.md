@@ -357,3 +357,25 @@ home page from a layout shift of 0.227 when the web font replaced the runner's s
 It did not show locally, where both fonts wrap alike. The font is now preloaded with
 `font-display: optional`; tests for the preload and for late redrawing failed on the old
 behavior and passed with the fix.
+
+## SEO and keywords (feature 004)
+
+Start (T001): `npm ci` and `quality:full` passed on `feat/seo-keywords`, 41 tests and 164
+browser tests.
+
+User story 1 (T003–T011): before implementation the invitation assertions failed
+(`expected undefined to be truthy`) and 16 topic-line browser cases failed. Afterwards 42 tests
+and 180 browser tests passed. The four share images match the approved layout. Browser tests ran
+on port 4461 because a development server held 4321.
+
+User story 2 (T012–T014): the keyword test failed on all four pages (12 missing terms) before
+the prose changes; afterwards 46 tests, 180 browser tests and the spelling check passed.
+
+User story 3 (T015–T018): the new graph tests failed (3 unit and integration tests, 16 browser
+cases) before implementation; afterwards 48 tests and 200 browser tests passed, with type and
+lint checks clean.
+
+Final (T020): `npm run quality` (48 tests) and the build passed, with 200 browser tests.
+`npm run audit:lighthouse` passed on the four pages: performance 100, accessibility 100, best
+practices 96, SEO 100. A second `npm run images:share` changed nothing. The home and maps pages
+were looked at in 320 px screenshots. Not done: the owner's checks (T021).

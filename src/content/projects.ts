@@ -10,6 +10,10 @@ export interface ProjectPart {
 export interface Project {
   slug: 'mapas' | 'galeria' | 'tienda';
   title: string;
+  /** The technical subject, shown under the headline. */
+  topic: string;
+  /** Tools the topic names, listed on their own in the structured data. */
+  topicTools?: string[];
   summary: string;
   parts: ProjectPart[];
   technologies: string;
@@ -20,13 +24,15 @@ export const projects: Project[] = [
   {
     slug: 'mapas',
     title: 'Cambiar todos los mapas en un mes',
+    topic: 'Migración de Mapbox a MapTiler',
+    topicTools: ['Mapbox', 'MapTiler'],
     summary:
       'Funcionaban bien, pero había que cambiar de proveedor en todo el frontend, y había que hacerlo antes de agosto.',
     parts: [
       {
         kind: 'context',
         label: 'El problema.',
-        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, agrupar puntos cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que cambiar de proveedor.',
+        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que cambiar de proveedor.',
       },
       {
         kind: 'context',
@@ -36,12 +42,12 @@ export const projects: Project[] = [
       {
         kind: 'team',
         label: 'Lo que hicimos.',
-        text: 'Migramos la visualización de los mapas, los marcadores y la búsqueda de direcciones. No nos quedamos en cambiar una herramienta por otra: también añadimos una forma de interceptar las peticiones y guardarlas en caché en el backend, para no repetir la misma consulta dos veces.',
+        text: 'Migramos la visualización de los mapas, los marcadores y la búsqueda de direcciones. No nos quedamos en cambiar una herramienta por otra: también añadimos una caché de peticiones en el backend, que las intercepta para no repetir la misma consulta dos veces.',
       },
       {
         kind: 'own',
         label: 'Mi parte.',
-        text: 'La búsqueda de direcciones estaba repetida en varias partes de la web. La reuní en un único servicio, tanto para pasar de una dirección a un punto del mapa como al revés. También hice que cada mapa se cargue solo cuando se va a mostrar.',
+        text: 'La búsqueda de direcciones (geocodificación) estaba repetida en varias partes de la web. La reuní en un único servicio, tanto para pasar de una dirección a un punto del mapa como al revés. También hice que cada mapa use carga diferida (lazy loading): solo se carga cuando se va a mostrar.',
       },
       {
         kind: 'context',
@@ -60,6 +66,7 @@ export const projects: Project[] = [
   {
     slug: 'galeria',
     title: 'Visitar una casa sin salir de la tuya',
+    topic: 'Galería multimedia para un portal inmobiliario',
     summary:
       'Fotos, vídeos y recorridos en 360 grados en una misma galería, para hacerte una idea antes de ir a verla.',
     parts: [
@@ -79,7 +86,7 @@ export const projects: Project[] = [
         text: 'Me encargué de cómo se ve la casa:',
         list: [
           'La primera impresión: la cuadrícula de imágenes que aparece al entrar.',
-          'La galería: un carrusel grande y otro de miniaturas que se mueven a la vez. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.',
+          'La galería: un carrusel sincronizado, con uno grande y otro de miniaturas que se mueven a la vez. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.',
           'La vista en rejilla: para ver todas las imágenes de un vistazo y elegir.',
           'Compartir la casa: una ventana para enviar los datos por correo o por WhatsApp.',
           'El formulario de la propiedad.',
@@ -101,6 +108,8 @@ export const projects: Project[] = [
   {
     slug: 'tienda',
     title: 'Una tienda que cada marca puede componer',
+    topic: 'Tienda online con Angular y SAP Spartacus',
+    topicTools: ['Angular'],
     summary:
       'Un listado de productos que mezcla los resultados de búsqueda con contenido propio, sin que se note la costura.',
     parts: [
@@ -117,12 +126,12 @@ export const projects: Project[] = [
       {
         kind: 'team',
         label: 'Lo que hicimos.',
-        text: 'Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.',
+        text: 'Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.',
       },
       {
         kind: 'own',
         label: 'Mi parte.',
-        text: 'Resolví ese listado y creé componentes que podían mostrar una imagen o un vídeo con su propio reproductor. También trabajé en la ficha de producto, en las traducciones y en la incorporación de un método de pago para Brasil.',
+        text: 'Resolví ese listado de productos (PLP) y creé componentes que podían mostrar una imagen o un vídeo con su propio reproductor de vídeo. También trabajé en la ficha de producto (PDP), en las traducciones y en la incorporación de un método de pago para Brasil.',
       },
       {
         kind: 'team',

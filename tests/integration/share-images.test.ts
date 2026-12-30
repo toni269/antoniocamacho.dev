@@ -1,13 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { shareCards } from '../../scripts/generate-share-images.mjs';
+import { profile } from '../../src/content/profile';
+import { projects } from '../../src/content/projects';
 import { siteIdentity } from '../../src/content/site';
 import { pages } from '../../src/content/ui';
 import { pageMeta } from '../../src/lib/page-meta';
 
-const cards = shareCards(pages, siteIdentity.ownerName);
+const headings = {
+  '/': profile.jobTitle.toLowerCase(),
+  ...Object.fromEntries(projects.map((p) => [`/proyectos/${p.slug}`, p.title])),
+};
+const cards = shareCards(pages, siteIdentity.ownerName, headings);
 
-it('writes the owner name and each page title, and nothing else', () => {
+it('writes the owner name, each narrative headline and its invitation', () => {
   expect(cards.map((card) => card.name)).toEqual(
     Array(4).fill('Antonio Camacho Mira'),
   );
@@ -17,6 +23,10 @@ it('writes the owner name and each page title, and nothing else', () => {
     'Visitar una casa sin salir de la tuya',
     'Una tienda que cada marca puede componer',
   ]);
+  expect(cards.every((card) => card.invitation)).toBe(true);
+  expect(cards.map((card) => card.invitation)).toEqual(
+    pages.map((page) => page.invitation),
+  );
 });
 
 it('has committed images that match the current texts', () => {

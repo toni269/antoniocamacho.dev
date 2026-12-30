@@ -17,7 +17,7 @@ interface Props {
 
 const { path, title } = Astro.props;
 const meta = path ? pageMeta(path) : undefined;
-const graph = serializeStructuredData(buildStructuredData(siteIdentity));
+const graph = serializeStructuredData(buildStructuredData(siteIdentity, path));
 ---
 
 <!doctype html>
@@ -40,7 +40,7 @@ const graph = serializeStructuredData(buildStructuredData(siteIdentity));
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:title" content={meta.title} />
-        <meta property="og:description" content={meta.description} />
+        <meta property="og:description" content={meta.invitation} />
         <meta property="og:url" content={meta.canonical} />
         <meta property="og:image" content={meta.image} />
         <meta property="og:image:width" content="1200" />
