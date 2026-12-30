@@ -1,0 +1,87 @@
+---
+/**
+ * The header of every page: the name (to the home of the language), the section links and the
+ * other language.
+ *
+ * There is one <nav> with one list. With room the styles show it inline; otherwise it is a
+ * popover under the header, opened by the menu button, and the browser handles Escape, touching
+ * outside, focus return and the expanded state. The script adds only what HTML cannot: closing
+ * on a chosen link, on focus leaving for hidden content and on growing wide. Without it the
+ * panel stays open after a link; without popover support the links are simply shown.
+ */
+import { content } from '../content';
+import { siteIdentity } from '../content/site';
+import { languages } from '../lib/page-meta';
+import { otherLocale, pathOf, type Locale, type PageId } from '../lib/routes';
+
+interface Props {
+  locale: Locale;
+  /** The current page; absent on the not-found pages. */
+  id?: PageId;
+}
+
+const { locale, id } = Astro.props;
+const { ui } = content[locale];
+const other = otherLocale(locale);
+const home = pathOf('home', locale);
+const sections = ['projects', 'own', 'work', 'story', 'contact'] as const;
+---
+
+<header>
+  <a class="name" href={home}>
+    {siteIdentity.ownerName}
+  </a>
+  <button
+    type="button"
+    class="menu-button"
+    popovertarget="menu"
+    aria-label={ui.menu}
+  >
+    <svg class="bars" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <path d="M3 7h22M3 14h22M3 21h22"></path>
+    </svg>
+    <svg class="cross" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <path d="M6 6l16 16M22 6L6 22"></path>
+    </svg>
+  </button>
+  <nav id="menu" popover>
+    <ul>
+      {sections.map((section) => (
+        <li>
+          <a href={id === 'home' ? `#${section}` : `${home}#${section}`}>
+            {ui.nav[section]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <a
+    class="language"
+    href={pathOf(id ?? 'home', other)}
+    lang={languages[other].html}
+    hreflang={other}
+  >
+    {languages[other].name}
+  </a>
+</header>
+
+<script>
+  const menu = document.getElementById('menu');
+  const button = document.querySelector<HTMLElement>('.menu-button');
+  if (menu && button && 'popover' in menu) {
+    document.documentElement.classList.add('js');
+    const close = () => {
+      if (menu.matches(':popover-open')) menu.hidePopover();
+    };
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) close();
+    });
+    document.addEventListener('focusin', (event) => {
+      const target = event.target as Node;
+      if (!menu.contains(target) && target !== button) close();
+    });
+    addEventListener('resize', () => {
+      if (getComputedStyle(button).display === 'none') close();
+    });
+  }
+</script>

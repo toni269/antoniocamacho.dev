@@ -1,0 +1,67 @@
+---
+// The maps problem in small: four pages, each with its own code or sharing one address service.
+import { content } from '../../content';
+import type { Locale } from '../../lib/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { maps } = content[Astro.props.locale].demos;
+---
+
+<div class="demo" data-demo="maps">
+  <div class="choices" role="group" aria-label={maps.label}>
+    <button type="button" data-show="before" aria-pressed="true">
+      {maps.before}
+    </button>
+    <button type="button" data-show="after" aria-pressed="false">
+      {maps.after}
+    </button>
+  </div>
+  <div class="map">
+    <ul>
+      {maps.pages.map((page) => (
+        <li>{page}</li>
+      ))}
+    </ul>
+    <ul>
+      {maps.pages.map(() => (
+        <li class="own">{maps.ownCode}</li>
+      ))}
+      <li class="shared" hidden>
+        {maps.service}
+      </li>
+    </ul>
+  </div>
+  {/* The hidden copies hold the room of the longer sentence, so nothing below moves. */}
+  <div class="stack">
+    <p
+      aria-live="polite"
+      data-before={maps.beforeNote}
+      data-after={maps.afterNote}
+    >
+      {maps.beforeNote}
+    </p>
+    <span aria-hidden="true">{maps.beforeNote}</span>
+    <span aria-hidden="true">{maps.afterNote}</span>
+  </div>
+</div>
+
+<script>
+  const demo = document.querySelector('[data-demo="maps"]');
+  const buttons = [
+    ...(demo?.querySelectorAll<HTMLElement>('[data-show]') ?? []),
+  ];
+  const note = demo?.querySelector<HTMLElement>('[aria-live]');
+  for (const button of buttons)
+    button.addEventListener('click', () => {
+      const after = button.dataset.show === 'after';
+      for (const other of buttons)
+        other.setAttribute('aria-pressed', String(other === button));
+      for (const own of demo!.querySelectorAll<HTMLElement>('.own'))
+        own.hidden = after;
+      demo!.querySelector<HTMLElement>('.shared')!.hidden = !after;
+      note!.textContent = note!.dataset[after ? 'after' : 'before']!;
+    });
+</script>

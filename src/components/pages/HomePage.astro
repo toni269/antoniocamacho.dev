@@ -1,9 +1,13 @@
 ---
-// Home: the six sections of the approved texts, in order.
-import { content, technologyList } from '../../content';
+// Home: the sections of the approved texts, in order. Each is a heading and its blocks; the
+// three solved problems come from the projects, which also head their own pages.
+import { content, technologyLine } from '../../content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { pathOf, type Locale } from '../../lib/routes';
 import ContactLinks from '../ContactLinks.astro';
+import GalleryDemo from '../demos/GalleryDemo.astro';
+import MapsDemo from '../demos/MapsDemo.astro';
+import ShopDemo from '../demos/ShopDemo.astro';
 import Portrait from '../Portrait.astro';
 import Prose from '../Prose.astro';
 
@@ -12,85 +16,145 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { homeSections, projects } = content[locale];
-
-// The cover's four lines, each with its own size.
-const coverStyles = ['role', 'topic', 'lead', 'now'];
+const { demos, homeSections, projects } = content[locale];
+const demoOf = { maps: MapsDemo, gallery: GalleryDemo, shop: ShopDemo };
+/** The part of a sentence up to its first `mark`, to be set in bold. */
+const lead = (text: string, mark: RegExp) => {
+  const end = text.search(mark) + 1;
+  return [text.slice(0, end), text.slice(end)] as const;
+};
 ---
 
 <BaseLayout locale={locale} id="home">
   {homeSections.map((section) => {
-    const Heading = section.id === 'cover' ? 'h1' : 'h2';
-    return (
-      <section id={section.id}>
-        <Heading>{section.heading}</Heading>
-        {section.id === 'projects' &&
-          projects.map((project) => (
-            <article>
+    const blocks = section.blocks.map((block) => {
+      switch (block.type) {
+        case 'paragraph':
+          return (
+            <p>
+              <Prose text={block.text} locale={locale} />
+            </p>
+          );
+        case 'shortcuts':
+          return (
+            <p>
+              {block.parts.map((part) =>
+                part.href ? <a href={part.href}>{part.text}</a> : part.text,
+              )}
+            </p>
+          );
+        case 'subsection':
+          return (
+            <div class="row">
+              <h3 class="side">{block.heading}</h3>
+              {block.paragraphs.map((text) => (
+                <p class="main">
+                  <Prose text={text} locale={locale} />
+                </p>
+              ))}
+            </div>
+          );
+        case 'list':
+          return (
+            <ul class="main">
+              {block.items.map((item) => {
+                // The canvas sets each item's subject in bold.
+                const [subject, rest] = lead(item, /[:,]|\.(?=\s)/);
+                return (
+                  <li>
+                    <strong>{subject}</strong>
+                    <Prose text={rest} locale={locale} />
+                  </li>
+                );
+              })}
+            </ul>
+          );
+        case 'own-project':
+          return (
+            <article class="side">
               <h3>
-                <a href={pathOf(project.id, locale)}>{project.title}</a>
+                <a href={block.href}>{block.title}</a>
               </h3>
               <p>
-                <Prose text={project.summary} locale={locale} />
-              </p>
-              <p class="tech">{technologyList(project)}</p>
-            </article>
-          ))}
-        {section.blocks.map((block, index) => {
-          if (block.type === 'paragraph')
-            return (
-              <p
-                class={section.id === 'cover' ? coverStyles[index] : undefined}
-              >
                 <Prose text={block.text} locale={locale} />
               </p>
-            );
-          if (block.type === 'shortcuts')
-            return (
-              <p class="index">
-                {block.parts.map((part) =>
-                  part.href ? <a href={part.href}>{part.text}</a> : part.text,
-                )}
-              </p>
-            );
-          if (block.type === 'subsection') {
-            const content = (
-              <>
-                <h3>{block.heading}</h3>
-                {block.paragraphs.map((text) => (
-                  <p>
-                    <Prose text={text} locale={locale} />
-                  </p>
-                ))}
-              </>
-            );
-            if (!block.note) return content;
-            // The note repeats the text, so screen readers skip it.
-            return (
-              <div class="noted">
-                {content}
-                <p class="note" aria-hidden="true">
-                  {block.note.figure && <b>{block.note.figure}</b>}{' '}
-                  {block.note.text}
-                </p>
-              </div>
-            );
-          }
-          return (
-            <details>
-              <summary>{block.heading}</summary>
-              <ul>
-                {block.items.map((item) => (
-                  <li>
-                    <Prose text={item} locale={locale} />
-                  </li>
-                ))}
-              </ul>
-            </details>
+              <p class="tech">{block.technologies}</p>
+            </article>
           );
-        })}
+        case 'dates':
+          return (
+            <dl class="dates">
+              {block.entries.map(({ period, role }) => (
+                <>
+                  <dt>{period}</dt>
+                  <dd>
+                    <Prose text={role} locale={locale} />
+                  </dd>
+                </>
+              ))}
+            </dl>
+          );
+      }
+    });
+    if (section.id === 'cover')
+      return (
+        <section id="cover">
+          <div class="intro">
+            <h1>{section.heading}</h1>
+            {blocks}
+          </div>
+          <Portrait locale={locale} />
+        </section>
+      );
+    if (section.id === 'projects')
+      return (
+        <section id="projects">
+          <h2>{section.heading}</h2>
+          <p class="about">{demos.intro}</p>
+          {projects.map((project) => {
+            const Demo = demoOf[project.id];
+            const [did, rest] = lead(project.done, /:/);
+            return (
+              <article class="row">
+                <div class="side">
+                  <h3>
+                    <a href={pathOf(project.id, locale)}>{project.title}</a>
+                  </h3>
+                  <p>
+                    <Prose text={project.summary} locale={locale} />
+                  </p>
+                  <p>
+                    <strong>{did}</strong>
+                    <Prose text={rest} locale={locale} />
+                  </p>
+                  <p class="tech">{technologyLine(project)}</p>
+                </div>
+                <Demo locale={locale} />
+              </article>
+            );
+          })}
+        </section>
+      );
+    if (section.id === 'story')
+      return (
+        <section id="story" class="row">
+          <div class="side">
+            <h2>{section.heading}</h2>
+            {blocks[0]}
+          </div>
+          <div class="main">{blocks.slice(1)}</div>
+        </section>
+      );
+    return (
+      <section
+        id={section.id}
+        class={section.id === 'more' ? 'row' : undefined}
+      >
+        <h2 class={section.id === 'more' ? 'side' : undefined}>
+          {section.heading}
+        </h2>
+        {section.id === 'own' ? <div class="row">{blocks}</div> : blocks}
         {section.id === 'contact' && <ContactLinks locale={locale} />}
-        {section.id === 'cover' && <Portrait locale={locale} />}
       </section>
     );
   })}

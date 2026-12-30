@@ -10,8 +10,8 @@ import {
 
 /** How each language is declared in markup, sharing cards and structured data. */
 export const languages = {
-  en: { html: 'en-GB', openGraph: 'en_GB', schema: 'en-GB' },
-  es: { html: 'es', openGraph: 'es_ES', schema: 'es-ES' },
+  en: { name: 'English', html: 'en-GB', openGraph: 'en_GB', schema: 'en-GB' },
+  es: { name: 'Español', html: 'es', openGraph: 'es_ES', schema: 'es-ES' },
 } as const;
 
 /** The absolute address of a page. */

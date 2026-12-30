@@ -24,3 +24,18 @@ for (const scheme of ['light', 'dark'] as const)
         .analyze();
       expect(result.violations).toEqual([]);
     });
+
+for (const path of paths)
+  test(`${path} has one main heading and skips no level`, async ({ page }) => {
+    await page.goto(path);
+    const levels = await page
+      .locator('h1, h2, h3, h4, h5, h6')
+      .evaluateAll((headings) =>
+        headings.map((heading) => Number(heading.tagName[1])),
+      );
+    expect(levels.filter((level) => level === 1)).toHaveLength(1);
+    expect(levels[0]).toBe(1);
+    levels.slice(1).forEach((level, index) => {
+      expect(level - levels[index]!, levels.join()).toBeLessThanOrEqual(1);
+    });
+  });

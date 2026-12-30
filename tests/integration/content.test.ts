@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { content } from '../../src/content';
+import { content, technologyLine } from '../../src/content';
+import { shopWords } from '../../src/content/shop-words';
 import { contactLinks, siteIdentity } from '../../src/content/site';
-import type { Block } from '../../src/content/types';
+import type { Block, Demos } from '../../src/content/types';
 import {
   locales,
   pageIds,
   projectIds,
   type Locale,
+  type ProjectId,
 } from '../../src/lib/routes';
 
 /** The approved record of each language and the lines that only organize it. */
@@ -47,11 +49,7 @@ const records: Record<Locale, { file: string; labels: string[] }> = {
 /** Bracketed lines are notes to the implementer. */
 function expected(locale: Locale): string[] {
   const { file, labels } = records[locale];
-  // The email link is omitted until there is an address.
-  const skipped = new Set([
-    ...labels,
-    ...(siteIdentity.email ? [] : [content[locale].ui.email]),
-  ]);
+  const skipped = new Set(labels);
   return readFileSync(file, 'utf8')
     .split('\n')
     .filter((line) => line && !line.startsWith('[') && !skipped.has(line))
@@ -63,45 +61,147 @@ const blockLines = (block: Block): string[] => {
   if (block.type === 'subsection') return [block.heading, ...block.paragraphs];
   if (block.type === 'shortcuts')
     return [block.parts.map((part) => part.text).join('')];
-  return [block.heading, ...block.items.map((item) => `• ${item}`)];
+  if (block.type === 'own-project')
+    return [block.title, block.text, block.technologies];
+  if (block.type === 'dates')
+    return block.entries.map(({ period, role }) => `${period}: ${role}`);
+  return block.items.map((item) => `• ${item}`);
 };
+
+/** One demonstration's texts on the home page, in the record's order. */
+function demoLines({ maps, gallery, shop }: Demos, id: ProjectId): string[] {
+  if (id === 'maps')
+    return [
+      maps.label,
+      maps.before,
+      maps.after,
+      ...maps.pages,
+      maps.ownCode,
+      maps.service,
+      maps.beforeNote,
+      maps.afterNote,
+    ];
+  if (id === 'gallery')
+    return [
+      gallery.label,
+      gallery.previous,
+      gallery.next,
+      ...gallery.names,
+      ...gallery.kinds,
+    ];
+  return [
+    shop.label,
+    ...shop.filters,
+    ...shop.products,
+    shop.brand,
+    shop.count,
+  ];
+}
+
+/** The third language of the shop's demonstration, the same in both records. */
+function thirdLanguage(): string[] {
+  const words = shopWords['pt-BR'];
+  return [
+    words.name,
+    ...words.filters,
+    ...words.products,
+    words.brand,
+    words.play,
+    words.pause,
+    words.progress,
+  ];
+}
+
+/** What the demonstration adds on its own page. */
+function pageDemoLines({ gallery, shop }: Demos, id: ProjectId): string[] {
+  if (id === 'gallery')
+    return [
+      gallery.heading,
+      gallery.intro,
+      gallery.view,
+      ...gallery.views,
+      gallery.open,
+      gallery.note,
+    ];
+  if (id === 'shop')
+    return [
+      shop.heading,
+      shop.intro,
+      shop.filter,
+      ...shop.media,
+      shop.language,
+      shop.play,
+      shop.pause,
+      shop.progress,
+      shop.note,
+      ...thirdLanguage(),
+    ];
+  return [];
+}
 
 /** Rebuild the record's text, in its order, from everything the site publishes. */
 function published(locale: Locale): string[] {
-  const { homeSections, projects, pages, ui } = content[locale];
+  const { demos, homeSections, projects, pages, ui } = content[locale];
+  const { nav } = ui;
+  const header = [
+    siteIdentity.ownerName,
+    ...[nav.projects, nav.own, nav.work, nav.story, nav.contact],
+    ui.menu,
+  ];
   const home = homeSections.flatMap((section) => [
     section.heading,
     ...(section.id === 'projects'
-      ? projects.flatMap((p) => [p.title, p.summary])
+      ? [
+          demos.intro,
+          ...projects.flatMap((p) => [
+            p.title,
+            p.summary,
+            p.done,
+            technologyLine(p),
+            ...demoLines(demos, p.id),
+          ]),
+        ]
       : []),
     ...section.blocks.flatMap(blockLines),
   ]);
+  const [email, ...profiles] = contactLinks(siteIdentity, ui.email).map(
+    (l) => `${l.label}: ${l.href.replace('mailto:', '')}`,
+  );
   const projectPages = projects.flatMap((p) => [
     p.title,
     p.topic,
-    ...p.parts.flatMap((part) => [
-      `${part.label} ${part.text}`,
-      ...(part.list ?? []).map((item) => `• ${item}`),
-    ]),
+    p.intro,
+    ...(p.built
+      ? [
+          p.built.heading,
+          ...p.built.paragraphs,
+          p.built.diagram.label,
+          ...p.built.diagram.levels.flatMap((l) => [l.heading, ...l.boxes]),
+        ]
+      : []),
+    ...pageDemoLines(demos, p.id),
+    p.decisions.heading,
+    ...[...p.decisions.items, ...p.closing].map(
+      (d) => `${d.heading} ${d.text}`,
+    ),
     p.technologies,
-    ...(p.deadline ? [`${ui.deadline}: ${p.deadline}`] : []),
   ]);
   return [
+    ...header,
     ...home,
-    ...contactLinks(siteIdentity, ui.email).map(
-      (l) => `${l.label}: ${l.href.replace('mailto:', '')}`,
-    ),
+    email!,
+    ui.copyEmail,
+    ui.copied,
+    ...profiles,
     ...projectPages,
+    ui.nextProject,
     ...pageIds.flatMap((id) => {
       const page = pages[id];
       return [page.title, page.description, page.invitation];
     }),
-    ui.backHome,
-    ui.goContact,
     ui.skipToContent,
     ui.notFoundHeading,
     ui.notFoundMessage,
-    ui.backHome,
     ui.portraitAlt,
   ];
 }
@@ -116,8 +216,9 @@ function shape(locale: Locale) {
     ]),
     projects: projects.map((project) => [
       project.id,
-      Boolean(project.deadline),
-      project.parts.map((part) => [part.kind, part.list?.length ?? 0]),
+      project.built?.diagram.levels.map((level) => level.boxes.length),
+      project.decisions.items.length,
+      project.closing.length,
     ]),
   };
 }
@@ -127,10 +228,13 @@ const costs = {
   es: /\b(caros?|costes?|factura|ahorr\w*|pagar)\b|€/i,
   en: /\b(cost\w*|invoice|saving\w*|expensive|cheap\w*)\b|[€£$]/i,
 };
-/** The one mention the owner approved (spec 005), in each language. */
+/**
+ * The mention the owner approved (spec 005), in each language, and the shop's payment method,
+ * which is about paying and not about what anything costs.
+ */
 const approved = {
-  es: /había que reducir el coste de los mapas/gi,
-  en: /we had to cut what the maps were costing/gi,
+  es: /había que reducir el coste de los mapas|pagar desde brasil/gi,
+  en: /we had to cut what the maps were costing|paying from brazil/gi,
 };
 
 it('publishes the same sections in both languages', () => {
@@ -138,7 +242,7 @@ it('publishes the same sections in both languages', () => {
 });
 
 for (const locale of locales) {
-  const { homeSections, projects } = content[locale];
+  const { projects } = content[locale];
 
   it(`publishes exactly the approved texts, in order (${locale})`, () => {
     expect(published(locale)).toEqual(expected(locale));
@@ -152,41 +256,16 @@ for (const locale of locales) {
 
   it(`separates the team work from the own work (${locale})`, () => {
     expect(projects.map((p) => p.id)).toEqual(projectIds);
-    for (const project of projects) {
-      const kinds = project.parts.map((part) => part.kind);
-      expect(kinds).toContain('team');
-      expect(kinds).toContain('own');
+    const [maps, ...others] = projects;
+    const team = locale === 'es' ? 'En equipo.' : 'As a team.';
+    const own = locale === 'es' ? 'Lo que hice' : 'What I did';
+    for (const project of others) {
+      expect(project.decisions.heading).toBe(own);
+      expect(project.closing[0]!.heading).toBe(team);
     }
-  });
-
-  it(`marks each challenge by its kind, not only by its label (${locale})`, () => {
-    const label = locale === 'es' ? 'El reto.' : 'The challenge.';
-    const parts = projects.flatMap((project) => project.parts);
-    const challenges = parts.filter((part) => part.label === label);
-    expect(challenges.length).toBeGreaterThan(0);
-    expect(parts.filter((part) => part.kind === 'challenge')).toEqual(
-      challenges,
+    // The maps page says who added the cache instead of labelling it.
+    expect(maps!.built!.paragraphs.join(' ')).toMatch(
+      locale === 'es' ? /un compañero/i : /a colleague/i,
     );
-  });
-
-  it(`gives the context before the own work (${locale})`, () => {
-    for (const project of projects) {
-      const [first] = project.parts.filter((part) => part.kind !== 'challenge');
-      expect(first?.kind).not.toBe('own');
-    }
-  });
-
-  it(`takes every margin note from the text beside it (${locale})`, () => {
-    const noted = homeSections
-      .flatMap((section) => section.blocks)
-      .filter((block) => block.type === 'subsection' && block.note);
-    expect(noted).toHaveLength(2);
-    for (const block of noted) {
-      if (block.type !== 'subsection' || !block.note) continue;
-      const { figure, text } = block.note;
-      expect(block.paragraphs.join(' ')).toContain(
-        figure ? `${figure} ${text}` : text,
-      );
-    }
   });
 }

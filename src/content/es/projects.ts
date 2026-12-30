@@ -8,84 +8,102 @@ export const projects: Project[] = [
     topic: 'Migración de Mapbox a MapTiler',
     topicTools: ['Mapbox', 'MapTiler'],
     summary:
-      'Había que reducir el coste de los mapas, así que cambiamos de proveedor en todo el frontend antes de agosto.',
-    parts: [
-      {
-        kind: 'context',
-        label: 'El punto de partida.',
-        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien.',
-      },
-      {
-        kind: 'challenge',
-        label: 'El reto.',
-        text: 'Había que reducir el coste de los mapas, así que tocaba pasar todo el frontend a MapTiler.',
-      },
-      {
-        kind: 'context',
-        label: 'Lo más difícil.',
-        text: 'A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.',
-      },
-      {
-        kind: 'own',
-        label: 'Mi parte.',
-        text: 'Me encargué de todo el frontend, desde el estudio hasta la documentación.',
-        list: [
-          'Adapté el SDK y creé interfaces y clases para añadir mapas, popups, clusters o marcadores sin complicaciones.',
-          'Reuní en un único servicio la búsqueda de direcciones (geocodificación), que estaba repetida en varias partes de la web.',
-          'Optimicé la carga de recursos y el dibujado, con carga diferida (lazy loading) para que cada mapa se cargue solo cuando se va a mostrar.',
+      'Había que cambiar el proveedor de mapas en todo el portal antes de agosto, mientras pasábamos el código a TypeScript y a una arquitectura hexagonal.',
+    done: 'Lo que hice: me encargué de todo el frontend. La búsqueda de direcciones estaba repetida en varias páginas y la reuní en un servicio. Cada mapa se carga solo cuando se va a ver.',
+    intro:
+      'Había que cambiar el proveedor de mapas en todo el frontend de un portal inmobiliario antes de agosto. Me encargué de esa parte, desde el estudio hasta la documentación.',
+    built: {
+      heading: 'Cómo quedó',
+      paragraphs: [
+        'Entre las páginas y el proveedor hay ahora una capa nuestra. Las páginas le piden un mapa o una dirección, y es ella la que habla con MapTiler.',
+        'En el backend, un compañero añadió una caché de peticiones.',
+      ],
+      diagram: {
+        label:
+          'Esquema: las páginas usan una capa propia, y esa capa usa MapTiler',
+        levels: [
+          {
+            heading: 'Lo que ve la gente',
+            boxes: ['Mapa de viviendas', 'Mapa de oficinas'],
+          },
+          {
+            heading: 'La capa que hice',
+            boxes: ['Mapas, popups y marcadores', 'Servicio de direcciones'],
+          },
+          { heading: 'El proveedor', boxes: ['MapTiler'] },
         ],
       },
+    },
+    decisions: {
+      heading: 'Qué decidí y por qué',
+      items: [
+        {
+          heading: 'Interfaces y clases propias.',
+          text: 'Adapté el SDK para poder añadir mapas, popups, marcadores o una agrupación de marcadores sin complicaciones.',
+        },
+        {
+          heading: 'Un solo servicio de direcciones.',
+          text: 'Convertir coordenadas en una dirección (geocodificación) estaba repetido en varias partes de la web. Lo reuní para cambiarlo en un único sitio.',
+        },
+        {
+          heading: 'Cada mapa se carga cuando toca.',
+          text: 'Con carga diferida (lazy loading), un mapa que nadie llega a ver no hace trabajar al navegador.',
+        },
+      ],
+    },
+    closing: [
       {
-        kind: 'team',
-        label: 'En el backend.',
-        text: 'Un compañero añadió una caché de peticiones.',
+        heading: 'Lo más difícil.',
+        text: 'A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass. Todo eso era nuevo para nosotros.',
       },
       {
-        kind: 'context',
-        label: 'El resultado.',
+        heading: 'Cómo acabó.',
         text: 'La migración salió a tiempo.',
       },
     ],
     technologies: 'Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.',
-    deadline: 'Antes de agosto',
   },
   {
     id: 'gallery',
-    title: 'Las fotos y los vídeos de cada vivienda',
+    title: 'Ver una casa antes de visitarla',
     topic: 'Galería multimedia para un portal inmobiliario',
     summary:
-      'Juntamos fotos, vídeos y recorridos en 360 grados en una galería, para que puedas ver cómo es la casa antes de ir.',
-    parts: [
+      'Cada vivienda puede tener fotos, vídeos y recorridos en 360 grados. Había que juntarlo todo para que quien la visita sepa rápido cómo es la casa antes de ir.',
+    done: 'Lo que hice: la cuadrícula de entrada, la galería con dos carruseles que se mueven a la vez, la vista en rejilla, el formulario y la ventana del avatar de IA que tienen algunas viviendas.',
+    intro:
+      'Cada vivienda puede tener fotos, vídeos y recorridos en 360 grados. Había que juntarlo todo para que quien la visita sepa rápido cómo es la casa antes de ir.',
+    decisions: {
+      heading: 'Lo que hice',
+      items: [
+        {
+          heading: 'La cuadrícula de entrada.',
+          text: 'Las imágenes que aparecen al abrir la vivienda. Son la primera impresión de la casa.',
+        },
+        {
+          heading: 'Dos carruseles que van a la vez.',
+          text: 'Un carrusel sincronizado, con uno grande y otro de miniaturas. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.',
+        },
+        {
+          heading: 'La vista en rejilla.',
+          text: 'Para ver todas las imágenes de un vistazo y elegir.',
+        },
+        {
+          heading: 'El avatar de IA.',
+          text: 'Algunas viviendas tienen uno que las explica. Hice la ventana que lo muestra mientras sigues mirando la casa.',
+        },
+        {
+          heading: 'Compartir y preguntar.',
+          text: 'Una ventana para enviar los datos por correo o por WhatsApp, y el formulario de la propiedad.',
+        },
+      ],
+    },
+    closing: [
       {
-        kind: 'challenge',
-        label: 'El reto.',
-        text: 'La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.',
+        heading: 'En equipo.',
+        text: 'Renovamos la ficha entera entre todos. Yo me encargué de la parte donde se ve la casa.',
       },
       {
-        kind: 'team',
-        label: 'El proyecto.',
-        text: 'Renovamos la ficha entera entre todo el equipo. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.',
-      },
-      {
-        kind: 'own',
-        label: 'Mi parte.',
-        text: 'Me encargué de la parte donde se ve la casa:',
-        list: [
-          'La primera impresión: la cuadrícula de imágenes que aparece al entrar.',
-          'La galería: un carrusel sincronizado, con uno grande y otro de miniaturas que se mueven a la vez. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.',
-          'La vista en rejilla: para ver todas las imágenes de un vistazo y elegir.',
-          'Compartir la casa: una ventana para enviar los datos por correo o por WhatsApp.',
-          'El formulario de la propiedad.',
-        ],
-      },
-      {
-        kind: 'own',
-        label: 'El avatar.',
-        text: 'Si la vivienda tiene avatar, puedes abrirlo en una ventana que sale por la izquierda y moverla a donde quieras, para que te cuente la casa mientras sigues mirando.',
-      },
-      {
-        kind: 'own',
-        label: 'Antes de publicar.',
+        heading: 'Antes de publicar.',
         text: 'También revisé y mejoré el código de mis compañeros para el despliegue.',
       },
     ],
@@ -93,31 +111,43 @@ export const projects: Project[] = [
   },
   {
     id: 'shop',
-    title: 'Bloques de la marca dentro del listado de productos',
+    title: 'Bloques de la marca entre los productos',
     topic: 'Tienda online con Angular y SAP Spartacus',
     topicTools: ['Angular'],
     summary:
-      'La marca quería meter su propio contenido entre los resultados de búsqueda, y tenía que encajar con cualquier filtro.',
-    parts: [
+      'La marca quería meter su propio contenido dentro del listado, y tenía que encajar con cualquier búsqueda y cualquier filtro.',
+    done: 'Lo que hice: ese listado, y los componentes que muestran una imagen o un vídeo con su propio reproductor. También trabajé en la ficha de producto y en las traducciones.',
+    intro:
+      'Una gran marca de moda y perfumería quería meter su propio contenido dentro del listado de productos, y tenía que encajar con cualquier búsqueda y cualquier filtro.',
+    decisions: {
+      heading: 'Lo que hice',
+      items: [
+        {
+          heading: 'El listado de productos (PLP).',
+          text: 'Lo resolví para que los bloques de la marca encajaran entre los resultados, con cualquier búsqueda y cualquier filtro.',
+        },
+        {
+          heading: 'Imagen o vídeo en el mismo sitio.',
+          text: 'Creé componentes que podían mostrar una imagen o un vídeo, con su propio reproductor de vídeo.',
+        },
+        {
+          heading: 'La ficha de producto (PDP).',
+          text: 'También trabajé en la página de cada producto y en las traducciones.',
+        },
+        {
+          heading: 'Pagar desde Brasil.',
+          text: 'Trabajé en la incorporación de un método de pago para ese país.',
+        },
+      ],
+    },
+    closing: [
       {
-        kind: 'challenge',
-        label: 'El reto.',
-        text: 'Una gran marca de moda y perfumería quería meter sus propios bloques entre los resultados de búsqueda, y tenían que encajar con cualquier búsqueda y filtro.',
+        heading: 'En equipo.',
+        text: 'Entre todos desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento.',
       },
       {
-        kind: 'team',
-        label: 'Lo que hicimos.',
-        text: 'Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.',
-      },
-      {
-        kind: 'own',
-        label: 'Mi parte.',
-        text: 'Resolví ese listado de productos (PLP) y creé componentes que podían mostrar una imagen o un vídeo con su propio reproductor de vídeo. También trabajé en la ficha de producto (PDP), en las traducciones y en la incorporación de un método de pago para Brasil.',
-      },
-      {
-        kind: 'team',
-        label: 'Después del lanzamiento.',
-        text: 'Ya en mantenimiento, refactorizamos código para simplificar cosas que se podían haber hecho mejor.',
+        heading: 'Después del lanzamiento.',
+        text: 'Seguimos con el mantenimiento y refactorizamos código, para simplificar cosas que se podían haber hecho mejor.',
       },
     ],
     technologies: 'Tecnologías: Angular y SAP Spartacus.',

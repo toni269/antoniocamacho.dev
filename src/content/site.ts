@@ -5,8 +5,8 @@ export const siteIdentity = {
   ownerName: 'Antonio Camacho Mira',
   linkedInUrl: 'https://www.linkedin.com/in/antonio-camacho-mira/',
   githubUrl: 'https://github.com/toni269',
-  /** Deferred by the owner; the email link appears once it is filled in. */
-  email: undefined as string | undefined,
+  /** The only address the site publishes. A fork without one leaves it undefined. */
+  email: 'hello@antoniocamacho.dev' as string | undefined,
 } as const;
 
 export interface ContactLink {

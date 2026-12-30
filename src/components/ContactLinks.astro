@@ -1,5 +1,12 @@
 ---
-// Contact is offered only as links; destinations without an address are left out.
+/**
+ * How to write to the owner: the address as an ordinary mail link, a button that copies it, and
+ * the profiles. Destinations without an address are left out.
+ *
+ * The button is served hidden and shown only by a browser that can copy. Success is written into
+ * a status region that is already there, so screen readers announce it, and only once the copy
+ * has really happened; a refused copy says nothing and the address stays to be selected.
+ */
 import { content } from '../content';
 import { contactLinks, siteIdentity } from '../content/site';
 import type { Locale } from '../lib/routes';
@@ -9,12 +16,46 @@ interface Props {
 }
 
 const { ui } = content[Astro.props.locale];
+const { email } = siteIdentity;
+const links = contactLinks(siteIdentity, ui.email).filter(
+  (link) => !link.href.startsWith('mailto:'),
+);
 ---
 
 <ul>
-  {contactLinks(siteIdentity, ui.email).map((link) => (
+  {email && (
+    <>
+      <li>
+        <a href={`mailto:${email}`}>{email}</a>
+      </li>
+      <li class="copy">
+        <button type="button" data-copy={email} data-done={ui.copied} hidden>
+          {ui.copyEmail}
+        </button>
+      </li>
+    </>
+  )}
+  {links.map((link) => (
     <li>
       <a href={link.href}>{link.label}</a>
     </li>
   ))}
 </ul>
+<p role="status" />
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector('#contact [role="status"]');
+  if (button && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        status.textContent = button.dataset.done!;
+      } catch {
+        // Nothing to announce: the address is on the page.
+      }
+    });
+  }
+</script>
