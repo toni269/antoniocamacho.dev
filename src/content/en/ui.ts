@@ -2,17 +2,24 @@
 import type { Pages, UiTexts } from '../types';
 
 export const ui: UiTexts = {
-  backHome: 'Back to home',
-  goContact: 'Go to contact',
   skipToContent: 'Skip to content',
+  menu: 'Menu',
+  nav: {
+    projects: 'Projects',
+    own: 'On my own',
+    work: 'How I work',
+    story: 'My story',
+    contact: 'Contact',
+  },
+  copyEmail: 'Copy email',
+  copied: 'Email copied.',
   notFoundHeading: 'Page not found',
   notFoundMessage:
     "This page doesn't exist. Check the address or go back to the home page.",
   portraitAlt:
     'Antonio, who has a long beard, pointing at a mug held in one hand and looking amused.',
   email: 'Email',
-  deadline: 'Deadline',
-  technologies: 'Technologies',
+  nextProject: 'Next project:',
   home: 'Home',
   foreign: ['Miguel Hernández'],
 };

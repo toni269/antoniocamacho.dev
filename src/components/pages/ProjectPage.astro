@@ -1,9 +1,12 @@
 ---
-// One page per project: the challenge, then the story in the order of the text.
-import { content, technologyList } from '../../content';
-import type { Project } from '../../content/types';
+/*
+ * One page per project, as the canvas lays it out. A page shows only the parts it has texts for.
+ */
+import { content, technologyLine } from '../../content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { pathOf, type Locale, type ProjectId } from '../../lib/routes';
+import GalleryDemo from '../demos/GalleryDemo.astro';
+import ShopDemo from '../demos/ShopDemo.astro';
 import Prose from '../Prose.astro';
 
 interface Props {
@@ -13,65 +16,96 @@ interface Props {
 
 const { locale, id } = Astro.props;
 const { projects, ui } = content[locale];
-const project = projects.find((candidate) => candidate.id === id)!;
-const challenge = project.parts.find((part) => part.kind === 'challenge');
-const rest = project.parts.filter((part) => part !== challenge);
-// Neighboring parts of the owner share one block, which the styles mark.
-const groups: { mine: boolean; parts: Project['parts'] }[] = [];
-for (const part of rest) {
-  const mine = part.kind === 'own';
-  const last = groups.at(-1);
-  if (last?.mine === mine) last.parts.push(part);
-  else groups.push({ mine, parts: [part] });
-}
+const at = projects.findIndex((candidate) => candidate.id === id);
+const project = projects[at]!;
+const next = projects[(at + 1) % projects.length]!;
+const { built, decisions } = project;
+const Demo = { maps: null, gallery: GalleryDemo, shop: ShopDemo }[id];
+const demo = id === 'maps' ? null : content[locale].demos[id];
+/** A label that ends a sentence in the text is a heading here. */
+const heading = (label: string) => label.replace(/[.:]$/, '');
+const lowerFirst = (text: string) =>
+  text.charAt(0).toLowerCase() + text.slice(1);
+const nextText = `${ui.nextProject} ${lowerFirst(next.title)}`;
 ---
 
 <BaseLayout locale={locale} id={id}>
-  <article>
-    <h1>{project.title}</h1>
-    <p class="topic">{project.topic}</p>
-    <p class="lead">
-      <Prose text={challenge?.text ?? project.summary} locale={locale} />
-    </p>
-    <dl class="facts">
-      {project.deadline && (
-        <>
-          <dt>{ui.deadline}</dt>
-          <dd>{project.deadline}</dd>
-        </>
-      )}
-      <dt>{ui.technologies}</dt>
-      <dd>{technologyList(project)}</dd>
-    </dl>
-    {groups.map((group) => (
-      <div class={group.mine ? 'mine' : undefined}>
-        {group.parts.map((part) => (
-          <section data-kind={part.kind}>
-            <h2>{part.label}</h2>
+  <article class="project">
+    <div class="opening">
+      <h1>{project.title}</h1>
+      <p class="topic">{project.topic}</p>
+      <p class="lead">
+        <Prose text={project.intro} locale={locale} />
+      </p>
+      <p class="tech">{technologyLine(project)}</p>
+    </div>
+
+    {built && (
+      <section class="row built">
+        <div class="side">
+          <h2>{built.heading}</h2>
+          {built.paragraphs.map((text) => (
             <p>
-              <Prose text={part.text} locale={locale} />
+              <Prose text={text} locale={locale} />
             </p>
-            {part.list && (
-              <ul>
-                {part.list.map((item) => (
-                  <li>
-                    <Prose text={item} locale={locale} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
-      </div>
-    ))}
-  </article>
-  <ul>
-    {projects
-      .filter((other) => other.id !== project.id)
-      .map((other) => (
-        <li>
-          <a href={pathOf(other.id, locale)}>{other.title}</a>
-        </li>
+          ))}
+        </div>
+        <div class="main diagram" role="group" aria-label={built.diagram.label}>
+          {built.diagram.levels.map((level, index) => (
+            <>
+              {index > 0 && (
+                <svg viewBox="0 0 24 34" aria-hidden="true" focusable="false">
+                  <path d="M12 2v28M4 22l8 9 8-9" />
+                </svg>
+              )}
+              <div class="level">
+                <p id={`level-${index}`}>{level.heading}</p>
+                <ul aria-labelledby={`level-${index}`}>
+                  {level.boxes.map((box) => (
+                    <li>{box}</li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {Demo && demo && (
+      <section class="try">
+        <h2>{demo.heading}</h2>
+        <p>{demo.intro}</p>
+        <Demo locale={locale} full />
+      </section>
+    )}
+
+    <section class="decisions">
+      <h2>{decisions.heading}</h2>
+      {decisions.items.map((item) => (
+        <div class="row decision">
+          <h3 class="side">{heading(item.heading)}</h3>
+          <p class="main">
+            <Prose text={item.text} locale={locale} />
+          </p>
+        </div>
       ))}
-  </ul>
+    </section>
+
+    <div class="row closing">
+      {project.closing.map((part, index) => (
+        <section class={index === 0 ? 'side' : 'main'}>
+          <h2>{heading(part.heading)}</h2>
+          <p>
+            <Prose text={part.text} locale={locale} />
+          </p>
+          {index === 1 && (
+            <p class="next">
+              <a href={pathOf(next.id, locale)}>{nextText}</a>
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+  </article>
 </BaseLayout>

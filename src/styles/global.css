@@ -1,5 +1,6 @@
 /*
- * Design reference v4, chosen by the owner: Schibsted Grotesk on blue with a raspberry accent.
+ * Design reference: the owner's canvas of the redesign (spec 006), in the colors and typeface of
+ * v4: Schibsted Grotesk on blue with a raspberry accent.
  * Text in one column on the left, with room beside it for the photo. Hierarchy comes from type
  * and space only. Follows the device's light or dark.
  */
@@ -20,9 +21,12 @@
   --ink: #132042;
   --muted: #445073;
   --link: #a80f57;
+  /* Behind the drawings, and the text on the accent color. */
+  --soft: #cbdbf7;
+  --on-accent: #fff;
   --measure: 35rem;
-  /* The text column, a gap and the photo column. */
-  --page: 59rem;
+  /* The canvas is 1200px with 24px at each side. */
+  --page: 72rem;
   font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
 }
 
@@ -32,26 +36,35 @@
     --ink: #e3e9fa;
     --muted: #a9b4d6;
     --link: #ff8fbd;
+    --soft: #1d294d;
+    --on-accent: #111a36;
   }
 }
 
 body {
   margin: 0;
-  padding: 0 1.25rem 6rem;
+  padding: 0 1.5rem 6rem;
   background: var(--paper);
   color: var(--ink);
   font-family: inherit;
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 header,
 main {
-  max-width: var(--measure);
+  max-width: var(--page);
   margin-inline: auto;
 }
 main {
   container-type: inline-size;
+}
+/* Pages of running text keep to a readable column; the home page's sections use the width. */
+main > * {
+  max-width: var(--measure);
+}
+main > section {
+  max-width: none;
 }
 
 a {
@@ -67,24 +80,180 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* The header: one line that scrolls away with the page. */
 header {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem 2rem;
-  padding-block: 1rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding-block: 0.5rem;
   font-size: 1rem;
+  anchor-name: --header;
+  container: site-header / inline-size;
 }
 header a {
-  padding-block: 0.25rem;
+  padding-block: 0.625rem;
 }
-header .home {
+header .name {
   margin-inline-end: auto;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
 }
-/* Contact and the language switch stay together, the switch in the corner. */
-header .end {
+/* The language sits before the button on narrow screens. */
+.language {
+  order: 1;
+}
+.menu-button {
+  display: none;
+}
+#menu {
+  color: var(--ink);
+}
+/* As in the canvas: the section links read as text, and are underlined only when pointed at. */
+#menu a {
+  color: var(--ink);
+  text-decoration: none;
+}
+#menu a:hover,
+header .name:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+}
+#menu ul {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#menu li {
+  margin: 0;
+}
+
+/* Where the browser has popovers, the same list is a panel under the header. */
+@supports selector(:popover-open) {
+  .menu-button {
+    display: grid;
+    place-items: center;
+    order: 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-inline-end: -0.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .menu-button svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+  }
+  .menu-button .cross,
+  header:has(#menu:popover-open) .bars {
+    display: none;
+  }
+  header:has(#menu:popover-open) .cross {
+    display: block;
+  }
+  #menu {
+    position: absolute;
+    inset: 4.75rem 0 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    background: var(--paper);
+    font-size: 1.375rem;
+  }
+  @supports (top: anchor(bottom)) {
+    #menu {
+      position-anchor: --header;
+      inset-block-start: anchor(bottom);
+    }
+  }
+  #menu ul {
+    display: block;
+  }
+  #menu li a {
+    display: block;
+    padding-block: 0.9rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  /* Lines between the links only: none between the header and the panel. */
+  #menu li + li {
+    border-block-start: 1.5px solid var(--ink);
+  }
+  /* Only with scripts: without them a locked page could not be scrolled back. */
+  html.js:has(#menu:popover-open) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #menu {
+      translate: 100% 0;
+      transition:
+        translate 0.25s ease,
+        display 0.25s allow-discrete,
+        overlay 0.25s allow-discrete;
+    }
+    #menu:popover-open {
+      translate: 0 0;
+    }
+    @starting-style {
+      #menu:popover-open {
+        translate: 100% 0;
+      }
+    }
+  }
+  /* With room, the list is part of the header and there is no button. */
+  @container site-header (min-width: 62rem) {
+    header > a {
+      font-size: 1.1875rem;
+    }
+    .language {
+      order: 0;
+    }
+    .menu-button {
+      display: none;
+    }
+    #menu {
+      display: block;
+      position: static;
+      width: auto;
+      padding: 0;
+      overflow: visible;
+      background: none;
+      font-size: 1.1875rem;
+      translate: none;
+      transition: none;
+    }
+    #menu ul {
+      display: flex;
+    }
+    #menu li a {
+      padding-block: 0.625rem;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+    #menu li + li {
+      border: 0;
+    }
+  }
 }
 
 /* Off screen until it receives keyboard focus. */
@@ -114,8 +283,7 @@ h3 {
   font-size: 1.2rem;
 }
 h2 + h3,
-h2 + article h3,
-h2 + .noted h3 {
+h2 + article h3 {
   margin-block-start: 0;
 }
 p {
@@ -136,71 +304,80 @@ h3 > a {
   padding-block: 0.25rem;
 }
 
-summary {
-  margin-block: 2rem 0.5rem;
-  padding-block: 0.25rem;
-  font-size: 1.2rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-summary:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-/* The technical subject under each headline. */
+/* The technical subject under a project headline. */
 .topic {
-  color: var(--muted);
+  color: var(--link);
+  font-size: 1.375rem;
+  font-weight: 500;
 }
 
-/* Cover: the job, the sentence that introduces, and where. */
-#cover .role {
-  margin-block-end: 0.25rem;
-  color: var(--link);
-  font-size: 1.15em;
-  font-weight: 700;
+/*
+ * The home page, as the canvas lays it out: pairs of columns that wrap into one when there is no
+ * room, which follows the text size too.
+ */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem 4.5rem;
 }
-#cover .lead {
-  margin-block-end: 1.25rem;
-  font-size: clamp(1.6rem, 6vw, 2.1rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+.row > .side {
+  flex: 1 1 23.75rem;
+  min-width: 0;
+  margin: 0;
 }
-#cover .now {
-  color: var(--muted);
-  font-size: 1.15em;
+.row > .main,
+.row > .demo {
+  flex: 1 1 30rem;
+  min-width: 0;
+  margin-block: 0;
 }
 
 main > section {
-  margin-block-start: 5rem;
+  margin-block-start: 6rem;
 }
-main > #cover {
+main > #cover,
+main > #more {
   margin-block-start: 0;
 }
-#cover .index {
-  margin-block-start: 2.5rem;
-  font-size: 1.25em;
-}
-#projects article {
-  margin-block-end: 2rem;
-}
-#projects article p {
-  margin-block-end: 0.25rem;
-}
-.tech {
-  color: var(--muted);
-  font-size: 0.9em;
+#cover p,
+#projects p,
+#own p,
+#work p,
+#story p,
+#contact p {
+  max-width: 34em;
 }
 
-/* The photo follows the introduction; with room, it sits beside it. */
+/* The introduction, with the photo beside it when there is one. */
 #cover {
-  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2.5rem 4.5rem;
+  padding-block-start: 2.5rem;
+}
+.intro {
+  flex: 999 1 35rem;
+  max-width: 48rem;
+  min-width: 0;
+}
+#cover h1 {
+  margin-block: 0 1.75rem;
+  font-size: clamp(2.25rem, 4.1vw, 3.625rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+#cover p {
+  max-width: 32em;
+  font-size: 1.375rem;
+  line-height: 1.5;
 }
 .portrait {
-  max-width: 19rem;
-  margin: 2rem 0 0;
+  flex: 1 1 20rem;
+  max-width: 25rem;
+  margin: 0;
 }
 .portrait img {
   display: block;
@@ -215,100 +392,633 @@ main > #cover {
   font-size: 0.9em;
 }
 
-/* Margin notes repeat a fact, so they appear only where there is a margin. */
-.noted {
-  position: relative;
+#projects h2,
+#own h2,
+#work h2,
+#story h2,
+#contact h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
-.note {
-  display: none;
+#projects h2 {
+  margin-block-end: 0.75rem;
 }
-.note b {
-  display: block;
-  color: var(--ink);
-  font-size: 1.6rem;
-  line-height: 1.2;
+.about {
+  margin-block-end: 3.5rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+#projects article,
+#more {
+  padding-block: 2.25rem 4rem;
+  border-block-start: 1.5px solid var(--ink);
+}
+#projects h3,
+#more h2,
+#own h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.875rem;
+  line-height: 1.15;
+}
+#own h3 {
+  font-size: 1.625rem;
+}
+#more ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+#more li {
+  margin: 0;
+}
+.tech {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+#own > .row {
+  gap: 3rem 4.5rem;
+  margin-block-start: 2.5rem;
+}
+#own article:last-child {
+  flex-basis: 30rem;
+}
+#work h2 {
+  margin-block-end: 2.5rem;
+}
+#work .row {
+  gap: 0.5rem 4.5rem;
+  margin-block-end: 2.25rem;
+}
+#work h3 {
+  font-size: 1.5rem;
+}
+#story .main {
+  font-size: 1.3rem;
+}
+.dates {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem 1.4rem;
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+.dates dt {
+  font-weight: 700;
+}
+.dates dd {
+  margin: 0;
 }
 
+/* The demonstrations: invented data, operated with real buttons, as drawn in the canvas. */
+.demo [hidden],
+.demo .carousel[hidden],
+.demo .grid[hidden] {
+  display: none;
+}
+.demo button {
+  min-height: 2.75rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.demo button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.demo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo li {
+  margin: 0;
+}
+.demo p {
+  margin: 0;
+}
+/* A segmented control: one frame, the chosen option filled. */
+.choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  max-width: 100%;
+  border: 1.5px solid var(--ink);
+  margin-block-end: 1rem;
+}
+.demo .choices button {
+  border: 0;
+  padding: 0.35rem 1rem;
+  font-weight: 500;
+}
+.demo .choices button + button {
+  border-inline-start: 1.5px solid var(--ink);
+}
+.demo .choices [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 0.75rem;
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+/*
+ * The two lists share four rows, so each page stays level with its code, and both states take
+ * the same room.
+ */
+.map ul {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+}
+.map ul:last-child li {
+  grid-column: 1;
+}
+.map ul:last-child .own:nth-child(1) {
+  grid-row: 1;
+}
+.map ul:last-child .own:nth-child(2) {
+  grid-row: 2;
+}
+.map ul:last-child .own:nth-child(3) {
+  grid-row: 3;
+}
+.map ul:last-child .own:nth-child(4) {
+  grid-row: 4;
+}
+.map .shared {
+  grid-row: 1 / -1;
+}
+.demo .map li[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+.map li,
+.level li {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 3.75rem;
+  border: 1.5px solid var(--ink);
+  padding: 0.75rem 0.9rem;
+}
+.map .own,
+.map .shared {
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.stack {
+  display: grid;
+  margin-block-start: 0.9rem;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+.stack > span {
+  visibility: hidden;
+}
+
+/* Drawings take the page's colors. */
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--soft);
+}
+.drawing path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.drawing .f {
+  fill: var(--paper);
+}
+.drawing .a,
+.drawing .t {
+  fill: var(--link);
+}
+.drawing .o {
+  fill: var(--on-accent);
+  stroke: none;
+}
+
+/* The album: a large view, a strip of thumbnails and, on its page, a grid. */
+.album .carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.viewer {
+  position: relative;
+  height: 20rem;
+  border: 1.5px solid var(--ink);
+}
+/* On its page the carousel and the grid are the same height, so changing moves nothing. */
+.album.full .carousel,
+.album.full .grid {
+  height: 34.75rem;
+}
+.album.full .viewer {
+  flex: 1;
+  height: auto;
+}
+.viewer > .drawing {
+  position: absolute;
+  inset: 0;
+}
+.viewer p {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border: solid var(--ink);
+  border-width: 1.5px 1.5px 0 0;
+  padding: 0.35rem 0.9rem;
+  background: var(--paper);
+  font-weight: 500;
+}
+.demo .step {
+  position: absolute;
+  inset-block-start: calc(50% - 1.5rem);
+  inset-inline-start: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+}
+.demo .next-step {
+  inset-inline: auto 0.75rem;
+}
+.demo .step:focus-visible {
+  position: absolute;
+}
+.step svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  height: 5.25rem;
+}
+.demo .thumbs button,
+.demo .grid button {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+.demo [aria-current='true'] {
+  outline: 4px solid var(--link);
+  outline-offset: -1px;
+}
+.demo [aria-current='true']:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+}
+.album .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.demo .grid button {
+  position: relative;
+}
+.grid span {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border: solid var(--ink);
+  border-width: 1.5px 1.5px 0 0;
+  padding: 0.25rem 0.6rem;
+  background: var(--paper);
+  font-size: 0.85em;
+}
+.album.full > p {
+  margin-block-start: 1rem;
+}
+
+/* The shop: the brand's block takes two places, always the second. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5rem;
+}
+.controls > div {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+.controls p {
+  margin-block-end: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.demo .products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 1rem 0.75rem;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+.demo .products li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.demo .products li[hidden] {
+  display: none;
+}
+.products .drawing {
+  height: 8rem;
+}
+.demo .shop.full .products,
+.demo.shop.full .products {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+}
+.demo.full .products .drawing {
+  height: 12rem;
+}
+.demo .products .brand {
+  grid-column: span 2;
+  font-weight: 700;
+}
+.products .brand .drawing {
+  background: var(--link);
+}
+.products .brand .drawing path {
+  stroke: var(--on-accent);
+}
+.products .brand .drawing .a {
+  fill: var(--on-accent);
+}
+.scene {
+  position: relative;
+}
+.player {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.25rem 0.9rem 0.25rem 0.25rem;
+  background: var(--ink);
+}
+.demo .player button {
+  min-width: 7rem;
+  border: 0;
+  font-weight: 700;
+}
+.demo .player button:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -5px;
+}
+[role='progressbar'] {
+  flex: 1;
+  height: 4px;
+  background: var(--muted);
+}
+[role='progressbar'] div {
+  width: 0;
+  height: 100%;
+  background: var(--paper);
+}
+.products + p {
+  margin-block-start: 1rem;
+}
+/* Narrow or enlarged text: fewer columns and lower pictures, as in the canvas's mobile. */
+@container (max-width: 47.5rem) {
+  .viewer {
+    height: 18rem;
+  }
+  .album.full .carousel,
+  .album.full .grid {
+    height: 22rem;
+  }
+  .thumbs {
+    gap: 0.4rem;
+    height: 3.6rem;
+  }
+  .album .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .demo.shop.full .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+  }
+  .demo.full .products .drawing {
+    height: 9rem;
+  }
+  .products .drawing {
+    height: 6rem;
+  }
+}
+/* Without scripts the first state is shown, and no button that would do nothing. */
+@media (scripting: none) {
+  .demo button,
+  .demo .choices,
+  .controls,
+  .thumbs {
+    /* Over the arrows' own layout. */
+    display: none !important;
+  }
+}
+
+/*
+ * The contact block stands apart, painted to both edges without widening the page. It redefines
+ * the colors inside it, so text, links and focus keep their contrast: dark in the light theme.
+ */
+#contact {
+  --paper: #132042;
+  --ink: #dfeafc;
+  --link: #ff8fbd;
+  padding-block: 4.5rem 3rem;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+/* In the dark theme it is the page's own color, set apart by a line. */
+@media (prefers-color-scheme: dark) {
+  #contact {
+    --paper: #111a36;
+    --ink: #e3e9fa;
+    border-block-start: 1px solid #a9b4d6;
+    border-image: linear-gradient(#a9b4d6 0 0) 1 0 0 / 1px 0 0 / 0 100vmax;
+  }
+}
+/* The block closes the home page: no strip of page color under it. */
+body:has(#contact) {
+  padding-block-end: 0;
+}
 #contact ul {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 2rem;
   padding: 0;
   list-style: none;
+}
+#contact li {
+  margin: 0;
+}
+#contact li:has([hidden]) {
+  display: none;
+}
+.copy button {
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.copy button[hidden] {
+  display: none;
 }
 
 /* Project pages: the own work carries the accent line. */
 article {
   position: relative;
 }
-article .lead {
-  font-size: clamp(1.4rem, 5vw, 1.8rem);
-  font-weight: 600;
-  line-height: 1.3;
+/* Project pages, as the canvas lays them out. */
+main > .project {
+  max-width: none;
+}
+.opening {
+  padding-block: 2.5rem 4.5rem;
+}
+.opening h1 {
+  max-width: 16em;
+  margin-block: 0 0.5rem;
+  font-size: clamp(2.25rem, 4.1vw, 3.625rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
-.facts {
-  margin: 1.5rem 0 0;
-  font-size: 0.95em;
+.opening p {
+  max-width: 34em;
 }
-.facts dt {
+.opening .lead {
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+.project section,
+.closing {
+  padding-block: 2.25rem 4rem;
+  border-block-start: 1.5px solid var(--ink);
+}
+.project section > p,
+.project .decision p,
+.project .built p {
+  max-width: 34em;
+}
+.try > p {
+  margin-block-end: 1.25rem;
+}
+.try .demo p {
+  max-width: none;
+}
+.project h2 {
+  margin: 0 0 1rem;
+  font-size: 1.625rem;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+/* The two columns of the closing block share one rule above them. */
+.closing section {
+  padding: 0;
+  border: 0;
+}
+.decisions h2 {
+  margin-block-end: 2rem;
+}
+.decision {
+  gap: 0.5rem 4.5rem;
+  margin-block-end: 2rem;
+}
+.decision h3 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.decision p {
+  margin: 0;
+}
+
+/* The diagram: three levels, from what people see down to the provider. */
+.diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+.diagram svg {
+  align-self: center;
+  width: 1.5rem;
+  height: 2.1rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.level p {
+  margin: 0 0 0.5rem;
   color: var(--muted);
 }
-.facts dd {
-  margin: 0 0 1rem;
-  font-weight: 700;
-}
-article section {
-  margin-block-start: 2.5rem;
-}
-article section h2 {
-  margin-block-end: 0.5rem;
-  font-size: 1.25rem;
-}
-.mine {
-  margin-block-start: 2.5rem;
-  padding-inline-start: 1.25rem;
-  border-inline-start: 4px solid var(--link);
-}
-.mine section:first-child {
-  margin-block-start: 0;
-}
-main > ul {
-  margin-block-start: 3rem;
+.level ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-
-/* Wide screens: the page is centered and the text keeps to its left side. */
-@media (min-width: 62rem) {
-  header,
-  main {
-    max-width: var(--page);
-  }
-  main > * {
-    max-width: var(--measure);
-  }
+.level li {
+  margin: 0;
+  font-weight: 700;
 }
-
-/* A container query follows the text size too, so enlarged text never pushes these out. */
-@container (min-width: 58rem) {
-  .portrait,
-  .note,
-  .facts {
-    position: absolute;
-    inset-inline-start: calc(var(--measure) + 5rem);
-    width: calc(var(--page) - var(--measure) - 5rem);
-  }
-  .note {
-    display: block;
-    top: 2rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.95em;
-  }
-  .portrait,
-  .facts {
-    top: 0;
-    margin: 0;
-  }
+.level:nth-of-type(2) li {
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--on-accent);
+}
+.next {
+  font-weight: 700;
 }

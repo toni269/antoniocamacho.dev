@@ -1,11 +1,12 @@
 ---
 // Document shell shared by every page. Without `id` the page is not indexed (not-found).
 import fontUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/global.css';
 import { content } from '../content';
 import { siteIdentity } from '../content/site';
 import { languages, pageMeta } from '../lib/page-meta';
-import { otherLocale, pathOf, type Locale, type PageId } from '../lib/routes';
+import type { Locale, PageId } from '../lib/routes';
 import {
   buildStructuredData,
   serializeStructuredData,
@@ -23,8 +24,6 @@ const graph = serializeStructuredData(
   buildStructuredData(siteIdentity, locale, id),
 );
 const { ui } = content[locale];
-const other = otherLocale(locale);
-const home = pathOf('home', locale);
 ---
 
 <!doctype html>
@@ -39,6 +38,8 @@ const home = pathOf('home', locale);
       type="font/woff2"
       crossorigin
     />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{meta?.title ?? title}</title>
     {meta ? (
       <>
@@ -71,25 +72,7 @@ const home = pathOf('home', locale);
     <a class="skip-link" href="#content">
       {ui.skipToContent}
     </a>
-    <header>
-      {id !== 'home' && (
-        <a class="home" href={home}>
-          {ui.backHome}
-        </a>
-      )}
-      <span class="end">
-        <a href={id === 'home' ? '#contact' : `${home}#contact`}>
-          {ui.goContact}
-        </a>
-        <a
-          href={pathOf(id ?? 'home', other)}
-          lang={languages[other].html}
-          hreflang={other}
-        >
-          {other.toUpperCase()}
-        </a>
-      </span>
-    </header>
+    <SiteHeader locale={locale} id={id} />
     <main id="content">
       <slot />
     </main>

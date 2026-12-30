@@ -4,31 +4,22 @@ import type { HomeSection } from '../types';
 export const homeSections: HomeSection[] = [
   {
     id: 'cover',
-    heading: 'Antonio Camacho Mira',
+    heading:
+      "Hi, I'm Antonio. I've been working in software for over six years, the last five of them on frontend.",
     blocks: [
       {
         type: 'paragraph',
-        text: 'Frontend developer with a computer engineering degree',
+        text: 'I currently work on the website of an international estate agency, with Vue, Laravel and TypeScript. Before that, I worked on the online shop of a large fashion and perfume brand, with Angular.',
       },
       {
         type: 'paragraph',
-        text: 'Vue, Angular, TypeScript and Laravel. Based in Elche (Alicante), working remotely.',
-      },
-      {
-        type: 'paragraph',
-        text: 'I like understanding how things work under the hood.',
-      },
-      {
-        type: 'paragraph',
-        text: 'I currently work on the website of an international estate agency.',
+        text: 'I have a computer engineering degree. I like understanding how things work under the hood, and then making sure anyone can use them.',
       },
       {
         type: 'shortcuts',
         parts: [
-          { text: 'You can see ' },
-          { text: "what I've built", href: '#projects' },
-          { text: ', read ' },
-          { text: 'how I ended up here', href: '#story' },
+          { text: 'I live in Elche (Alicante) and work remotely. ' },
+          { text: "See what I've built", href: '#projects' },
           { text: ' or ' },
           { text: 'drop me a line', href: '#contact' },
           { text: '.' },
@@ -38,57 +29,40 @@ export const homeSections: HomeSection[] = [
   },
   {
     id: 'projects',
-    heading: 'Three projects',
+    heading: "Three things I've solved",
+    blocks: [],
+  },
+  {
+    id: 'more',
+    heading: 'And also',
     blocks: [
       {
         type: 'list',
-        heading: "I've also worked on",
         items: [
-          'A page editor in React, built with Craft.js for a financing section. They needed an extra pair of hands to make the deadline, so I learnt React from scratch in about a month.',
-          'The interface components of the property portal: buttons, grids, form fields and a custom file upload, so that everything looks the same. Many of them are in Storybook too.',
-          'The home search page, redesigned from top to bottom with new filters. Separately, an AI search box and configurable tabs.',
-          "Regional home pages that each of the agency's partners can customise.",
+          "The property portal's base components: buttons, grids, forms and a custom file upload. Many of them are in Storybook.",
+          'The home search, with new filters, and an AI search box.',
+          'A page editor with Craft.js and React. I learnt React from scratch, in about a month, to make the deadline.',
         ],
       },
     ],
   },
   {
-    id: 'story',
-    heading: 'My story',
+    id: 'own',
+    heading: 'On my own',
     blocks: [
       {
-        type: 'subsection',
-        heading: 'How it started',
-        paragraphs: [
-          "My grandad gave me a computer for my First Communion and I broke it every other day, because I didn't know what I was doing with it. There was always a way to fix it, but I didn't understand it, so I got interested in how it worked on the inside.",
-        ],
+        type: 'own-project',
+        title: 'A manga reader for a handheld console',
+        href: 'https://github.com/toni269/goodluckos-manga-reader',
+        text: "It reads chapters offline, groups them by series and remembers the page you stopped on. You control it with the console's buttons, and it's in Spanish and English.",
+        technologies: 'C, SDL2 and Linux',
       },
       {
-        type: 'subsection',
-        heading: 'My studies',
-        paragraphs: [
-          "As a kid I already wanted to go to university, although the long way round: an intermediate vocational course, then a higher one, then university, to specialise in computing. I started with the intermediate course in systems and networks, where I got into Linux, and at first I also thought about stopping there and working in a computer shop. But I wanted to know more. My grades weren't high enough for the higher course, so I did my A-level equivalent and ended up doing a computer engineering degree at the Miguel Hernández University of Elche.",
-          'It went really well: I got 10 out of 10 on my final project, with honours, and was the top student in my year. During the degree I also made apps for HoloLens glasses, designed for people with vision problems after a stroke. I had very good lecturers in design, web and accessibility, and they steered me towards frontend.',
-        ],
-        note: {
-          figure: '10',
-          text: 'out of 10 on my final project, with honours, and was the top student in my year.',
-        },
-      },
-      {
-        type: 'subsection',
-        heading: 'The pandemic',
-        paragraphs: [
-          'Just as I was about to look for a job, the pandemic arrived, and I used those months to learn frontend on my own.',
-          'In July 2020 I joined the company where I still work. I wanted to do frontend, but I started out building data processes for a bank. A year later the chance to switch came up and I took it.',
-        ],
-      },
-      {
-        type: 'subsection',
-        heading: 'Frontend',
-        paragraphs: [
-          "First came a website for signing up for electricity, which was already live: I maintained it and added screens. Then I moved on to the online shop of a large fashion and perfume brand, and from there to the property portal I'm on now. These days I mostly work with Vue, Angular and Laravel.",
-        ],
+        type: 'own-project',
+        title: 'This website',
+        href: 'https://github.com/toni269/antoniocamacho.dev',
+        text: "I build it with AI, from specifications that I write and review. Before a change goes live, tests go through it in the browser, look for accessibility problems and measure how long it takes to load. The code is open, if you'd like a look.",
+        technologies: 'Astro, TypeScript, Playwright and Spec Kit',
       },
     ],
   },
@@ -98,48 +72,65 @@ export const homeSections: HomeSection[] = [
     blocks: [
       {
         type: 'subsection',
-        heading: 'With the team',
+        heading: 'I learn something and share it',
         paragraphs: [
-          'Teaching has always appealed to me. I taught after-school computing classes and gave private lessons to other students on my course, and in our study group we helped each other and people came to me when they had questions.',
-          "When AI arrived on our project, I started studying AI-assisted development properly, with clear specifications and rules about what to do and what not to do. Then I gave several online classes to my colleagues so we could all make the most of it. And if someone gets stuck, I find out how it's done and give them a hand.",
+          "When AI arrived on the project, I studied AI-assisted development, with specifications and clear rules, and gave my colleagues several online classes. I also review their code before it's released.",
         ],
       },
       {
         type: 'subsection',
-        heading: 'With the client',
+        heading: 'I talk to the client, in English',
         paragraphs: [
-          "I also write specifications and prepare estimates. If someone on the client's side sees something odd on the website, we look at it together, because sometimes it's a bug and other times it's the cache that makes the page fast. I find the cause, explain it without jargon and we agree what to do. With clients, it's always in English.",
-        ],
-        note: { text: "With clients, it's always in English." },
-      },
-      {
-        type: 'subsection',
-        heading: 'Accessibility',
-        paragraphs: [
-          'Not everyone uses a mouse or sees the screen the same way, so I take care over web accessibility. I check that everything works with the keyboard, that you can always see where you are, that icons have a name a screen reader can read out and that colours have enough contrast.',
+          'I write specifications and prepare estimates. If they see something odd, I find the cause, explain it without jargon and we agree what to do.',
         ],
       },
       {
         type: 'subsection',
-        heading: 'What I want next',
+        heading: 'I take care over web accessibility',
         paragraphs: [
-          'I want to keep getting better at frontend, so the team can come to me when they have questions. I also want to learn more backend.',
+          'Everything works with the keyboard, you can always see where you are, icons have names and colours have enough contrast. This page can be used with just the keyboard too.',
         ],
       },
     ],
   },
   {
-    id: 'outside',
-    heading: 'Outside work',
-    blocks: [{ type: 'paragraph', text: 'I exercise every day.' }],
+    id: 'story',
+    heading: 'My story',
+    blocks: [
+      {
+        type: 'dates',
+        entries: [
+          { period: '2021 to now', role: 'Frontend developer' },
+          { period: '2020 to 2021', role: 'Data engineer, in banking' },
+          { period: '2018 to 2019', role: 'Apps for HoloLens' },
+          {
+            period: '2015 to 2019',
+            role: 'Computer Engineering, Miguel Hernández University of Elche',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: "My grandad gave me a computer for my First Communion and I broke it every other day. There was always a way to fix it, but I didn't understand it, and I wanted to know how it worked on the inside.",
+      },
+      {
+        type: 'paragraph',
+        text: "I started with an intermediate vocational course, where I got into Linux. My grades weren't high enough for the higher course, so I did my A-level equivalent and ended up doing Computer Engineering. I got a distinction with honours for my final project and was the top student in my year.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Just as I was about to look for a job, the pandemic arrived, and I used the time to learn frontend on my own. I joined my company building data processes for a bank and, as soon as I could, I switched to what I wanted to do.',
+      },
+      { type: 'paragraph', text: 'Outside work I exercise every day.' },
+    ],
   },
   {
     id: 'contact',
-    heading: 'Contact',
+    heading: 'Drop me a line',
     blocks: [
       {
         type: 'paragraph',
-        text: "If you want to ask me anything, drop me a line. I'm in Elche and work remotely.",
+        text: "If you'd like to know more about a project, or you're working on one of your own, tell me about it.",
       },
     ],
   },

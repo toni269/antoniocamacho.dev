@@ -3,6 +3,21 @@
 Open-source personal website built with Astro: a home page and three project pages, in
 English (default) and Spanish (under `/es`). Continuous integration checks each change; merges to `main` are deployed on approval.
 
+## How the pages behave
+
+- Every page has the same header with one `<nav>`. With room it is a line of links; on narrow
+  screens or with large text it is a panel under the header, opened by the menu button with the
+  native popover (`src/components/SiteHeader.astro`).
+- Small scripts add what HTML cannot: closing that panel, copying the email address
+  (`src/components/ContactLinks.astro`) and operating the demonstrations. Without scripts every text and link still works.
+- The demonstrations are one component each in `src/components/demos/`, with invented data, a
+  few lines of script and the drawings of `drawings.ts`. The home page shows the three; the
+  gallery and shop pages show a fuller version of theirs, and the shop switches between the names
+  of `src/content/shop-words.ts`. Without scripts they show their first state.
+- The three project pages share one template and show only the parts their texts have.
+- The tab icon is `public/favicon.svg`; `public/favicon.ico` holds its 16 and 32 px renderings,
+  redrawn by hand when the SVG changes.
+
 ## Fresh clone
 
 Supported contributor environments: Linux, macOS and WSL2. Install Git and
