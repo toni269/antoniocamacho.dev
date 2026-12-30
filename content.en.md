@@ -61,3 +61,16 @@ In the backend. A colleague added request caching.
 The result. The migration shipped on time.
 Technologies: MapTiler, Mapbox, Laravel, TypeScript and Sass.
 Deadline: Before August
+Page 2. The photos and videos of every home
+Multimedia gallery for a property portal
+The challenge. A property listing has lots of details and lots of photos, and anyone looking at it wants to know quickly what the house is like before going to see it.
+The project. The whole team redesigned the entire listing page. Some homes also have an avatar made with AI that explains them on video.
+My part. I looked after the part where you see the house:
+• The first impression: the image grid that appears when you arrive.
+• The gallery: a synchronised carousel, with a large one and a thumbnail one that move together. The large one holds photos, YouTube and Vimeo videos, 360-degree tours and the AI avatar video.
+• The grid view: to see all the images at a glance and choose.
+• Sharing the house: a window for sending the details by email or WhatsApp.
+• The property form.
+The avatar. If the home has an avatar, you can open it in a window that comes in from the left and move it wherever you like, so it tells you about the house while you carry on looking.
+Before release. I also reviewed and improved my colleagues' code for the deployment.
+Technologies: Laravel, Blade and Vue.
