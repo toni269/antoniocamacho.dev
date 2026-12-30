@@ -52,13 +52,13 @@ Páginas de proyecto
 Página 1. Cambiar todos los mapas en un mes
 Migración de Mapbox a MapTiler
 El problema. El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien, pero había que reducir el coste de los mapas.
-El reto. Pasar todo el frontend a MapTiler en un mes, antes de agosto.
+El reto. Pasar todo el frontend a MapTiler.
 Lo que hicimos. Migramos los mapas, los marcadores y la búsqueda de direcciones a MapTiler. Un compañero de backend añadió además una caché de peticiones en el backend.
 Mi parte. Me encargué de todo el frontend y también del estudio y la documentación. Adapté el SDK para que fuera más fácil de usar y creé interfaces y clases para poder añadir mapas, popups, clusters o marcadores sin complicaciones. La búsqueda de direcciones (geocodificación) estaba repetida en varias partes de la web, así que la reuní en un único servicio. También optimicé la carga de recursos y el dibujado de los mapas, con carga diferida (lazy loading) para que cada uno se cargue solo cuando se va a mostrar.
 Lo más difícil. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.
-El resultado. La migración salió en el mes previsto.
+El resultado. La migración salió a tiempo.
 Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.
-Plazo: Un mes, antes de agosto
+Plazo: Antes de agosto
 Página 2. Las fotos y los vídeos de cada vivienda
 Galería multimedia para un portal inmobiliario
 El problema. La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.

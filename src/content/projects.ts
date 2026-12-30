@@ -40,7 +40,7 @@ export const projects: Project[] = [
       {
         kind: 'challenge',
         label: 'El reto.',
-        text: 'Pasar todo el frontend a MapTiler en un mes, antes de agosto.',
+        text: 'Pasar todo el frontend a MapTiler.',
       },
       {
         kind: 'team',
@@ -60,11 +60,11 @@ export const projects: Project[] = [
       {
         kind: 'context',
         label: 'El resultado.',
-        text: 'La migración salió en el mes previsto.',
+        text: 'La migración salió a tiempo.',
       },
     ],
     technologies: 'Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.',
-    deadline: 'Un mes, antes de agosto',
+    deadline: 'Antes de agosto',
   },
   {
     slug: 'galeria',
