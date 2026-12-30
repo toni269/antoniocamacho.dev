@@ -1,0 +1,18 @@
+---
+// Served for unknown addresses; the way home and to contact is in the header.
+import { content } from '../../content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../lib/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ui } = content[locale];
+---
+
+<BaseLayout locale={locale} title={ui.notFoundHeading}>
+  <h1>{ui.notFoundHeading}</h1>
+  <p>{ui.notFoundMessage}</p>
+</BaseLayout>

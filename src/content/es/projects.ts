@@ -1,0 +1,125 @@
+/** Project texts, copied literally from contenido.md and kept equal by tests. */
+import type { Project } from '../types';
+
+export const projects: Project[] = [
+  {
+    id: 'maps',
+    title: 'Cambiar todos los mapas en un mes',
+    topic: 'Migración de Mapbox a MapTiler',
+    topicTools: ['Mapbox', 'MapTiler'],
+    summary:
+      'Había que reducir el coste de los mapas, así que cambiamos de proveedor en todo el frontend antes de agosto.',
+    parts: [
+      {
+        kind: 'context',
+        label: 'El punto de partida.',
+        text: 'El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien.',
+      },
+      {
+        kind: 'challenge',
+        label: 'El reto.',
+        text: 'Había que reducir el coste de los mapas, así que tocaba pasar todo el frontend a MapTiler.',
+      },
+      {
+        kind: 'context',
+        label: 'Lo más difícil.',
+        text: 'A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.',
+      },
+      {
+        kind: 'own',
+        label: 'Mi parte.',
+        text: 'Me encargué de todo el frontend, desde el estudio hasta la documentación.',
+        list: [
+          'Adapté el SDK y creé interfaces y clases para añadir mapas, popups, clusters o marcadores sin complicaciones.',
+          'Reuní en un único servicio la búsqueda de direcciones (geocodificación), que estaba repetida en varias partes de la web.',
+          'Optimicé la carga de recursos y el dibujado, con carga diferida (lazy loading) para que cada mapa se cargue solo cuando se va a mostrar.',
+        ],
+      },
+      {
+        kind: 'team',
+        label: 'En el backend.',
+        text: 'Un compañero añadió una caché de peticiones.',
+      },
+      {
+        kind: 'context',
+        label: 'El resultado.',
+        text: 'La migración salió a tiempo.',
+      },
+    ],
+    technologies: 'Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.',
+    deadline: 'Antes de agosto',
+  },
+  {
+    id: 'gallery',
+    title: 'Las fotos y los vídeos de cada vivienda',
+    topic: 'Galería multimedia para un portal inmobiliario',
+    summary:
+      'Juntamos fotos, vídeos y recorridos en 360 grados en una galería, para que puedas ver cómo es la casa antes de ir.',
+    parts: [
+      {
+        kind: 'challenge',
+        label: 'El reto.',
+        text: 'La ficha de una vivienda tiene muchos datos y muchas fotos, y quien la visita quiere saber rápido cómo es la casa antes de ir a verla.',
+      },
+      {
+        kind: 'team',
+        label: 'El proyecto.',
+        text: 'Renovamos la ficha entera entre todo el equipo. Algunas viviendas tienen además un avatar creado con IA que las explica en vídeo.',
+      },
+      {
+        kind: 'own',
+        label: 'Mi parte.',
+        text: 'Me encargué de la parte donde se ve la casa:',
+        list: [
+          'La primera impresión: la cuadrícula de imágenes que aparece al entrar.',
+          'La galería: un carrusel sincronizado, con uno grande y otro de miniaturas que se mueven a la vez. En el grande caben fotos, vídeos de YouTube y Vimeo, recorridos en 360 grados y el vídeo del avatar de IA.',
+          'La vista en rejilla: para ver todas las imágenes de un vistazo y elegir.',
+          'Compartir la casa: una ventana para enviar los datos por correo o por WhatsApp.',
+          'El formulario de la propiedad.',
+        ],
+      },
+      {
+        kind: 'own',
+        label: 'El avatar.',
+        text: 'Si la vivienda tiene avatar, puedes abrirlo en una ventana que sale por la izquierda y moverla a donde quieras, para que te cuente la casa mientras sigues mirando.',
+      },
+      {
+        kind: 'own',
+        label: 'Antes de publicar.',
+        text: 'También revisé y mejoré el código de mis compañeros para el despliegue.',
+      },
+    ],
+    technologies: 'Tecnologías: Laravel, Blade y Vue.',
+  },
+  {
+    id: 'shop',
+    title: 'Bloques de la marca dentro del listado de productos',
+    topic: 'Tienda online con Angular y SAP Spartacus',
+    topicTools: ['Angular'],
+    summary:
+      'La marca quería meter su propio contenido entre los resultados de búsqueda, y tenía que encajar con cualquier filtro.',
+    parts: [
+      {
+        kind: 'challenge',
+        label: 'El reto.',
+        text: 'Una gran marca de moda y perfumería quería meter sus propios bloques entre los resultados de búsqueda, y tenían que encajar con cualquier búsqueda y filtro.',
+      },
+      {
+        kind: 'team',
+        label: 'Lo que hicimos.',
+        text: 'Entre todo el equipo desarrollamos la interfaz de la tienda, la preparamos para varios idiomas (internacionalización) e incluimos los vídeos cuidando el rendimiento. Cuando estuvo estable, seguimos con el mantenimiento.',
+      },
+      {
+        kind: 'own',
+        label: 'Mi parte.',
+        text: 'Resolví ese listado de productos (PLP) y creé componentes que podían mostrar una imagen o un vídeo con su propio reproductor de vídeo. También trabajé en la ficha de producto (PDP), en las traducciones y en la incorporación de un método de pago para Brasil.',
+      },
+      {
+        kind: 'team',
+        label: 'Después del lanzamiento.',
+        text: 'Ya en mantenimiento, refactorizamos código para simplificar cosas que se podían haber hecho mejor.',
+      },
+    ],
+    technologies: 'Tecnologías: Angular y SAP Spartacus.',
+  },
+];

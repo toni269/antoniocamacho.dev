@@ -1,22 +1,50 @@
 [
   {
-    "file": "home.png",
+    "file": "en/home.png",
     "name": "Antonio Camacho Mira",
-    "heading": "desarrollador frontend"
+    "heading": "frontend developer",
+    "invitation": "I like understanding how things work under the hood. Here's my story and three projects."
   },
   {
-    "file": "mapas.png",
+    "file": "en/maps.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Cambiar todos los mapas en un mes"
+    "heading": "Changing every map in a month",
+    "invitation": "We had to cut what the maps were costing, and we switched provider in a month."
   },
   {
-    "file": "galeria.png",
+    "file": "en/gallery.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Visitar una casa sin salir de la tuya"
+    "heading": "The photos and videos of every home",
+    "invitation": "Photos, videos and 360-degree tours to see what a house is like before you go."
   },
   {
-    "file": "tienda.png",
+    "file": "en/shop.png",
     "name": "Antonio Camacho Mira",
-    "heading": "Una tienda que cada marca puede componer"
+    "heading": "Brand blocks inside the product listing",
+    "invitation": "How we added customisable content to a brand's product listing."
+  },
+  {
+    "file": "es/home.png",
+    "name": "Antonio Camacho Mira",
+    "heading": "desarrollador frontend",
+    "invitation": "Me gusta entender cómo funcionan las cosas por dentro. Aquí cuento mi historia y tres proyectos."
+  },
+  {
+    "file": "es/maps.png",
+    "name": "Antonio Camacho Mira",
+    "heading": "Cambiar todos los mapas en un mes",
+    "invitation": "Había que reducir el coste de los mapas y cambiamos de proveedor en un mes."
+  },
+  {
+    "file": "es/gallery.png",
+    "name": "Antonio Camacho Mira",
+    "heading": "Las fotos y los vídeos de cada vivienda",
+    "invitation": "Fotos, vídeos y recorridos en 360 grados para ver cómo es una casa antes de ir."
+  },
+  {
+    "file": "es/shop.png",
+    "name": "Antonio Camacho Mira",
+    "heading": "Bloques de la marca dentro del listado de productos",
+    "invitation": "Cómo añadimos contenido customizable dentro del listado de productos de una marca."
   }
 ]

@@ -13,7 +13,10 @@ it('offers LinkedIn and GitHub, and no email link while there is no address', ()
 });
 
 it('puts the email link first once an address exists', () => {
-  const links = contactLinks({ ...siteIdentity, email: 'someone@example.com' });
+  const links = contactLinks(
+    { ...siteIdentity, email: 'someone@example.com' },
+    'Correo',
+  );
   expect(links.map((link) => link.label)).toEqual([
     'Correo',
     'LinkedIn',

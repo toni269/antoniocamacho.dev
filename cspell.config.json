@@ -6,12 +6,21 @@
     {
       "filename": [
         "contenido.md",
+        "public/og/manifest.json",
         "src/content/**",
         "src/pages/**",
         "src/components/**",
         "tests/**"
       ],
       "language": "en,es"
+    },
+    {
+      "filename": [
+        "content.en.md",
+        "public/og/manifest.json",
+        "src/content/en/**"
+      ],
+      "language": "en-GB,es"
     }
   ],
   "files": [

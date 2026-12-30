@@ -26,8 +26,8 @@ test('introduces with the sentence larger than the rest', async ({ page }) => {
       .locator(selector)
       .first()
       .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
-  expect(await size('#portada .lead')).toBeGreaterThan(
-    (await size('#historia p')) * 1.3,
+  expect(await size('#cover .lead')).toBeGreaterThan(
+    (await size('#story p')) * 1.3,
   );
 });
 
@@ -36,7 +36,7 @@ test('keeps the text on the left, leaving room for the photo', async ({
 }) => {
   await page.goto('/');
   const width = page.viewportSize()!.width;
-  const text = (await page.locator('#historia p').first().boundingBox())!;
+  const text = (await page.locator('#story p').first().boundingBox())!;
   expect(text.width).toBeLessThanOrEqual(35 * 16);
   if (width >= 992)
     expect(width - (text.x + text.width)).toBeGreaterThan(text.x + 200);
@@ -53,17 +53,17 @@ for (const [scheme, paper, ink, accent] of [
     await page.goto('/');
     await expect(page.locator('body')).toHaveCSS('background-color', paper);
     await expect(page.locator('body')).toHaveCSS('color', ink);
-    await expect(page.locator('#proyectos a').first()).toHaveCSS(
+    await expect(page.locator('#projects a').first()).toHaveCSS(
       'color',
       accent,
     );
-    await expect(page.locator('#portada .role')).toHaveCSS('color', accent);
+    await expect(page.locator('#cover .role')).toHaveCSS('color', accent);
   });
 
 test('aligns the name with the text below it', async ({ page }) => {
   await page.goto('/');
   const name = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
-  const text = (await page.locator('#historia p').first().boundingBox())!;
+  const text = (await page.locator('#story p').first().boundingBox())!;
   expect(name.x).toBeCloseTo(text.x, 0);
 });
 
@@ -83,14 +83,14 @@ test('shows margin notes only when there is a margin', async ({ page }) => {
     return;
   }
   const note = (await notes.first().boundingBox())!;
-  const text = (await page.locator('#historia p').first().boundingBox())!;
+  const text = (await page.locator('#story p').first().boundingBox())!;
   expect(note.x).toBeGreaterThan(text.x + text.width);
 });
 
-test('puts the own work first on a project page', async ({ page }) => {
-  await page.goto('/proyectos/mapas');
+test('opens a project page with where it started', async ({ page }) => {
+  await page.goto('/es/proyectos/mapas');
   await expect(page.locator('main article section h2').first()).toHaveText(
-    'Mi parte.',
+    'El punto de partida.',
   );
   await expect(page.locator('.facts dt')).toHaveText(['Plazo', 'Tecnologías']);
 });
@@ -121,3 +121,40 @@ test('asks for its font before the styles need it', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(1);
 });
+
+for (const path of [
+  '/',
+  '/es/proyectos/mapas',
+  '/es/proyectos/galeria',
+  '/es/proyectos/tienda',
+])
+  test(`${path} states its technical subject under the headline`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const topic = page.locator('.topic');
+    await expect(topic).toHaveCount(1);
+    await expect(topic).toBeVisible();
+    await expect(
+      page.locator(path === '/' ? 'h1 + .role + .topic' : 'h1 + .topic'),
+    ).toHaveCount(1);
+    const style = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const { fontSize, color } = getComputedStyle(node);
+          return { fontSize, color };
+        });
+    const muted = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--muted)';
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+    expect(await style('.topic')).toEqual({
+      fontSize: (await style('body')).fontSize,
+      color: muted,
+    });
+  });
