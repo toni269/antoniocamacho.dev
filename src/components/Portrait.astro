@@ -2,11 +2,14 @@
 // The photo beside the introduction. Renders nothing while there is none.
 import { Image } from 'astro:assets';
 import { portraits as published, type Portrait } from '../content/portraits';
+import type { Locale } from '../lib/routes';
 
 interface Props {
+  locale: Locale;
   portraits?: Portrait[];
 }
 
+const { locale } = Astro.props;
 const [portrait] = Astro.props.portraits ?? published;
 ---
 
@@ -14,12 +17,12 @@ const [portrait] = Astro.props.portraits ?? published;
   <figure class="portrait">
     <Image
       src={portrait.file}
-      alt={portrait.alt}
+      alt={portrait.alt[locale]}
       width={608}
       height={760}
       loading="eager"
       fetchpriority="high"
     />
-    {portrait.caption && <figcaption>{portrait.caption}</figcaption>}
+    {portrait.caption && <figcaption>{portrait.caption[locale]}</figcaption>}
   </figure>
 )}

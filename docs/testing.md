@@ -379,3 +379,49 @@ Final (T020): `npm run quality` (48 tests) and the build passed, with 200 browse
 `npm run audit:lighthouse` passed on the four pages: performance 100, accessibility 100, best
 practices 96, SEO 100. A second `npm run images:share` changed nothing. The home and maps pages
 were looked at in 320 px screenshots. Not done: the owner's checks (T021).
+
+## Natural texts in Spanish and English (spec 005)
+
+Start (T002, 2026-12-30): every check passed with 48 tests, the build and 200 browser tests.
+`npm ci` was not run, because a development server was using the installed modules; the browser
+tests ran on port 4461 for the same reason.
+
+Foundational (T003, T004): the new challenge test failed before the `challenge` kind existed.
+
+User story 1 (T005–T011): the owner approved every changed text. The content test failed after
+`contenido.md` changed and passed after the modules did. Every approved keyword is still on its
+page. Afterwards 49 tests, the build and 200 browser tests passed.
+
+User story 2 (T013, T014): the owner approved the English keywords. The British spelling
+test failed before the `en-GB` override and passed after it.
+
+User story 2 (T015): the owner approved the English texts page by page; they are in
+`content.en.md`.
+
+Routes (T016, T022): the three route tests failed against an empty module and pass with the
+route table.
+
+User story 2 (T017-T020, T023-T030): before the pages changed, 25 of the new browser tests
+failed and 10 passed. The unit and integration tests failed on the missing modules while the
+texts were split by language. Afterwards, lint, format, spelling, types, 66 unit tests and
+392 browser tests (served by `wrangler dev`, on a spare port) passed.
+
+User story 3 (T031-T039): the new unit tests (5) and, on desktop, the new browser tests (12)
+failed before the change. Afterwards, 70 unit tests and 412 browser tests passed. No share
+text changed, so the eight images did not need redrawing again. Lighthouse on the eight pages:
+100 in performance, accessibility and SEO, 96 in best practices.
+
+| Requirement    | Test or evidence                                                 | Commit               |
+| -------------- | ---------------------------------------------------------------- | -------------------- |
+| FR-001, FR-002 | owner review of every text                                       | `d59143f`, `2626dc3` |
+| FR-003–FR-006  | `content.test.ts` (costs, sections), owner review                | `d59143f`, `7face28` |
+| FR-007, SC-002 | approved records; `content.test.ts`                              | `d59143f`, `0fd33bd` |
+| FR-008, SC-001 | `content.test.ts`, `languages.spec.ts`                           | `0fd33bd`            |
+| FR-009, FR-015 | `languages.spec.ts` (switch, no redirect by language); SC-004    | `0fd33bd`            |
+| FR-010         | `languages.spec.ts`, `accessibility.spec.ts`                     | `0fd33bd`            |
+| FR-011, FR-012 | `page-meta`, `structured-data`, `discovery` tests; SC-005        | `0fd33bd`, `9b76c04` |
+| FR-013         | `sitemap.test.ts`                                                | `9b76c04`            |
+| FR-014         | `routes.test.ts`, `languages.spec.ts` (redirects)                | `0fd33bd`, `9b76c04` |
+| FR-016, FR-017 | `keywords.test.ts`; owner approval                               | `49f0648`, `0fd33bd` |
+| FR-018, SC-006 | `accessibility.spec.ts`; Lighthouse                              | `9b76c04`            |
+| SC-003         | pending: the friend who raised it reads the home and one project | (owner)              |

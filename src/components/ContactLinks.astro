@@ -1,10 +1,18 @@
 ---
 // Contact is offered only as links; destinations without an address are left out.
+import { content } from '../content';
 import { contactLinks, siteIdentity } from '../content/site';
+import type { Locale } from '../lib/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { ui } = content[Astro.props.locale];
 ---
 
 <ul>
-  {contactLinks(siteIdentity).map((link) => (
+  {contactLinks(siteIdentity, ui.email).map((link) => (
     <li>
       <a href={link.href}>{link.label}</a>
     </li>

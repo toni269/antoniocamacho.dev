@@ -1,0 +1,17 @@
+---
+import ProjectPage from '../../components/pages/ProjectPage.astro';
+import { pathOf, projectIds, type ProjectId } from '../../lib/routes';
+
+export function getStaticPaths() {
+  return projectIds.map((id) => ({
+    params: { slug: pathOf(id, 'en').split('/').at(-1) },
+    props: { id },
+  }));
+}
+
+interface Props {
+  id: ProjectId;
+}
+---
+
+<ProjectPage locale="en" id={Astro.props.id} />

@@ -1,0 +1,97 @@
+---
+// Home: the six sections of the approved texts, in order.
+import { content, technologyList } from '../../content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pathOf, type Locale } from '../../lib/routes';
+import ContactLinks from '../ContactLinks.astro';
+import Portrait from '../Portrait.astro';
+import Prose from '../Prose.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { homeSections, projects } = content[locale];
+
+// The cover's four lines, each with its own size.
+const coverStyles = ['role', 'topic', 'lead', 'now'];
+---
+
+<BaseLayout locale={locale} id="home">
+  {homeSections.map((section) => {
+    const Heading = section.id === 'cover' ? 'h1' : 'h2';
+    return (
+      <section id={section.id}>
+        <Heading>{section.heading}</Heading>
+        {section.id === 'projects' &&
+          projects.map((project) => (
+            <article>
+              <h3>
+                <a href={pathOf(project.id, locale)}>{project.title}</a>
+              </h3>
+              <p>
+                <Prose text={project.summary} locale={locale} />
+              </p>
+              <p class="tech">{technologyList(project)}</p>
+            </article>
+          ))}
+        {section.blocks.map((block, index) => {
+          if (block.type === 'paragraph')
+            return (
+              <p
+                class={section.id === 'cover' ? coverStyles[index] : undefined}
+              >
+                <Prose text={block.text} locale={locale} />
+              </p>
+            );
+          if (block.type === 'shortcuts')
+            return (
+              <p class="index">
+                {block.parts.map((part) =>
+                  part.href ? <a href={part.href}>{part.text}</a> : part.text,
+                )}
+              </p>
+            );
+          if (block.type === 'subsection') {
+            const content = (
+              <>
+                <h3>{block.heading}</h3>
+                {block.paragraphs.map((text) => (
+                  <p>
+                    <Prose text={text} locale={locale} />
+                  </p>
+                ))}
+              </>
+            );
+            if (!block.note) return content;
+            // The note repeats the text, so screen readers skip it.
+            return (
+              <div class="noted">
+                {content}
+                <p class="note" aria-hidden="true">
+                  {block.note.figure && <b>{block.note.figure}</b>}{' '}
+                  {block.note.text}
+                </p>
+              </div>
+            );
+          }
+          return (
+            <details>
+              <summary>{block.heading}</summary>
+              <ul>
+                {block.items.map((item) => (
+                  <li>
+                    <Prose text={item} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+        {section.id === 'contact' && <ContactLinks locale={locale} />}
+        {section.id === 'cover' && <Portrait locale={locale} />}
+      </section>
+    );
+  })}
+</BaseLayout>

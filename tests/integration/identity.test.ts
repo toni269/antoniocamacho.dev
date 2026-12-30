@@ -7,7 +7,7 @@ import {
 
 it('uses one replaceable public identity for website, owner and profiles', () => {
   const parsed = JSON.parse(
-    serializeStructuredData(buildStructuredData(siteIdentity, '/')),
+    serializeStructuredData(buildStructuredData(siteIdentity, 'es', 'home')),
   );
   const [website, , person] = parsed['@graph'];
   expect(website.name).toBe(siteIdentity.siteName);

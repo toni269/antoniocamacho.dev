@@ -1,0 +1,77 @@
+---
+// One page per project: the challenge, then the story in the order of the text.
+import { content, technologyList } from '../../content';
+import type { Project } from '../../content/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pathOf, type Locale, type ProjectId } from '../../lib/routes';
+import Prose from '../Prose.astro';
+
+interface Props {
+  locale: Locale;
+  id: ProjectId;
+}
+
+const { locale, id } = Astro.props;
+const { projects, ui } = content[locale];
+const project = projects.find((candidate) => candidate.id === id)!;
+const challenge = project.parts.find((part) => part.kind === 'challenge');
+const rest = project.parts.filter((part) => part !== challenge);
+// Neighboring parts of the owner share one block, which the styles mark.
+const groups: { mine: boolean; parts: Project['parts'] }[] = [];
+for (const part of rest) {
+  const mine = part.kind === 'own';
+  const last = groups.at(-1);
+  if (last?.mine === mine) last.parts.push(part);
+  else groups.push({ mine, parts: [part] });
+}
+---
+
+<BaseLayout locale={locale} id={id}>
+  <article>
+    <h1>{project.title}</h1>
+    <p class="topic">{project.topic}</p>
+    <p class="lead">
+      <Prose text={challenge?.text ?? project.summary} locale={locale} />
+    </p>
+    <dl class="facts">
+      {project.deadline && (
+        <>
+          <dt>{ui.deadline}</dt>
+          <dd>{project.deadline}</dd>
+        </>
+      )}
+      <dt>{ui.technologies}</dt>
+      <dd>{technologyList(project)}</dd>
+    </dl>
+    {groups.map((group) => (
+      <div class={group.mine ? 'mine' : undefined}>
+        {group.parts.map((part) => (
+          <section data-kind={part.kind}>
+            <h2>{part.label}</h2>
+            <p>
+              <Prose text={part.text} locale={locale} />
+            </p>
+            {part.list && (
+              <ul>
+                {part.list.map((item) => (
+                  <li>
+                    <Prose text={item} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    ))}
+  </article>
+  <ul>
+    {projects
+      .filter((other) => other.id !== project.id)
+      .map((other) => (
+        <li>
+          <a href={pathOf(other.id, locale)}>{other.title}</a>
+        </li>
+      ))}
+  </ul>
+</BaseLayout>

@@ -1,7 +1,12 @@
-import { keywords } from '../content/keywords';
-import { profile } from '../content/profile';
-import { projects } from '../content/projects';
-import { pages, type PageMeta } from '../content/ui';
+import { content } from '../content';
+import { languages } from './page-meta';
+import {
+  locales,
+  otherLocale,
+  pathOf,
+  type Locale,
+  type PageId,
+} from './routes';
 
 /** Replaceable public identity; no private CV fields belong in the published graph. */
 export interface SiteIdentity {
@@ -20,7 +25,8 @@ type Node = { '@type': string; [property: string]: unknown };
  */
 export function buildStructuredData(
   identity: SiteIdentity,
-  path?: PageMeta['path'],
+  locale: Locale,
+  id?: PageId,
 ) {
   const profiles = [identity.linkedInUrl, identity.githubUrl];
   for (const value of [identity.siteUrl, ...profiles]) {
@@ -38,26 +44,30 @@ export function buildStructuredData(
     '@id': `${identity.siteUrl}#website`,
     name: identity.siteName,
     url: identity.siteUrl,
-    inLanguage: 'es-ES',
+    inLanguage: locales.map((each) => languages[each].schema),
     publisher: { '@id': personId },
   };
   const graph = (...nodes: Node[]) => ({
     '@context': 'https://schema.org',
     '@graph': nodes,
   });
-  const page = pages.find((candidate) => candidate.path === path);
-  if (!page) return graph(website, { ...person, url: identity.siteUrl });
-  const url = new URL(page.path, identity.siteUrl).href;
+  if (!id) return graph(website, { ...person, url: identity.siteUrl });
+  const { keywords, pages, profile, projects, ui } = content[locale];
+  const page = pages[id];
+  const address = (target: PageId) =>
+    new URL(pathOf(target, locale), identity.siteUrl).href;
+  const url = address(id);
+  const inLanguage = languages[locale].schema;
 
-  if (page.path === '/')
+  if (id === 'home')
     return graph(
-      { ...website, description: page.description },
+      website,
       {
         '@type': 'ProfilePage',
-        '@id': `${identity.siteUrl}#profilepage`,
+        '@id': `${url}#profilepage`,
         url,
         name: page.title,
-        inLanguage: 'es-ES',
+        inLanguage,
         isPartOf: { '@id': website['@id'] },
         mainEntity: { '@id': personId },
       },
@@ -84,7 +94,7 @@ export function buildStructuredData(
       },
     );
 
-  const project = projects.find((p) => url.endsWith(`/${p.slug}`))!;
+  const project = projects.find((p) => p.id === id)!;
   return graph(
     {
       '@type': 'CreativeWork',
@@ -93,18 +103,22 @@ export function buildStructuredData(
       name: project.topic,
       headline: project.title,
       description: page.description,
-      inLanguage: 'es-ES',
+      inLanguage,
       author: { '@id': personId },
+      // The Spanish page is the translation of the English one.
+      [locale === 'en' ? 'translationOfWork' : 'workTranslation']: {
+        '@id': `${new URL(pathOf(id, otherLocale(locale)), identity.siteUrl).href}#work`,
+      },
       // The first keyword is the main term, which the name already says.
       about: [
         ...(project.topicTools ?? []),
-        ...keywords[page.path].slice(1).map(({ term }) => term),
+        ...keywords[id].slice(1).map(({ term }) => term),
       ],
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        ['Inicio', identity.siteUrl],
+        [ui.home, address('home')],
         [project.topic, url],
       ].map(([name, item], index) => ({
         '@type': 'ListItem',

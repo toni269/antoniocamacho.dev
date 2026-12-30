@@ -10,19 +10,19 @@ export const siteIdentity = {
 } as const;
 
 export interface ContactLink {
-  label: 'Correo' | 'LinkedIn' | 'GitHub';
+  /** The email link's label is translated; the others are names. */
+  label: string;
   href: string;
 }
 
 /** Contact destinations; a link without an address is left out. */
-export function contactLinks(site: {
-  email?: string;
-  linkedInUrl: string;
-  githubUrl: string;
-}): ContactLink[] {
+export function contactLinks(
+  site: { email?: string; linkedInUrl: string; githubUrl: string },
+  emailLabel = 'Email',
+): ContactLink[] {
   return [
     ...(site.email
-      ? [{ label: 'Correo' as const, href: `mailto:${site.email}` }]
+      ? [{ label: emailLabel, href: `mailto:${site.email}` }]
       : []),
     { label: 'LinkedIn', href: site.linkedInUrl },
     { label: 'GitHub', href: site.githubUrl },

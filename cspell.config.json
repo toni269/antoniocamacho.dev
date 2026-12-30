@@ -13,6 +13,14 @@
         "tests/**"
       ],
       "language": "en,es"
+    },
+    {
+      "filename": [
+        "content.en.md",
+        "public/og/manifest.json",
+        "src/content/en/**"
+      ],
+      "language": "en-GB,es"
     }
   ],
   "files": [
