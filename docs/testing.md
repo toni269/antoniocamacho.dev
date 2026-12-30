@@ -391,3 +391,6 @@ Foundational (T003, T004): the new challenge test failed before the `challenge` 
 User story 1 (T005–T011): the owner approved every changed text. The content test failed after
 `contenido.md` changed and passed after the modules did. Every approved keyword is still on its
 page. Afterwards 49 tests, the build and 200 browser tests passed.
+
+User story 2 (T013, T014): the owner approved the English keywords. The British spelling
+test failed before the `en-GB` override and passed after it.

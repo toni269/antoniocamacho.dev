@@ -13,6 +13,10 @@
         "tests/**"
       ],
       "language": "en,es"
+    },
+    {
+      "filename": ["content.en.md", "src/content/en/**"],
+      "language": "en-GB"
     }
   ],
   "files": [

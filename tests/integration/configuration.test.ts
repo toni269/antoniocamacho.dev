@@ -85,6 +85,23 @@ it('spell checking accepts known prose and rejects a seeded misspelling', () =>
     expect(run('cspell/bin.mjs', args).status).toBe(1);
   }));
 
+it('spells the English content as British English', () => {
+  // Read through standard input under the file's name, so its override applies.
+  for (const name of ['content.en.md', 'src/content/en/home.ts']) {
+    const result = spawnSync(
+      process.execPath,
+      [
+        resolve(root, 'node_modules/cspell/bin.mjs'),
+        '--no-progress',
+        `stdin://${join(root, name)}`,
+      ],
+      // cspell:disable-next-line -- British spellings under test
+      { cwd: root, input: 'synchronised optimise colour\n', encoding: 'utf8' },
+    );
+    expect(result.status, `${name}: ${result.stdout}`).toBe(0);
+  }
+});
+
 it('strict tooling types reject a genuine incompatible value', () =>
   fixture((cwd, run) => {
     writeFileSync(

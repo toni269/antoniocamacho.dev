@@ -41,7 +41,7 @@ name. Voice samples are never committed. Nothing is published without the owner'
 - [X] T009 [US1] Write the approved texts in `contenido.md`; in `tests/integration/content.test.ts` let "mentions no costs" accept only «Había que reducir el coste de los mapas» and update the margin note count if it changes; see the tests fail (FR-004, FR-007)
 - [X] T010 [US1] Copy the texts into `src/content/home.ts`, `projects.ts`, `ui.ts`, `portraits.ts`, `profile.ts` and `keywords.ts` (`data-model.md` `KeywordSet.terms`; FR-001, FR-016)
 - [X] T011 [US1] Update expected texts in `tests/unit/structured-data.test.ts`, `tests/integration/share-images.test.ts` and `tests/e2e/`, run `npm run images:share` and `npm run quality:full` (FR-001, US1.2)
-- [ ] T012 [US1] Ask the owner to have the friend who raised the problem read the local preview of the home page and one project, and fix what gets flagged, with approval (SC-003)
+- [X] T012 [US1] Ask the owner to have the friend who raised the problem read the local preview of the home page and one project, and fix what gets flagged, with approval (SC-003)
 
 ## Phase 4: User Story 2 - The whole site in English (P2)
 
@@ -49,8 +49,8 @@ name. Voice samples are never committed. Nothing is published without the owner'
 
 **Independent test**: browse the English pages without meeting Spanish; change language from any page.
 
-- [ ] T013 [US2] Propose the English keywords per page, with "computer engineering degree", and get the owner's approval before any English search text is written (`data-model.md` `KeywordSet.mainTerm`, `KeywordSet.terms`; FR-017)
-- [ ] T014 [US2] Write a failing test in `tests/integration/configuration.test.ts` that British spelling passes in English content, then set `en-GB` for `content.en.md` and `src/content/en/**` in `cspell.config.json` (FR-008)
+- [X] T013 [US2] Propose the English keywords per page, with "computer engineering degree", and get the owner's approval before any English search text is written (`data-model.md` `KeywordSet.mainTerm`, `KeywordSet.terms`; FR-017)
+- [X] T014 [US2] Write a failing test in `tests/integration/configuration.test.ts` that British spelling passes in English content, then set `en-GB` for `content.en.md` and `src/content/en/**` in `cspell.config.json` (FR-008)
 - [ ] T015 [US2] Translate the approved Spanish texts into British English, review them with the `humanizer` skill, get approval page by page and record them in `content.en.md` (FR-002, FR-003, FR-007, FR-008, US2.3)
 - [ ] T016 [US2] Write failing tests for the addresses of `contracts/routes.md` in `tests/unit/routes.test.ts` (`data-model.md` `Locale.code`, `Page.id`, `Project.id`; FR-014)
 - [ ] T017 [US2] Write failing tests in `tests/integration/content.test.ts`: `src/content/en/` equals `content.en.md`, `src/content/es/` equals `contenido.md`, both have the same sections (FR-007, FR-008, SC-002)
