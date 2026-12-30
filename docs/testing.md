@@ -405,3 +405,8 @@ User story 2 (T017-T020, T023-T030): before the pages changed, 25 of the new bro
 failed and 10 passed. The unit and integration tests failed on the missing modules while the
 texts were split by language. Afterwards, lint, format, spelling, types, 66 unit tests and
 392 browser tests (served by `wrangler dev`, on a spare port) passed.
+
+User story 3 (T031-T039): the new unit tests (5) and, on desktop, the new browser tests (12)
+failed before the change. Afterwards, 70 unit tests and 412 browser tests passed. No share
+text changed, so the eight images did not need redrawing again. Lighthouse on the eight pages:
+100 in performance, accessibility and SEO, 96 in best practices.

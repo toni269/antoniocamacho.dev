@@ -51,6 +51,20 @@ for (const [from, to] of ['mapas', 'galeria', 'tienda'].map((name) => [
     }
   });
 
+for (const [old, now] of [
+  ['home', 'home'],
+  ['mapas', 'maps'],
+  ['galeria', 'gallery'],
+  ['tienda', 'shop'],
+])
+  test(`the old ${old} share image leads to the Spanish one`, async ({
+    request,
+  }) => {
+    const response = await request.get(`/og/${old}.png`, { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers()['location']).toBe(`/og/es/${now}.png`);
+  });
+
 for (const [path, locale, heading] of [
   ['/no-such-page', 'en', 'Page not found'],
   ['/es/no-existe', 'es', 'Página no encontrada'],

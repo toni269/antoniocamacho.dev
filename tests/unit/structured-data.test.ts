@@ -23,9 +23,10 @@ const types = (path: Parameters<typeof buildStructuredData>[2]) =>
 it('describes the home page as the profile of one person', () => {
   expect(types('home')).toEqual(['WebSite', 'ProfilePage', 'Person']);
   expect(node('home', 'WebSite')).toMatchObject({
-    inLanguage: 'es-ES',
+    inLanguage: ['en-GB', 'es-ES'],
     publisher: { '@id': 'https://example.com/#person' },
   });
+  expect(node('home', 'WebSite')).not.toHaveProperty('description');
   expect(node('home', 'ProfilePage')).toMatchObject({
     mainEntity: { '@id': 'https://example.com/#person' },
     isPartOf: { '@id': 'https://example.com/#website' },
@@ -93,4 +94,38 @@ it('rejects malformed or executable identity URLs', () => {
       'es',
     ),
   ).toThrow();
+});
+
+it('describes each language of a page as a translation of the other', () => {
+  const inEnglish = buildStructuredData(identity, 'en', 'maps')['@graph'][0]!;
+  const inSpanish = node('maps', 'CreativeWork');
+  const ids = {
+    en: 'https://example.com/projects/maps#work',
+    es: 'https://example.com/es/proyectos/mapas#work',
+  };
+  expect(inEnglish).toMatchObject({
+    '@id': ids.en,
+    inLanguage: 'en-GB',
+    name: 'Mapbox to MapTiler migration',
+    translationOfWork: { '@id': ids.es },
+  });
+  expect(inEnglish).not.toHaveProperty('workTranslation');
+  expect(inSpanish).toMatchObject({
+    '@id': ids.es,
+    workTranslation: { '@id': ids.en },
+  });
+  expect(inSpanish).not.toHaveProperty('translationOfWork');
+});
+
+it('keeps one person and one website, with a profile page per home', () => {
+  const graph = (locale: 'en' | 'es') =>
+    buildStructuredData(identity, locale, 'home')['@graph'];
+  const [inEnglish, inSpanish] = [graph('en'), graph('es')];
+  expect(inEnglish[0]).toEqual(inSpanish[0]);
+  expect(inEnglish[2]!['@id']).toBe(inSpanish[2]!['@id']);
+  expect([inEnglish[1]!['@id'], inSpanish[1]!['@id']]).toEqual([
+    'https://example.com/#profilepage',
+    'https://example.com/es#profilepage',
+  ]);
+  expect(inEnglish[2]).toMatchObject({ jobTitle: 'Frontend developer' });
 });

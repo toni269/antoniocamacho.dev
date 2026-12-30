@@ -30,3 +30,21 @@ it('builds absolute page and share image addresses', () => {
     );
   }
 });
+
+it('points every page to both languages and to the default one', () => {
+  for (const { id, locale, meta } of all) {
+    expect(meta.alternates).toEqual(
+      [
+        ['en', 'en'],
+        ['es', 'es'],
+        ['x-default', 'en'],
+      ].map(([hreflang, target]) => ({
+        hreflang,
+        href: `https://antoniocamacho.dev${pathOf(id, target as 'en' | 'es')}`,
+      })),
+    );
+    expect([meta.openGraph, meta.alternateOpenGraph]).toEqual(
+      locale === 'en' ? ['en_GB', 'es_ES'] : ['es_ES', 'en_GB'],
+    );
+  }
+});

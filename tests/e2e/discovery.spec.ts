@@ -24,6 +24,18 @@ for (const locale of locales)
         'href',
         meta.canonical,
       );
+      for (const { hreflang, href } of meta.alternates)
+        await expect(
+          page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`),
+        ).toHaveAttribute('href', href);
+      await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
+      for (const [property, value] of [
+        ['og:locale', meta.openGraph],
+        ['og:locale:alternate', meta.alternateOpenGraph],
+      ] as const)
+        await expect(
+          page.locator(`meta[property="${property}"]`),
+        ).toHaveAttribute('content', value);
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       const image = await request.get(new URL(meta.image).pathname);
       expect(image.headers()['content-type']).toBe('image/png');
@@ -54,3 +66,9 @@ for (const [path, types] of [
       types,
     );
   });
+
+test('gives no alternates for a page that is not indexed', async ({ page }) => {
+  await page.goto('/no-such-page');
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});

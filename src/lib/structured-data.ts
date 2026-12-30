@@ -1,6 +1,12 @@
 import { content } from '../content';
 import { languages } from './page-meta';
-import { pathOf, type Locale, type PageId } from './routes';
+import {
+  locales,
+  otherLocale,
+  pathOf,
+  type Locale,
+  type PageId,
+} from './routes';
 
 /** Replaceable public identity; no private CV fields belong in the published graph. */
 export interface SiteIdentity {
@@ -38,7 +44,7 @@ export function buildStructuredData(
     '@id': `${identity.siteUrl}#website`,
     name: identity.siteName,
     url: identity.siteUrl,
-    inLanguage: languages[locale].schema,
+    inLanguage: locales.map((each) => languages[each].schema),
     publisher: { '@id': personId },
   };
   const graph = (...nodes: Node[]) => ({
@@ -55,10 +61,10 @@ export function buildStructuredData(
 
   if (id === 'home')
     return graph(
-      { ...website, description: page.description },
+      website,
       {
         '@type': 'ProfilePage',
-        '@id': `${identity.siteUrl}#profilepage`,
+        '@id': `${url}#profilepage`,
         url,
         name: page.title,
         inLanguage,
@@ -99,6 +105,10 @@ export function buildStructuredData(
       description: page.description,
       inLanguage,
       author: { '@id': personId },
+      // The Spanish page is the translation of the English one.
+      [locale === 'en' ? 'translationOfWork' : 'workTranslation']: {
+        '@id': `${new URL(pathOf(id, otherLocale(locale)), identity.siteUrl).href}#work`,
+      },
       // The first keyword is the main term, which the name already says.
       about: [
         ...(project.topicTools ?? []),

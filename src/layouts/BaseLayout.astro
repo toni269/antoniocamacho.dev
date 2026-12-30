@@ -44,8 +44,15 @@ const home = pathOf('home', locale);
       <>
         <meta name="description" content={meta.description} />
         <link rel="canonical" href={meta.canonical} />
+        {meta.alternates.map(({ hreflang, href }) => (
+          <link rel="alternate" hreflang={hreflang} href={href} />
+        ))}
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content={languages[locale].openGraph} />
+        <meta property="og:locale" content={meta.openGraph} />
+        <meta
+          property="og:locale:alternate"
+          content={meta.alternateOpenGraph}
+        />
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.invitation} />
         <meta property="og:url" content={meta.canonical} />

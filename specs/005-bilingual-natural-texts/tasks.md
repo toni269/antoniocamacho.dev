@@ -74,15 +74,15 @@ name. Voice samples are never committed. Nothing is published without the owner'
 
 **Independent test**: head, site map, structured data and share image of each page match `contracts/seo.md`.
 
-- [ ] T031 [US3] Write failing tests for head data in `tests/unit/page-meta.test.ts` and `tests/e2e/discovery.spec.ts` (FR-011, FR-012, US3.1, US3.2)
-- [ ] T032 [US3] Write failing tests for alternates in `tests/unit/sitemap.test.ts` (FR-013)
-- [ ] T033 [US3] Write failing tests for both languages in `tests/unit/structured-data.test.ts` (FR-012, SC-005)
-- [ ] T034 [US3] Write failing tests for the four old image redirects in `tests/e2e/languages.spec.ts`, and keywords per language and length limits in `tests/integration/keywords.test.ts` (`data-model.md` `Page.title`, `Page.description`, `KeywordSet.terms`; FR-012, FR-014, FR-016)
-- [ ] T035 [US3] Implement canonical, `hreflang` and `og:locale` in `src/lib/page-meta.ts` and `src/layouts/BaseLayout.astro` (FR-011, FR-012)
-- [ ] T036 [US3] Implement the site map in `src/pages/sitemap.xml.ts` (FR-013)
-- [ ] T037 [US3] Implement the graphs per language in `src/lib/structured-data.ts` (FR-012)
-- [ ] T038 [US3] Redraw the share images if any text changed, remove the four old ones and redirect them in `public/_redirects` (FR-012, FR-014)
-- [ ] T039 [US3] List the eight pages in `lighthouserc.json` and run `npm run audit:lighthouse` (FR-018, SC-006)
+- [X] T031 [US3] Write failing tests for head data in `tests/unit/page-meta.test.ts` and `tests/e2e/discovery.spec.ts` (FR-011, FR-012, US3.1, US3.2)
+- [X] T032 [US3] Write failing tests for alternates in `tests/unit/sitemap.test.ts` (FR-013)
+- [X] T033 [US3] Write failing tests for both languages in `tests/unit/structured-data.test.ts` (FR-012, SC-005)
+- [X] T034 [US3] Write failing tests for the four old image redirects in `tests/e2e/languages.spec.ts`, and keywords per language and length limits in `tests/integration/keywords.test.ts` (`data-model.md` `Page.title`, `Page.description`, `KeywordSet.terms`; FR-012, FR-014, FR-016)
+- [X] T035 [US3] Implement canonical, `hreflang` and `og:locale` in `src/lib/page-meta.ts` and `src/layouts/BaseLayout.astro` (FR-011, FR-012)
+- [X] T036 [US3] Implement the site map in `src/pages/sitemap.xml.ts` (FR-013)
+- [X] T037 [US3] Implement the graphs per language in `src/lib/structured-data.ts` (FR-012)
+- [X] T038 [US3] Redraw the share images if any text changed, remove the four old ones and redirect them in `public/_redirects` (FR-012, FR-014)
+- [X] T039 [US3] List the eight pages in `lighthouserc.json` and run `npm run audit:lighthouse` (FR-018, SC-006)
 
 ## Phase 6: Polish
 
