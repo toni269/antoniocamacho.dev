@@ -100,6 +100,13 @@ it('marks each challenge by its kind, not only by its label', () => {
   expect(parts.filter((part) => part.kind === 'challenge')).toEqual(challenges);
 });
 
+it('gives the context before the own work', () => {
+  for (const project of projects) {
+    const [first] = project.parts.filter((part) => part.kind !== 'challenge');
+    expect(first?.kind).not.toBe('own');
+  }
+});
+
 it('takes every margin note from the text beside it', () => {
   const noted = homeSections
     .flatMap((section) => section.blocks)

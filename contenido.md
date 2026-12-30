@@ -53,9 +53,12 @@ Página 1. Cambiar todos los mapas en un mes
 Migración de Mapbox a MapTiler
 El punto de partida. El portal inmobiliario usaba Mapbox para casi todo lo que tenía que ver con mapas: mostrar viviendas y oficinas, la agrupación de marcadores cercanos o convertir unas coordenadas en una dirección. Funcionaba bien.
 El reto. Había que reducir el coste de los mapas, así que tocaba pasar todo el frontend a MapTiler.
-Lo que hicimos. Migramos los mapas, los marcadores y la búsqueda de direcciones a MapTiler. Un compañero de backend añadió además una caché de peticiones en el backend.
-Mi parte. Me encargué de todo el frontend y también del estudio y la documentación. Adapté el SDK para que fuera más fácil de usar y creé interfaces y clases para poder añadir mapas, popups, clusters o marcadores sin complicaciones. La búsqueda de direcciones (geocodificación) estaba repetida en varias partes de la web, así que la reuní en un único servicio. También optimicé la carga de recursos y el dibujado de los mapas, con carga diferida (lazy loading) para que cada uno se cargue solo cuando se va a mostrar.
 Lo más difícil. A la vez estábamos pasando el proyecto a una arquitectura hexagonal, de JavaScript a TypeScript y de CSS a Sass, y todo eso era nuevo para nosotros.
+Mi parte. Me encargué de todo el frontend, desde el estudio hasta la documentación.
+• Adapté el SDK y creé interfaces y clases para añadir mapas, popups, clusters o marcadores sin complicaciones.
+• Reuní en un único servicio la búsqueda de direcciones (geocodificación), que estaba repetida en varias partes de la web.
+• Optimicé la carga de recursos y el dibujado, con carga diferida (lazy loading) para que cada mapa se cargue solo cuando se va a mostrar.
+En el backend. Un compañero añadió una caché de peticiones.
 El resultado. La migración salió a tiempo.
 Tecnologías: MapTiler, Mapbox, Laravel, TypeScript y Sass.
 Plazo: Antes de agosto

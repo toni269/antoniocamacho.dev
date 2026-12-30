@@ -1,5 +1,5 @@
 ---
-// One page per project: the challenge, then the own work, then the rest of the story.
+// One page per project: the challenge, then the story in the order of the text.
 import { projects, technologyList, type Project } from '../../content/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -17,10 +17,14 @@ interface Props {
 const { project } = Astro.props;
 const challenge = project.parts.find((part) => part.kind === 'challenge');
 const rest = project.parts.filter((part) => part !== challenge);
-const groups = [
-  { className: 'mine', parts: rest.filter((part) => part.kind === 'own') },
-  { className: undefined, parts: rest.filter((part) => part.kind !== 'own') },
-];
+// Neighboring parts of the owner share one block, which the styles mark.
+const groups: { mine: boolean; parts: Project['parts'] }[] = [];
+for (const part of rest) {
+  const mine = part.kind === 'own';
+  const last = groups.at(-1);
+  if (last?.mine === mine) last.parts.push(part);
+  else groups.push({ mine, parts: [part] });
+}
 ---
 
 <BaseLayout path={`/proyectos/${project.slug}`}>
@@ -39,7 +43,7 @@ const groups = [
       <dd>{technologyList(project)}</dd>
     </dl>
     {groups.map((group) => (
-      <div class={group.className}>
+      <div class={group.mine ? 'mine' : undefined}>
         {group.parts.map((part) => (
           <section data-kind={part.kind}>
             <h2>{part.label}</h2>

@@ -14,14 +14,11 @@ for (const project of projects) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       project.title,
     );
-    // The challenge opens the page; the own work comes right after it.
+    // The challenge opens the page; the rest reads in the order of the text.
     const lead = project.parts.find((part) => part.label === 'El reto.');
     const rest = project.parts.filter((part) => part !== lead);
     await expect(page.locator('main h2')).toHaveText(
-      [
-        ...rest.filter((part) => part.kind === 'own'),
-        ...rest.filter((part) => part.kind !== 'own'),
-      ].map((part) => part.label),
+      rest.map((part) => part.label),
     );
     await expect(page.locator('main .lead')).toHaveText(
       lead?.text ?? project.summary,

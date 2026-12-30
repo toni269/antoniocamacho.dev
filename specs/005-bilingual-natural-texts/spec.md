@@ -42,6 +42,9 @@ language metadata and canonical addresses adjusted so that everything is search 
   cache was added in the backend.
 - Q: May a project page lose a section that repeats its opening? → A: Yes. Each page tells its
   problem once, at the top.
+- Q: In which order does a project page read? → A: Context before the owner's work, in the
+  three projects. The maps page reads: starting point, hardest part, own work, backend,
+  result. This replaces the own-work-first order of spec 003.
 
 ## User Scenarios & Testing _(mandatory)_
 
@@ -181,7 +184,8 @@ run public validators after publishing.
   addresses redirect permanently to their `/es` pair. Confirmed on 2026-12-30.
 - The default version declared to search engines is the English one.
 - Rewrite and translation are published together, when the whole feature is finished.
-- No new pages, no new content and no visual redesign beyond the language switch.
+- No new pages, no new content and no visual redesign beyond the language switch and
+  the order of the project pages.
 
 ## Dependencies
 

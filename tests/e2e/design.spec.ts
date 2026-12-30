@@ -87,10 +87,10 @@ test('shows margin notes only when there is a margin', async ({ page }) => {
   expect(note.x).toBeGreaterThan(text.x + text.width);
 });
 
-test('puts the own work first on a project page', async ({ page }) => {
+test('opens a project page with where it started', async ({ page }) => {
   await page.goto('/proyectos/mapas');
   await expect(page.locator('main article section h2').first()).toHaveText(
-    'Mi parte.',
+    'El punto de partida.',
   );
   await expect(page.locator('.facts dt')).toHaveText(['Plazo', 'Tecnologías']);
 });
